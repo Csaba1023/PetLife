@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Visszajelzés gomb – pontosítás (2026. dec. 1.)
+- **12-01 – v79:** a gomb felirata „Visszajelzés a Google Playen”, és útmutató: a Play-oldal alján írható a visszajelzés.
+
 ### Visszajelzés gomb (2026. dec. 1.)
 - **12-01 – v78:** a Beállításokban új „Visszajelzés” rész: értékelés a Google Playen (a zárt teszt alatt csak a fejlesztő látja) és e-mail. A Tanácsadóból is elérhető.
 

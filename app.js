@@ -4228,8 +4228,8 @@ const FB_PLAY='https://play.google.com/store/apps/details?id=com.csabastudio.pet
 const appVer=()=>{try{const m=/[?&]v=(petlife-v\d{1,4})\b/.exec((document.querySelector('script[src*="app.js?v="]')||{}).src||'');return m?m[1]:''}catch(e){return''}};
 const fbMail=()=>'mailto:'+PRIV.mail+'?subject='+encodeURIComponent('Petavira visszajelzés'+(appVer()?' ('+appVer()+')':''));
 const fbHtml=()=>`<div class="card fb"><p class="sub" style="margin-top:0">Hibát találtál, vagy van egy ötleted? Írd meg, minden visszajelzést elolvasok.</p>
-  <p><a class="btn" href="${FB_PLAY}" target="_blank" rel="noopener noreferrer">Értékelés a Google Playen</a></p>
-  <p class="sub">A zárt teszt alatt az értékelésedet csak a fejlesztő látja.</p>
+  <p><a class="btn" href="${FB_PLAY}" target="_blank" rel="noopener noreferrer">Visszajelzés a Google Playen</a></p>
+  <p class="sub">A Play-oldalon görgess le az aljára, ott írhatsz visszajelzést. A zárt teszt alatt csak a fejlesztő látja.</p>
   <p style="margin-bottom:0"><a class="btn ghost" href="${esc(fbMail())}">Írj e-mailt</a></p></div>`;
 const xa=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 /* JOGI NYILATKOZATOK (nov. 4., jogászi javaslat): a 18+ nyilatkozat, az ÁSZF elfogadása és a Tanácsadó hozzájárulása
