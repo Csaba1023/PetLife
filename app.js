@@ -2989,6 +2989,10 @@ function vAszf(){return`<div class="empty start"><h1>Felhasználási feltételek
 function vEmpty(){return`<div class="empty start"><img class="startpic" src="img/kezdo.webp" alt="Petavira – Okos gazdi, boldog családtag." width="720" height="1279"><h1 class="sr-only">Kövesd végig a kedvenced életét</h1>
   <p class="sub">Életút, egészség, táplálkozás, gondozás és tanácsadó – több mint 60 állatfajra</p>
   <p><button class="btn" data-act="petNew">Állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">Még nincs állatom</button></p>${cloud.state==='sync'?'<p class="hint">Korábban mentett adatok keresése…</p>':''}</div>`}
+/* v80 (tesztelői javaslat, dec. 1.): állat nélkül a többi fül ne a kezdőképernyőt ismételje, hanem mondja meg, mi a teendő */
+const NEED_T={path:'Életút',ai:'Tanácsadó',hub:'Gondozás',health:'Egészség',food:'Táplálkozás',care:'Tartás és nevelés',prod:'Ajánlott termékek',cost:'Költségnapló',walk:'Sétanapló'};
+function vNeedPet(){return`<h1>${NEED_T[tab]||'Petavira'}</h1><div class="card needpet" style="margin-top:14px"><p>Ehhez előbb vegyél fel egy állatot: a tartalom a faja, fajtája és életkora szerint készül.</p>
+  <p><button class="btn" data-act="petNew">Állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">Még nincs állatom</button></p>${cloud.state==='sync'?'<p class="hint">Korábban mentett adatok keresése…</p>':''}</div>`}
 function vHome(p){
   const st=stageOf(p),items=buildItems(p),due=dueList(p,items),t=today();
   const soon=S.events.filter(e=>e.petId===p.id&&e.kind==='own'&&D(e.date)>=t&&D(e.date)-t<=30*DAY).sort((a,c)=>a.date<c.date?-1:1);
@@ -4208,7 +4212,7 @@ function vMore(){
   <h2>Fiók</h2>${accountHtml()}
   <h2>Értesítések</h2>${pushHtml()}
   <h2>Megjelenés</h2><div class="chips">${[['auto','Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,n])=>`<label><input type="radio" name="theme" value="${v}"${th===v?' checked':''}><span>${n}</span></label>`).join('')}</div>
-  <h2>Telepítés</h2>${installHtml()}
+  ${installedApp()?'':`<h2>Telepítés</h2>${installHtml()}`}
   <h2 id="fbH">Visszajelzés</h2>${fbHtml()}
   <h2>Adatvédelem</h2><p class="sub">Mit tárol a Petavira, hol, meddig, és milyen jogaid vannak.</p><button class="btn ghost" data-act="tab" data-tab="privacy">Adatkezelési tájékoztató</button>${ASZF_ON?'<button class="btn ghost" style="margin-top:10px" data-act="aszfOpen">Felhasználási feltételek (ÁSZF)</button>':''}<button class="btn ghost" style="margin-top:10px" data-act="exportData">Adataim letöltése</button><p class="sub weblnk" style="margin-top:10px">Weben is: <a href="adatvedelem.html" target="_blank" rel="noopener">adatkezelési tájékoztató</a> · <a href="fioktorles.html" target="_blank" rel="noopener">fióktörlés</a></p>
   <h2>Impresszum</h2><div class="card imp"><p><b>Üzemeltető:</b> ${PRIV.name} (magánszemély)</p><p><b>Kapcsolat:</b> <a href="mailto:${PRIV.mail}">${PRIV.mail}</a></p><p><b>Tárhely:</b> Cloudflare, Inc. (USA); adatbázis és fiókkezelés: Supabase, Inc. (EU, Írország)</p><p><b>Adatvédelmi felügyelet:</b> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</p></div>
@@ -4480,7 +4484,7 @@ function render(opt={}){
   else if(tab==='nopet')v.innerHTML=vNoPet()+infoNote('nopet');
   else if(tab==='fit')v.innerHTML=vFit()+infoNote('fit');
   else if(tab==='privacy')v.innerHTML=vPrivacy();
-  else if(!p)v.innerHTML=vEmpty();
+  else if(!p)v.innerHTML=tab==='home'?vEmpty():vNeedPet();
   else if(tab==='hub')v.innerHTML=vHub(p);
   else if(tab==='home')v.innerHTML=vHome(p);
   else if(tab==='path')v.innerHTML=vPath(p);
@@ -5152,6 +5156,8 @@ addEventListener('online',recheck);
 /* ---------- PWA: telepítés és offline működés ---------- */
 let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+/* v80: telepítve fut-e (PWA vagy a Play-es app: a TWA-indítást a pv_twa jelzi) – ekkor a Beállítások „Telepítés” része felesleges */
+const installedApp=()=>{if(standalone())return true;try{return!!sessionStorage.getItem('pv_twa')}catch(e){return false}};
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installHtml(){
   const why='Telepítve saját ikont kap, teljes képernyőn és internet nélkül is elindul.';
