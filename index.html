@@ -125,6 +125,14 @@ button{cursor:pointer}
 .tips li{position:relative;padding:2px 0 2px 26px;margin-bottom:12px}
 .tips li::before{content:"";position:absolute;left:4px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--ball)}
 .disc{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.infonote{padding:0}
+.infonote summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:600;cursor:pointer;list-style:none}
+.infonote summary::-webkit-details-marker{display:none}
+.infonote summary::before{content:"i";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-style:italic;font-weight:700;flex:none}
+.infonote summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
+.infonote[open] summary::after{transform:rotate(90deg)}
+.infonote p{margin:0;padding:0 14px 12px}
+.infodisc{margin:-6px 0 14px;text-align:center}
 .note{background:var(--info-bg);color:var(--info);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0}
 /* életút */
 .tl{list-style:none;margin:18px 0 0;padding:0 0 0 30px;position:relative}
@@ -401,6 +409,6 @@ body>*:not(#print){display:none!important}
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="app.js?v=petlife-v80"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
+<script src="app.js?v=petlife-v81"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
 </body>
 </html>
