@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Üres állapot és telepítés-rész (2026. dec. 1.)
+- **12-01 – v80:** állat nélkül az alsó menü fülei (Életút, Tanácsadó, Gondozás, Egészség) nem a kezdőképernyőt ismétlik, hanem jelzik, hogy előbb állatot kell felvenni; a Beállítások „Telepítés” része telepített appban nem jelenik meg. Tesztelői javaslat.
+
 ### Visszajelzés gomb – pontosítás (2026. dec. 1.)
 - **12-01 – v79:** a gomb felirata „Visszajelzés a Google Playen”, és útmutató: a Play-oldal alján írható a visszajelzés.
 
