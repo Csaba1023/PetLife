@@ -450,7 +450,8 @@ function infoNote(where,p,disc){const x=[];
   if(where==='care:les'||where==='care:play')x.push(INFO_X.train);
   if(where==='care:prob')x.push(INFO_X.prob);
   if(where==='prod')x.push(INFO_X.prod);
-  return`<p class="note info">${[GAZDA,...x,...(disc?[DISC]:[])].join(' ')}</p>`}
+  /* v81 (tesztelői javaslat, dec. 1.): a tájékoztató összecsukva, a teljes szöveg koppintásra; az állatorvosi mondat mindig látható */
+  return`<details class="note info infonote"><summary>Tájékoztató – fontos tudnivalók</summary><p>${[GAZDA,...x].join(' ')}</p></details>${disc?`<p class="disc infodisc">${DISC}</p>`:''}`}
 const BALL='<span class="ballmark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#F2B33D" stroke="#14201C" stroke-width="2.5"/></svg></span>';
 
 const PARROT_FOOD=['Állatorvosi ajánlás szerint a kis papagájok étrendje kb. 40–50% granulált táp (pellet), 30–40% magkeverék, 10–15% zöldség és 5–10% gyümölcs.','A csak magból álló étrend hiányos: kevés benne a fehérje, a kalcium és az A-vitamin, és elhízáshoz vezet.','Friss, megmosott zöldség naponta (pl. sárgarépa, brokkoli, zöldborsó).','Gyümölcs kis mennyiségben; az alma magházát vedd ki.','Kalciumforrás (pl. szépiacsont) és friss víz mindig legyen.'];

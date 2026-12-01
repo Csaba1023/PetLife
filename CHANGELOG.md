@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Összecsukható tájékoztatók (2026. dec. 1.)
+- **12-01 – v81:** a képernyők alján lévő tájékoztató doboz összecsukva jelenik meg („Tájékoztató – fontos tudnivalók”), koppintásra nyílik; az „A Petavira nem helyettesíti az állatorvosi vizsgálatot.” mondat továbbra is látható. A helyzethez kötött figyelmeztetések nyitva maradnak. Tesztelői javaslat.
+
 ### Üres állapot és telepítés-rész (2026. dec. 1.)
 - **12-01 – v80:** állat nélkül az alsó menü fülei (Életút, Tanácsadó, Gondozás, Egészség) nem a kezdőképernyőt ismétlik, hanem jelzik, hogy előbb állatot kell felvenni; a Beállítások „Telepítés” része telepített appban nem jelenik meg. Tesztelői javaslat.
 
