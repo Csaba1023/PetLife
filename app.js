@@ -4182,7 +4182,7 @@ function chatLogHtml(p){
     if(!aiGate()&&!aiAgreed())return consentCard(p)+(chatNote?`<div class="msg e">${esc(chatNote)}</div>`:'')+`<small class="disc">${DISC}</small>`;
     if(aiGate())return`<p class="sub">A Tanácsadó ${esc(petName(p))} profilja alapján válaszol a kérdéseidre. A használatához lépj be a fiókodba.</p><p><button class="btn" data-act="auOpen" data-m="in">Belépés</button></p><p><button class="btn ghost" data-act="auOpen" data-m="up">Regisztráció</button></p><small class="disc">${DISC}</small>`;
     return`<p class="sub">Kérdezz bármit ${esc(petName(p))} táplálásáról, egészségéről, tartásáról vagy neveléséről. A válasz a profiljához és az életszakaszához igazodik.</p>
-    <div class="sugs">${q.map(x=>`<button data-act="chatSug">${esc(x)}</button>`).join('')}</div>${chatNote?`<div class="msg e">${esc(chatNote)}</div>`:''}<small class="disc">${DISC}</small>`}
+    <div class="sugs">${q.map(x=>`<button data-act="chatSug">${esc(x)}</button>`).join('')}</div>${chatNote?`<div class="msg e">${esc(chatNote)}</div>`:''}<small class="disc">${DISC}</small><p class="sub" style="margin-top:8px"><button class="btn ghost small" data-act="fbGo">Van észrevételed? Írd meg</button></p>`}
   return(!aiGate()&&!aiAgreed()?consentCard(p):'')+log.map(m=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>`:m.r==='n'?`<div class="msg e">${esc(m.t)}</div>`:`<div class="msg a"><div class="bubble">${esc(m.t)}</div>${m.cut?'<small class="disc">A válasz félbeszakadt.</small>':''}${skipHtml(m.skip)}<small class="disc">${DISC}</small>${repHtml('c:'+m.ts,m)}</div>`).join('')
    +(chatBusy===p.id?`<div class="msg a"><div class="bubble" id="pending">${esc(streamText)||'Gondolkodom…'}</div></div>`:'')+(chatNote?`<div class="msg e">${esc(chatNote)}</div>`:'')}
 function vChat(p){const st=stageOf(p);return`<div class="chat-head"><div style="min-width:0"><h1>Tanácsadó</h1><p class="aimark">Mesterséges intelligencia válaszol, nem állatorvos</p><p class="sub" style="margin:2px 0 0">${esc(petName(p))}, ${fmtAge(p)}${st?', '+stHU(p,st).toLowerCase():''}</p></div>
@@ -4209,6 +4209,7 @@ function vMore(){
   <h2>Értesítések</h2>${pushHtml()}
   <h2>Megjelenés</h2><div class="chips">${[['auto','Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,n])=>`<label><input type="radio" name="theme" value="${v}"${th===v?' checked':''}><span>${n}</span></label>`).join('')}</div>
   <h2>Telepítés</h2>${installHtml()}
+  <h2 id="fbH">Visszajelzés</h2>${fbHtml()}
   <h2>Adatvédelem</h2><p class="sub">Mit tárol a Petavira, hol, meddig, és milyen jogaid vannak.</p><button class="btn ghost" data-act="tab" data-tab="privacy">Adatkezelési tájékoztató</button>${ASZF_ON?'<button class="btn ghost" style="margin-top:10px" data-act="aszfOpen">Felhasználási feltételek (ÁSZF)</button>':''}<button class="btn ghost" style="margin-top:10px" data-act="exportData">Adataim letöltése</button><p class="sub weblnk" style="margin-top:10px">Weben is: <a href="adatvedelem.html" target="_blank" rel="noopener">adatkezelési tájékoztató</a> · <a href="fioktorles.html" target="_blank" rel="noopener">fióktörlés</a></p>
   <h2>Impresszum</h2><div class="card imp"><p><b>Üzemeltető:</b> ${PRIV.name} (magánszemély)</p><p><b>Kapcsolat:</b> <a href="mailto:${PRIV.mail}">${PRIV.mail}</a></p><p><b>Tárhely:</b> Cloudflare, Inc. (USA); adatbázis és fiókkezelés: Supabase, Inc. (EU, Írország)</p><p><b>Adatvédelmi felügyelet:</b> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</p></div>
   <h2>Adatok</h2><p class="sub">${store}</p>${badHtml()}<button class="btn danger" data-act="wipeAsk">Adatok törlése</button>
@@ -4221,6 +4222,15 @@ function accountHtml(){
 /* ---------- adatvédelem: tájékoztató, adatletöltés, fióktörlés (GDPR-kör, 2026. október) ----------
    A szolgáltatókról szóló állítások forrásai a tájékoztató végén; a linkek letöltéssel ellenőrizve (2026. 10. 12.). */
 const PRIV={name:'Molnár Csaba',mail:'petavira@csabastudio.com',date:'2026. november 4.'};
+/* dec. 1. (v78): visszajelzés – a Google Play app-oldala (a zárt teszt alatt az értékelés csak a fejlesztőnek látszik) és e-mail.
+   Csak rögzített címek; a tárgyba csak az app verziója kerül (a betöltött app.js ?v= paraméteréből), személyes adat nem. */
+const FB_PLAY='https://play.google.com/store/apps/details?id=com.csabastudio.petavira';
+const appVer=()=>{try{const m=/[?&]v=(petlife-v\d{1,4})\b/.exec((document.querySelector('script[src*="app.js?v="]')||{}).src||'');return m?m[1]:''}catch(e){return''}};
+const fbMail=()=>'mailto:'+PRIV.mail+'?subject='+encodeURIComponent('Petavira visszajelzés'+(appVer()?' ('+appVer()+')':''));
+const fbHtml=()=>`<div class="card fb"><p class="sub" style="margin-top:0">Hibát találtál, vagy van egy ötleted? Írd meg, minden visszajelzést elolvasok.</p>
+  <p><a class="btn" href="${FB_PLAY}" target="_blank" rel="noopener noreferrer">Értékelés a Google Playen</a></p>
+  <p class="sub">A zárt teszt alatt az értékelésedet csak a fejlesztő látja.</p>
+  <p style="margin-bottom:0"><a class="btn ghost" href="${esc(fbMail())}">Írj e-mailt</a></p></div>`;
 const xa=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 /* JOGI NYILATKOZATOK (nov. 4., jogászi javaslat): a 18+ nyilatkozat, az ÁSZF elfogadása és a Tanácsadó hozzájárulása
    külön elem; az adatkezelési tájékoztató link (megismerése nem kötelező jelölőnégyzet). Egyik sincs előre bejelölve. */
@@ -4938,6 +4948,7 @@ async function sendChat(raw){
 /* ---------- események ---------- */
 const ACT={
   tab(el){tab=el.dataset.tab;chatNote='';render({top:true,toToday:true})},
+  fbGo(){if(chatSheet)closeSheet();tab='more';chatNote='';render({top:true});setTimeout(()=>{const h=$('#fbH');if(h)h.scrollIntoView({block:'start'})},50)},   /* v78 */
   close:closeSheet,
   pets(){openSheet(`<h2>Állataim</h2><ul class="list">${S.pets.map(p=>`<li>${ava(p)}<button class="grow" data-act="petUse" data-id="${p.id}"><b>${esc(petName(p))}</b>${pet().id===p.id?' ✓':''}<span class="when">${fmtAge(p)}</span></button></li>`).join('')}</ul><button class="btn" data-act="petNew">Új állat felvétele</button><button class="btn ghost" data-act="close">Bezárás</button>`)},
   petNew(){if(petCapped()){capSheet();return}wizard()},petEdit(el){wizard(el.dataset.id)},varEdit(el){wizard(el.dataset.id);W.step=2;drawWizard()},

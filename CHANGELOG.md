@@ -4,6 +4,11 @@ Minden kiadás a `main` ágra kerül, és a Cloudflare automatikusan élesíti. 
 A szerveroldali változások (Supabase Edge Functionök, SQL) nem ebben a tárolóban vannak; itt csak a dátumukkal szerepelnek.
 A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk fel.
 
+## 2026. december
+
+### Visszajelzés gomb (2026. dec. 1.)
+- **12-01 – v78:** a Beállításokban új „Visszajelzés” rész: értékelés a Google Playen (a zárt teszt alatt csak a fejlesztő látja) és e-mail. A Tanácsadóból is elérhető.
+
 ## 2026. november
 
 ### Jelszó megjelenítése belépéskor (2026. nov. 27.)
