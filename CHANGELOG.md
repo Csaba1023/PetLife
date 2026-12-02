@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Csúszós padló tipp (2026. dec. 2.)
+- **12-02 – v83:** kutyáknál a Gondozás → Tartás és nevelés → Otthon listában új tétel: „Csúszós padló” (csúszásgátló szőnyeg, rövid karom, ne rohangáljon csúszós felületen); forrás: Dog Aging Project. Tesztelői tipp.
+
 ### Állataim oldal és Profil (2026. dec. 2.)
 - **12-02 – v82:** a felső névgomb az új „Állataim” oldalra visz (kártyák: fotó, név, fajta, kor, életszakasz, következő teendő, „Bővebben”); a „Bővebben” a Profil oldalt nyitja (adatlap, emberi év, életszakasz-sáv, szerkesztés, „Ezt az állatot nézem”, Tanácsadó). A Főoldal tetején csak kis fejléc van („Profil ›”). Android vissza gomb: Profil → Állataim → Főoldal. Tesztelői javaslat.
 
