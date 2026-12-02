@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Állataim oldal és Profil (2026. dec. 2.)
+- **12-02 – v82:** a felső névgomb az új „Állataim” oldalra visz (kártyák: fotó, név, fajta, kor, életszakasz, következő teendő, „Bővebben”); a „Bővebben” a Profil oldalt nyitja (adatlap, emberi év, életszakasz-sáv, szerkesztés, „Ezt az állatot nézem”, Tanácsadó). A Főoldal tetején csak kis fejléc van („Profil ›”). Android vissza gomb: Profil → Állataim → Főoldal. Tesztelői javaslat.
+
 ### Összecsukható tájékoztatók (2026. dec. 1.)
 - **12-01 – v81:** a képernyők alján lévő tájékoztató doboz összecsukva jelenik meg („Tájékoztató – fontos tudnivalók”), koppintásra nyílik; az „A Petavira nem helyettesíti az állatorvosi vizsgálatot.” mondat továbbra is látható. A helyzethez kötött figyelmeztetések nyitva maradnak. Tesztelői javaslat.
 
