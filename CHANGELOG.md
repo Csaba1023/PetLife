@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Vegyes halállomány útmutató (2026. dec. 2.)
+- **12-02 – v84:** halaknál a „Vegyes állomány / nem tudom” választásakor útmutató jelenik meg (a fajokat egyenként, ugyanabba az akváriumba); a hal profilján „Halfaj hozzáadása ehhez az akváriumhoz” gomb (kitöltött akváriummal nyitja a felvételt). Tesztelői javaslat.
+
 ### Csúszós padló tipp (2026. dec. 2.)
 - **12-02 – v83:** kutyáknál a Gondozás → Tartás és nevelés → Otthon listában új tétel: „Csúszós padló” (csúszásgátló szőnyeg, rövid karom, ne rohangáljon csúszós felületen); forrás: Dog Aging Project. Tesztelői tipp.
 

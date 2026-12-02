@@ -3013,6 +3013,7 @@ function vProfile(){const p=S.pets.find(x=>x.id===profId);if(!p){tab='pets';retu
   const cur=pet();
   return`<button class="btn text back" data-act="tab" data-tab="pets">‹ Állataim</button>${heroHtml(p)}
   ${cur&&cur.id===p.id?'<p class="sub" style="margin-top:12px">Ezt az állatot nézed: a Főoldal, az Életút, a Gondozás és az Egészség az ő adatait mutatja.</p>':`<p style="margin-top:14px"><button class="btn" data-act="petUse" data-id="${p.id}">Ezt az állatot nézem</button></p>`}
+  ${isFishPet(p)?`<p><button class="btn ghost" data-act="fishAdd" data-id="${p.id}">Halfaj hozzáadása ehhez az akváriumhoz</button></p>`:''}
   <p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
 /* v80 (tesztelői javaslat, dec. 1.): állat nélkül a többi fül ne a kezdőképernyőt ismételje, hanem mondja meg, mi a teendő */
 const NEED_T={path:'Életút',ai:'Tanácsadó',hub:'Gondozás',health:'Egészség',food:'Táplálkozás',care:'Tartás és nevelés',prod:'Ajánlott termékek',cost:'Költségnapló',walk:'Sétanapló'};
@@ -4576,7 +4577,7 @@ function drawWizard(){
     const ttl=stock(w)?'Halfaj':sp(w).vt||(g==='emlos'||g==='egyeb'?'Fajta':'Változat'),mix=stock(w)?'Vegyes állomány / nem tudom':g==='emlos'&&!sp(w).vt?'Keverék / nem tudom':'Nem tudom';
     body=`<h2>${ttl}</h2>${w.species==='egyeb'
       ?`<label class="f"><span>Fajta (nem kötelező)</span><input name="breed" value="${esc(w.breed==='mix'?'':w.breed)}" maxlength="40"></label>`
-      :list.length?`${list.length>=BREED_Q_MIN?`<label class="f"><span>Keresés a fajták között</span><input type="search" id="wzBreedQ" value="${esc(wzQ)}" maxlength="${BREED_Q_MAX}" placeholder="pl. német, terrier" autocomplete="off" enterkeyhint="search"></label><p class="sub" id="wzBreedNone"${wzQ.trim()&&!breedHits(list,wzQ).length?'':' hidden'}>Nincs ilyen fajta a listában. Próbáld másképp, vagy válaszd: ${mix}.</p>`:''}<label class="f"><span>Válassz a listából</span><select name="breed" id="wzBreed"><option value="mix">${mix}</option>${(list.length>=BREED_Q_MIN?breedShown(list,wzQ,w.breed):list).map(b=>`<option${w.breed===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${fajtaCard(w.species,w.breed,'wzFajta')}`
+      :list.length?`${list.length>=BREED_Q_MIN?`<label class="f"><span>Keresés a fajták között</span><input type="search" id="wzBreedQ" value="${esc(wzQ)}" maxlength="${BREED_Q_MAX}" placeholder="pl. német, terrier" autocomplete="off" enterkeyhint="search"></label><p class="sub" id="wzBreedNone"${wzQ.trim()&&!breedHits(list,wzQ).length?'':' hidden'}>Nincs ilyen fajta a listában. Próbáld másképp, vagy válaszd: ${mix}.</p>`:''}<label class="f"><span>Válassz a listából</span><select name="breed" id="wzBreed"><option value="mix">${mix}</option>${(list.length>=BREED_Q_MIN?breedShown(list,wzQ,w.breed):list).map(b=>`<option${w.breed===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${stock(w)&&w.breed==='mix'?'<p class="note info" id="wzMixHint">Vegyes állományod van? Vedd fel a halfajokat egyenként: először ezt, utána a többi fajnál a „Melyik akváriumban van?” mezőnél válaszd ugyanezt az akváriumot. Így minden faj saját etetési és tartási adatot kap, és az app jelzi, ha nem férnek össze.</p>':''}${fajtaCard(w.species,w.breed,'wzFajta')}`
       :'<p class="sub">Ennél a fajnál nincs választható változat, lépj tovább.</p>'}
     ${w.species==='kutya'?(dogKnown?`<p class="sub">Méret a fajta alapján: ${SIZE_HU[dogKnown]}. Ettől függ, mikor számít felnőttnek és idősnek.</p>`
       :`<div class="f"><span>Mekkora (lesz) felnőttként?</span>${radio('size',Object.entries(SIZE_HINT),w.size)}</div><p class="sub">A nagyobb testű kutyák később nőnek fel és korábban számítanak idősnek.</p>`):''}
@@ -4980,7 +4981,9 @@ const ACT={
   fbGo(){if(chatSheet)closeSheet();tab='more';chatNote='';render({top:true});setTimeout(()=>{const h=$('#fbH');if(h)h.scrollIntoView({block:'start'})},50)},   /* v78 */
   close:closeSheet,
   pets(){tab='pets';chatNote='';closeSheet();render({top:true})},
-  petNew(){if(petCapped()){capSheet();return}wizard()},petEdit(el){wizard(el.dataset.id)},varEdit(el){wizard(el.dataset.id);W.step=2;drawWizard()},
+  petNew(){if(petCapped()){capSheet();return}wizard()},
+  /* v84 (tesztelői javaslat, Fiedler Kinga, dec. 2.): új halfaj felvétele kitöltött akváriummal */
+  fishAdd(el){const p=S.pets.find(x=>x.id===el.dataset.id);if(!p||!isFishPet(p))return;if(petCapped()){capSheet();return}wizard();Object.assign(W,{group:tileOf(p),species:p.species,breed:'mix',tank:tankOf(p),tankL:p.tankL??'',step:2});drawWizard()},petEdit(el){wizard(el.dataset.id)},varEdit(el){wizard(el.dataset.id);W.step=2;drawWizard()},
   npSp(el){npSp=el.dataset.v;render()},fitF(el){fitF=fitF===el.dataset.v?'':el.dataset.v;render()},npTab(el){npTab=el.dataset.v;render()},
   petUse(el){S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();closeSheet();if(tab==='more'||tab==='profile'||tab==='pets')tab='home';render({top:true,toToday:true})},
   profOpen(el){if(!S.pets.some(p=>p.id===el.dataset.id))return;profId=el.dataset.id;tab='profile';closeSheet();render({top:true})},
