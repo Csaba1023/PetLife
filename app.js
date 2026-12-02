@@ -2990,6 +2990,27 @@ function vAszf(){return`<div class="empty start"><h1>Felhasználási feltételek
 function vEmpty(){return`<div class="empty start"><img class="startpic" src="img/kezdo.webp" alt="Petavira – Okos gazdi, boldog családtag." width="720" height="1279"><h1 class="sr-only">Kövesd végig a kedvenced életét</h1>
   <p class="sub">Életút, egészség, táplálkozás, gondozás és tanácsadó – több mint 60 állatfajra</p>
   <p><button class="btn" data-act="petNew">Állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">Még nincs állatom</button></p>${cloud.state==='sync'?'<p class="hint">Korábban mentett adatok keresése…</p>':''}</div>`}
+/* v82 (tesztelői javaslat, Árva Balázs #22, dec. 2.): „Állataim” oldal kártyákkal és külön Profil oldal; a Főoldal csak kis fejlécet kap.
+   Minden név és szöveg esc()-kel megy ki; az azonosító csak a saját S.pets-ből jön. */
+let profId=null;
+const nextTask=p=>{try{const d=dueList(p,buildItems(p))[0];return d?d.m.t:''}catch(e){return''}};
+function vPets(){const cur=pet();
+  return`<h1>Állataim</h1>${S.pets.length?`<ul class="petcards">${S.pets.map(p=>{const st=stageOf(p),nx=nextTask(p);
+    return`<li class="card petcard${cur&&cur.id===p.id?' on':''}"><div class="who">${ava(p,1)}<div style="min-width:0"><h2>${esc(petName(p))}${cur&&cur.id===p.id?' <span class="tag">aktív</span>':''}</h2>
+    <div class="meta">${esc([p.name?speciesLabel(p):'',breedLabel(p)].filter(Boolean).join(', '))}</div>
+    <div class="meta"><b>${fmtAge(p)}</b>${st?', '+stHU(p,st).toLowerCase():''}</div>${nx?`<div class="meta nx">Következő: ${esc(nx)}</div>`:''}</div></div>
+    <button class="btn ghost small" data-act="profOpen" data-id="${p.id}">Bővebben</button></li>`}).join('')}</ul>`:'<p class="sub">Még nincs felvett állat.</p>'}
+  <p style="margin-top:14px"><button class="btn" data-act="petNew">Új állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">${S.pets.length?'Újabb állatot keresek':'Még nincs állatom'}</button></p>`}
+function heroHtml(p){const st=stageOf(p),size=sizeOf(p),sex={him:'hím',nosteny:'nőstény'}[p.sex];
+  return`<section class="hero"><div class="who">${ava(p,1)}<div style="min-width:0"><h1>${esc(petName(p))}</h1>
+   <div class="meta">${esc([p.name?speciesLabel(p).toLowerCase():'',breedLabel(p),size?SIZE_HU[size]:'',sex,p.count?p.count+' db':'',p.tankL?fmtKg(p.tankL)+' literes akvárium':''].filter(Boolean).join(', '))}</div>
+   <div class="meta"><b>${fmtAge(p)}</b>${p.est?' (becsült)':''}${st?', '+stHU(p,st).toLowerCase():''}</div>${hyTxt(p)?`<div class="meta hy">${hyTxt(p)} (becslés)</div>`:''}</div>
+   <button class="edit" data-act="petEdit" data-id="${p.id}" aria-label="Profil szerkesztése">${ic('pen')}</button></div>${trail(p)}</section>`}
+function vProfile(){const p=S.pets.find(x=>x.id===profId);if(!p){tab='pets';return vPets()}
+  const cur=pet();
+  return`<button class="btn text back" data-act="tab" data-tab="pets">‹ Állataim</button>${heroHtml(p)}
+  ${cur&&cur.id===p.id?'<p class="sub" style="margin-top:12px">Ezt az állatot nézed: a Főoldal, az Életút, a Gondozás és az Egészség az ő adatait mutatja.</p>':`<p style="margin-top:14px"><button class="btn" data-act="petUse" data-id="${p.id}">Ezt az állatot nézem</button></p>`}
+  <p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
 /* v80 (tesztelői javaslat, dec. 1.): állat nélkül a többi fül ne a kezdőképernyőt ismételje, hanem mondja meg, mi a teendő */
 const NEED_T={path:'Életút',ai:'Tanácsadó',hub:'Gondozás',health:'Egészség',food:'Táplálkozás',care:'Tartás és nevelés',prod:'Ajánlott termékek',cost:'Költségnapló',walk:'Sétanapló'};
 function vNeedPet(){return`<h1>${NEED_T[tab]||'Petavira'}</h1><div class="card needpet" style="margin-top:14px"><p>Ehhez előbb vegyél fel egy állatot: a tartalom a faja, fajtája és életkora szerint készül.</p>
@@ -3000,10 +3021,8 @@ function vHome(p){
   const tips=tipsFor(p,st),size=sizeOf(p),par=parDue(p).filter(x=>x.date-t<=30*DAY),wc=wcDue(p),sk=stockDue(p),rem=remsOf(p).map(r=>[r,remNext(r)]).filter(([,d])=>d&&d-t<=30*DAY).sort((a,c)=>a[1]-c[1]);
   const sex={him:'hím',nosteny:'nőstény'}[p.sex];
   return`${annivHtml(p)}${p.lastStage&&st&&p.lastStage!==st?`<div class="banner"><div style="flex:1">${esc(petName(p))} ${STAGE_INTO[st]||'új szakaszba'} lépett. A teendők és a tippek mostantól ehhez igazodnak.</div><button class="btn small" data-act="stageAck">Rendben</button></div>`:''}
-  <section class="hero"><div class="who">${ava(p,1)}<div style="min-width:0"><h1>${esc(petName(p))}</h1>
-   <div class="meta">${esc([p.name?speciesLabel(p).toLowerCase():'',breedLabel(p),size?SIZE_HU[size]:'',sex,p.count?p.count+' db':'',p.tankL?fmtKg(p.tankL)+' literes akvárium':''].filter(Boolean).join(', '))}</div>
-   <div class="meta"><b>${fmtAge(p)}</b>${p.est?' (becsült)':''}${st?', '+stHU(p,st).toLowerCase():''}</div>${hyTxt(p)?`<div class="meta hy">${hyTxt(p)} (becslés)</div>`:''}</div>
-   <button class="edit" data-act="petEdit" data-id="${p.id}" aria-label="Profil szerkesztése">${ic('pen')}</button></div>${trail(p)}</section>${flagHtml(FLAG[gkey(p)]?gkey(p):p.species)}${aqWarn(p,'homeAq')}
+  <section class="hero mini"><div class="who">${ava(p)}<div style="min-width:0"><h1>${esc(petName(p))}</h1><div class="meta"><b>${fmtAge(p)}</b>${p.est?' (becsült)':''}${st?', '+stHU(p,st).toLowerCase():''}</div></div>
+   <button class="profbtn" data-act="profOpen" data-id="${p.id}">Profil ›</button></div></section>${flagHtml(FLAG[gkey(p)]?gkey(p):p.species)}${aqWarn(p,'homeAq')}
   <h2>Teendők és emlékeztetők</h2>
   ${due.length||soon.length||par.length||wc||rem.length||sk?`<ul class="tasks">${due.map(i=>`<li class="${statusOf(i)}"><div><b>${esc(i.m.t)}</b><span class="when">${whenText(i)}</span>${tags(i.m)}</div><button class="btn small" data-act="tick" data-key="${i.m.key}">Megvolt</button></li>`).join('')}${wc?`<li class="${wc<t?'late':''}" id="wcDue"><div><b>Részleges vízcsere esedékes</b><span class="when">${fmtDate(wc)}${wc<t?', már elmúlt':''}</span></div><button class="btn small" data-act="wcNew">Rögzítés</button></li>`:''}
    ${par.map(x=>`<li class="${x.date<t?'late':''}"><div><b>${PAR_SHORT[x.t]} esedékes</b><span class="when">${fmtDate(x.date)}${x.date<t?', már elmúlt':''}</span></div><button class="btn small" data-act="parNew" data-t="${x.t}">Rögzítés</button></li>`).join('')}
@@ -4207,7 +4226,7 @@ function vMore(){
   const cur=pet(),th=S.settings.theme;
   const store=!cloud.uid?'Az adataid csak ezen az eszközön tárolódnak. Ha törlöd az appot vagy a böngésző adatait, elvesznek.'
     :{sync:'Szinkronizálás a fiókoddal…',cloud:'Az adataid a fiókodhoz mentve, így a többi eszközödön is megjelennek.',error:`A fiókba mentés most nem sikerült. Az eszközön megvannak az adatok, kapcsolat esetén újra megpróbálom.${cloud.err?` (hibakód: ${esc(cloud.err)})`:''}`}[cloud.state]||'Mentés ellenőrzése…';
-  return`<h1>Beállítások</h1><h2>Állataim</h2>
+  return`<h1>Beállítások</h1><h2>Állataim</h2>${S.pets.length?'<p><button class="btn text" data-act="tab" data-tab="pets">Állataim oldal ›</button></p>':''}
   ${S.pets.length?`<ul class="list">${S.pets.map(p=>{const st=stageOf(p);return`<li>${ava(p)}<button class="grow" data-act="petUse" data-id="${p.id}"><b>${esc(petName(p))}</b>${cur&&cur.id===p.id?' ✓':''}<span class="when">${fmtAge(p)}${st?', '+stHU(p,st).toLowerCase():''}</span></button><button class="btn ghost small" data-act="petEdit" data-id="${p.id}">Szerkesztés</button></li>`}).join('')}</ul>`:'<p class="sub">Még nincs felvett állat.</p>'}
   <p style="margin-top:10px"><button class="btn" data-act="petNew">Új állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">${S.pets.length?'Újabb állatot keresek':'Még nincs állatom'}</button></p>
   <h2>Fiók</h2>${accountHtml()}
@@ -4471,7 +4490,7 @@ function auErr(e){const c=String((e&&e.code)||''),m=String((e&&e.message)||'').t
   return`Most nem sikerült. Próbáld újra kicsit később.${c?` (hibakód: ${c.slice(0,40)})`:''}`}
 function renderTop(){const p=pet(),b=$('#petPill');b.hidden=!p;if(p)b.innerHTML=`${ava(p)}<b>${esc(petName(p))}</b><span aria-hidden="true">▾</span>`;
   document.documentElement.style.setProperty('--acc',GROUPS[p?grp(p):'egyeb'].c);$('#gear').setAttribute('aria-pressed',tab==='more');
-  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
+  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub',pets:'home',profile:'home'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
 let fxKey='',fxAt=0;
 function render(opt={}){
   const p=pet(),v=$('#view'),draft=$('#chatIn')?$('#chatIn').value:'';
@@ -4485,6 +4504,8 @@ function render(opt={}){
   else if(tab==='nopet')v.innerHTML=vNoPet()+infoNote('nopet');
   else if(tab==='fit')v.innerHTML=vFit()+infoNote('fit');
   else if(tab==='privacy')v.innerHTML=vPrivacy();
+  else if(tab==='pets')v.innerHTML=vPets();
+  else if(tab==='profile')v.innerHTML=vProfile();
   else if(!p)v.innerHTML=tab==='home'?vEmpty():vNeedPet();
   else if(tab==='hub')v.innerHTML=vHub(p);
   else if(tab==='home')v.innerHTML=vHome(p);
@@ -4520,7 +4541,7 @@ let navPushed=false,navSkip=false;
 function navSync(){const root=tab==='home'&&$('#sheet').hidden;
   try{if(!root&&!navPushed){history.pushState({pv:1},'');navPushed=true}else if(root&&navPushed){navPushed=false;navSkip=true;history.back()}}catch(e){}}
 addEventListener('popstate',()=>{if(navSkip){navSkip=false;return}navPushed=false;
-  if(!$('#sheet').hidden)closeSheet();else if(tab!=='home'){tab='home';chatNote='';render({top:true})}navSync()});
+  if(!$('#sheet').hidden)closeSheet();else if(tab==='profile'){tab='pets';render({top:true})}else if(tab!=='home'){tab='home';chatNote='';render({top:true})}navSync()});
 
 /* ---------- állatfelvétel (3 lépés) ---------- */
 let W=null,wzStep=0,wzPop='',wzQ='';
@@ -4955,10 +4976,12 @@ const ACT={
   tab(el){tab=el.dataset.tab;chatNote='';render({top:true,toToday:true})},
   fbGo(){if(chatSheet)closeSheet();tab='more';chatNote='';render({top:true});setTimeout(()=>{const h=$('#fbH');if(h)h.scrollIntoView({block:'start'})},50)},   /* v78 */
   close:closeSheet,
-  pets(){openSheet(`<h2>Állataim</h2><ul class="list">${S.pets.map(p=>`<li>${ava(p)}<button class="grow" data-act="petUse" data-id="${p.id}"><b>${esc(petName(p))}</b>${pet().id===p.id?' ✓':''}<span class="when">${fmtAge(p)}</span></button></li>`).join('')}</ul><button class="btn" data-act="petNew">Új állat felvétele</button><button class="btn ghost" data-act="close">Bezárás</button>`)},
+  pets(){tab='pets';chatNote='';closeSheet();render({top:true})},
   petNew(){if(petCapped()){capSheet();return}wizard()},petEdit(el){wizard(el.dataset.id)},varEdit(el){wizard(el.dataset.id);W.step=2;drawWizard()},
   npSp(el){npSp=el.dataset.v;render()},fitF(el){fitF=fitF===el.dataset.v?'':el.dataset.v;render()},npTab(el){npTab=el.dataset.v;render()},
-  petUse(el){S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();closeSheet();if(tab==='more')tab='home';render({top:true,toToday:true})},
+  petUse(el){S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();closeSheet();if(tab==='more'||tab==='profile'||tab==='pets')tab='home';render({top:true,toToday:true})},
+  profOpen(el){if(!S.pets.some(p=>p.id===el.dataset.id))return;profId=el.dataset.id;tab='profile';closeSheet();render({top:true})},
+  profAi(el){if(S.pets.some(p=>p.id===el.dataset.id))S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();tab='ai';render({top:true})},
   petDelAsk(el){const p=S.pets.find(x=>x.id===el.dataset.id);confirmSheet('Biztosan törlöd?',`${esc(petName(p))} profilja, eseményei és beszélgetései véglegesen törlődnek.`,'Igen, törlöm','petDel',p.id)},
   petDel(el){const id=el.dataset.id;S.pets=S.pets.filter(p=>p.id!==id);S.events=S.events.filter(e=>e.petId!==id);delete S.chat[id];delete S.ai[id];if(S.settings.activePetId===id)S.settings.activePetId=null;save('chat','photo_'+id);closeSheet();tab='home';render({top:true});toast('Állat törölve')},
   wzGroup(el){readWizard();const v=el.dataset.v;if(W.group!==v){wzPop='g';wzQ='';W.group=v;W.species=v==='egyeb'?'egyeb':'';W.breed='mix';W.size='';W.weight=''}W.err='';drawWizard()},
