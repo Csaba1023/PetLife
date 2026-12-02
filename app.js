@@ -758,6 +758,8 @@ const HOME={
  kutya:[['Fekhely','Akkora legyen, hogy kinyújtózva is elférjen rajta, és tedd nyugodt, huzatmentes helyre. Kölyöknek mosható, strapabíró, idős kutyának vastag, ortopéd fekhely való.','Trixie, Ferplast, Hunter'],
   ['Hordozó vagy szobakennel','Akkora kell, hogy fel tudjon állni, meg tudjon fordulni és el tudjon nyúlni benne. Pihenőhelyként szoktasd meg, büntetésre ne használd.','Ferplast, Trixie, Savic'],
   ['Tálak','Stabil, csúszásmentes, könnyen tisztítható tál (rozsdamentes acél vagy kerámia). Friss víz mindig legyen előtte.','Trixie, Hunter'],
+  /* v83 (tesztelői tipp, Molnár Béla #27, dec. 2.) – forrás: Dog Aging Project, Mobility Tips and Tricks for Senior Dogs (dapMob) */
+  ['Csúszós padló','Parkettán, laminált padlón vagy járólapon a kutya elcsúszhat, és meg is ijedhet tőle. A gyakori útvonalakra (fekhely, tál, ajtó, lépcső) tegyél csúszásgátló aljú szőnyeget vagy futószőnyeget, a karmát tartsd rövidre, és ne hagyd, hogy csúszós felületen rohangáljon, ugráljon. Kölyöknél és idős kutyánál különösen fontos.',''],
   ['Nyakörv, hám, póráz','A hám ne dörzsöljön és ne akadályozza a váll mozgását. Kölyöknél állítható méretet válassz, mert gyorsan kinövi.','Julius-K9, Hunter, Flexi, Trixie'],
   ['Kölyökkori higiénia','A szobatisztaság kialakulásáig segíthet a kutyapelenka, de a cél a kinti ürítés.','Trixie, Savic'],
   ['Ha kint is tartod','Szigetelt, száraz, szélvédett kutyaház és árnyék kell. Kutyát tartósan kikötve tartani jogszabály tiltja.','Trixie, Ferplast, Kerbl']],
@@ -951,6 +953,7 @@ function tripMore(p,k){
   <button class="btn text" style="margin-top:6px" data-act="tripReset">Lista ürítése</button></div>`}
 /* ---------- források: az útmutatók számadatai innen származnak ---------- */
 const SRC={
+ dapMob:['Dog Aging Project: Mobility Tips and Tricks for Senior Dogs','https://dogagingproject.org/mobility-tips-and-tricks-for-senior-dogs/'],
  vcaChinF:['VCA Animal Hospitals: Chinchillas – Feeding','https://vcahospitals.com/know-your-pet/chinchillas---feeding'],vcaChinO:['VCA Animal Hospitals: Chinchillas – Owning','https://vcahospitals.com/know-your-pet/chinchillas-owning'],
  rspcaChin:['RSPCA: Creating a Good Home for Chinchillas','https://www.rspca.org.uk/adviceandwelfare/pets/rodents/chinchillas/environment'],merckChin:['Merck Veterinary Manual: Providing a Home for a Chinchilla','https://www.merckvetmanual.com/all-other-pets/chinchillas/providing-a-home-for-a-chinchilla'],
  bcChin:['Blue Cross: Chinchilla Care Guide','https://www.bluecross.org.uk/advice/chinchilla/chinchilla-care'],
@@ -972,7 +975,7 @@ const SRC={
  airKLM:['KLM: Flying with your pet in the cabin or hold','https://www.klm.com/information/pets/reservation'],airTK:['Turkish Airlines: Traveling with Pets','https://www.turkishairlines.com/en-us/any-questions/traveling-with-pets/'],
  airLOT:['LOT: Animal in the cabin','https://www.lot.com/us/en/journey/special-services/traveling-with-pets/pet-in-cabin'],airLOT2:['LOT: Animal in the baggage hold','https://www.lot.com/us/en/journey/special-services/traveling-with-pets/animal-in-hold']};
 const BIRD_SRC_F=['merckBird','rspcaBirdF','lafSwitch','petmdBird'],BIRD_SRC_T=['lafHome','rspcaBirdT','nebihBirds','euPets'],EU_SRC=['euPets','nebihPets'];
-const GSRC={kutya:{trip:EU_SRC},macska:{trip:EU_SRC},nyul:{trip:['euPets']},tengerimalac:{trip:['euPets']},horcsog:{trip:['euPets']},
+const GSRC={kutya:{care:['dapMob'],trip:EU_SRC},macska:{trip:EU_SRC},nyul:{trip:['euPets']},tengerimalac:{trip:['euPets']},horcsog:{trip:['euPets']},
  csincsilla:{food:['vcaChinF','bcChin'],care:['rspcaChin','merckChin','bcChin','vcaChinO'],trip:['rspcaChin','bcChin','euPets']},
  goreny:{food:['vcaFerF','merckFer','lafFer'],care:['merckFer','merckFer2','vcaFerH','lafFer','bcFer'],trip:EU_SRC},
  hullamos:{food:BIRD_SRC_F,care:['lafBudgie','lafHome','lafTrain','rspcaBirdT','vcaHaz','merckTox'],trip:BIRD_SRC_T},
