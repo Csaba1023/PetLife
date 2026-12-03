@@ -2207,8 +2207,9 @@ const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legal�
   Platti:{l:54},Molli:{l:81,n:4},'Xifó (kardfarkú hal)':{l:108},'Vörös neonhal':{l:54,n:8},'Zebradánió':{l:81,n:8},'Szumátrai díszmárna':{l:72,n:8,nt:'kevesebb hal mellett agresszív, és megcsipkedi más halak úszóit'},
   'Vitorláshal':{l:200},'Diszkoszhal':{l:255,n:5},'Gurámi':{l:54,lt:'legalább kb. 54 literes (a törpegurámi egy párjának)'},'Algaevő harcsa (ancistrus)':{l:54},'Razbóra':{l:54,n:8},'Törpesügér':{l:54,n:2,nt:'párban tartsd'},
   'Malawi-sügér':{l:154},Koi:{pond:1,n:5},'Bohóchal':{l:110},'Zöld korallsügér':{n:6,nt:'egyedül stresszes'},
-  harcoshal:{l:10,li:19},
-  'Neocaridina (red cherry és színváltozatai)':{l:38,n:10,nt:'hogy biztosan legyen hím és nőstény'},'Amanogarnéla':{l:38},'Floridai kék rák':{l:113},'Mexikói törperák (CPO)':{l:38}};
+  harcoshal:{l:10,li:19}};
+/* v85: gerinctelenek akváriummérete/létszáma külön táblában (a FISHX csak halfajlapra mutat) */
+const INVX={'Neocaridina (red cherry és színváltozatai)':{l:38,n:10,nt:'hogy biztosan legyen hím és nőstény'},'Amanogarnéla':{l:38},'Floridai kék rák':{l:113},'Mexikói törperák (CPO)':{l:38}};
 const FT={cold:['Aranyhal','Koi'],coldOk:['Aranyhal','Zebradánió','Koi'],nip:['Szumátrai díszmárna'],long:['Vitorláshal','Gurámi','Guppi','harcoshal'],
   eats:{'Vitorláshal':['Neonhal','Vörös neonhal']},cichl:['Vitorláshal','Diszkoszhal','Malawi-sügér'],doktor:['Palettás doktorhal','Sárga doktorhal']};
 const fkey=p=>p.species==='harcoshal'?'harcoshal':INVS.has(p.species)?((BREEDS[p.species]||[]).includes(p.breed)?p.breed:INVGEN[p.species]):stock(p)&&p.breed&&p.breed!=='mix'&&FISH[p.breed]&&!FISH[p.breed].gen?p.breed:null;
@@ -2251,7 +2252,7 @@ const SEXK={harcoshal:{},Guppi:{f:2,t:'Guppinál egy hímre 2–3 nőstény juss
   'Malawi-sügér':{f:2,t:'Malawi-sügérnél egy hímre több nőstény jusson'},'Gurámi':{m:'A gurámihímek territoriálisak: két hímet csak nagyon nagy akváriumban tarts.'},
   Mandarinhal:{m:'A mandarinhal-hímek hevesen verekednek: egy példányt vagy egy hím–nőstény párt tarts.'},'Xifó (kardfarkú hal)':{m:'Szűk helyen a xifóhímek sokat marakodnak a rangsorért: bőséges hely kell nekik.'}};
 const intOr=(v,d=null)=>{const n=typeof v==='number'?v:parseInt(String(v==null?'':v).trim(),10);return Number.isInteger(n)&&n>=0?n:d};
-function fishWarns(k,count,tankL,males){const X=FISHX[k]||{},S2=SEXK[k],w=[],n=fname(k),c=intOr(count),m=intOr(males),L=typeof tankL==='number'?tankL:numHU(String(tankL||''));
+function fishWarns(k,count,tankL,males){const X=FISHX[k]||INVX[k]||{},S2=SEXK[k],w=[],n=fname(k),c=intOr(count),m=intOr(males),L=typeof tankL==='number'?tankL:numHU(String(tankL||''));
   if(X.pond)w.push('A koi kerti tóba való: felnőttnek kb. 38 liter víz kell a testhossza minden 2,5 centiméterére, és a tó legalább 0,9–1,8 m mély legyen.');
   if(L>0&&X.l&&L<X.l)w.push(k==='harcoshal'?`A harcoshalnak legalább kb. 10 literes akvárium kell; a megadott ${fmtKg(L)} liter ennél kevesebb.`:`${az(n)} ${n.toLowerCase()} számára ${X.lt||'legalább kb. '+X.l+' literes'} akváriumot ajánlanak; a megadott ${fmtKg(L)} liter ennél kevesebb.`);
   else if(L>0&&X.li&&L<X.li)w.push(`A harcoshalnak az ideális akvárium 19–38 liter vagy több; a megadott ${fmtKg(L)} liter a legkisebb ajánlott méretet eléri, de ennél kevesebb.`);
