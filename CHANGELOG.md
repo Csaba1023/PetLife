@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Jó társak (2026. dec. 3.)
+- **12-03 – v87:** a hal- és gerinctelen-fajlapon új „Jó társak” sor a „Kivel nem tartható?” fölött: azok a fajok, amelyekkel nincs ütközés, azonos a víztípus, és a hőmérséklet (≥ 2 °C) és a pH (≥ 0,5) tartománya átfed; halak és gerinctelenek külön, 12 név fölött „+N további”.
+
 ### Új csigák és páncélosharcsák (2026. dec. 3.)
 - **12-03 – v86:** akváriumi csiga: szellemcsiga (Filopaludina martensi), lávacsiga (Faunus ater), herkules csiga (Brotia herculea); édesvízi díszhal: borsos, panda, Sterba és törpe páncélosharcsa saját fajlappal (Seriously Fish); a régi „Páncélosharcsa” (bronz) megmarad, albínó megjegyzéssel. Tesztelői javaslat.
 
