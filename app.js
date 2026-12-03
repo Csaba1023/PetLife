@@ -170,7 +170,7 @@ const BREEDS={
   axolotl:['Vad színezetű','Leucisztikus (rózsaszín)','Albínó','Arany albínó','Melanoid'],
   levelibeka:['Korallujjú levelibéka','Vörösszemű levelibéka'],
   unka:['Kínai tűzhasú unka','Vöröshasú unka'],
-  edesvizi:['Guppi','Neonhal','Aranyhal','Páncélosharcsa','Díszsügér','Szivárványhal','Platti','Molli','Xifó (kardfarkú hal)','Vörös neonhal','Zebradánió','Szumátrai díszmárna','Vitorláshal','Diszkoszhal','Gurámi','Algaevő harcsa (ancistrus)','Razbóra','Törpesügér','Malawi-sügér','Koi'],
+  edesvizi:['Guppi','Neonhal','Aranyhal','Páncélosharcsa','Borsos páncélosharcsa','Panda páncélosharcsa','Sterba páncélosharcsa','Törpe páncélosharcsa','Díszsügér','Szivárványhal','Platti','Molli','Xifó (kardfarkú hal)','Vörös neonhal','Zebradánió','Szumátrai díszmárna','Vitorláshal','Diszkoszhal','Gurámi','Algaevő harcsa (ancistrus)','Razbóra','Törpesügér','Malawi-sügér','Koi'],
   tengeri:['Bohóchal','Palettás doktorhal','Sárga doktorhal','Mandarinhal','Királygramma','Zöld korallsügér'],
   madarpok:['Chilei rózsaszín madárpók','Mexikói vöröstérdű madárpók','Göndörszőrű madárpók','Fehértérdű madárpók','Brazil fekete madárpók'],
   botsaska:['Indiai botsáska','Ausztrál óriás botsáska'],
@@ -178,7 +178,7 @@ const BREEDS={
   /* v85: csak uniós tiltólistán NEM szereplő fajok (a márványrák, a vörös mocsári rák, a yabby, az óriás tekercscsiga és az almacsiga kimarad) */
   garnela:['Neocaridina (red cherry és színváltozatai)','Kristálygarnéla (Caridina)','Amanogarnéla'],
   rak:['Kubai kék rák','Floridai kék rák','Mexikói törperák (CPO)'],
-  csiga:['Postakürt csiga','Neritacsiga','Tornyos csiga (maláj)','Csigaevő csiga']};
+  csiga:['Postakürt csiga','Neritacsiga','Tornyos csiga (maláj)','Csigaevő csiga','Szellemcsiga (Filopaludina martensi)','Lávacsiga (Faunus ater)','Herkules csiga (Brotia herculea)']};
 for(const k in BREEDS)BREEDS[k].sort((a,b)=>a.localeCompare(b,'hu'));
 
 const STAGES=['kolyok','novendek','felnott','idos'];
@@ -2100,7 +2100,12 @@ const FISH={
  Guppi:{n:'Guppi (Poecilia reticulata)',cm:'legfeljebb 5–6 cm',tank:'legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[17,28],ph:[6.8,8.5],gh:[8,30],soc:'Nagyon békés; csoportban tartsd, egy hímre 2–3 nőstény jusson. Úszócsipkedő halak (pl. szumátrai díszmárna) mellé ne tedd.',feed:'Szinte minden eleséget elfogad.',note:'Keményvízi hal. Elevenszülő: a vemhesség 4–6 hét, egy alomban 5–100 ivadék lehet, és a nőstény hím nélkül is fél évig vagy tovább szaporodhat; a felnőttek megeszik az ivadékot.',src:['sfGuppy','pmGuppy']},
  Neonhal:{n:'Neonhal (Paracheirodon innesi)',cm:'3 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes',t:[21,25],ph:[4,7.5],gh:[1,12],soc:'Békés rajhal: legalább 8–10 példányt tarts.',feed:'Mindenevő: a száraz eleség mellé élő vagy fagyasztott szúnyoglárvát, vízibolhát is adj.',note:'Stabil hőmérséklet, gyenge fény és növények kellenek neki. Hajlamos a neonhalbetegségre, amely előrehaladott állapotban gyakorlatilag gyógyíthatatlan: gondosan válaszd ki a halakat.',src:['sfNeon']},
  Aranyhal:{n:'Aranyhal (Carassius auratus)',cm:'fajtától függően akár 45 cm',tank:'fiatalnak legalább kb. 75 liter; ökölszabály: kb. 19 liter a testhossz minden 2,5 centiméterére (egy másik forrás szerint halanként legalább 60 liter)',t:[10,24],ph:[6.5,7.5],soc:'Egyedül vagy csoportban is tartható; társnak hidegvízi halak valók (más aranyhal, zebradánió).',feed:'Aranyhalnak készült eleséget adj (trópusi lemezest ne), mellé zöldséget (borsó, spenót). A süllyedő pellet csökkenti a levegőnyelést. Naponta egyszer, 1–2 perc alatt elfogyó adagot kapjon.',note:'Sok szennyezést termel: a szűrő óránként legalább a víz négyszeresét forgassa át. Megeszi a növényeket; lenyelhető méretű kavics ne legyen az aljzatban. Fűtés általában nem kell.',src:['pmGold','rspcaFishE','rspcaFishD']},
- 'Páncélosharcsa':{n:'Páncélosharcsa – a bronz páncélosharcsa (Osteogaster aenea) adatai',cm:'7,5 cm',tank:'legalább 80 × 30 cm alapterületű, kb. 72 literes',t:[21,27],ph:[6,8],gh:[2,15],soc:'Békés, társas fenéklakó: legalább 4–6 példányt tarts.',feed:'Süllyedő száraz eleség és kis élő vagy fagyasztott eleség (szúnyoglárva, tubifex).',note:'Finom homok való neki (a lekerekített kavics is jó, ha nagyon tiszta). Időnként a felszínre jön levegőért: ez természetes. A mellúszója tüskéje megszúrhat: hálózáskor vigyázz.',src:['sfCory']},
+ 'Páncélosharcsa':{n:'Páncélosharcsa – a bronz páncélosharcsa (Osteogaster aenea) adatai',cm:'7,5 cm',tank:'legalább 80 × 30 cm alapterületű, kb. 72 literes',t:[21,27],ph:[6,8],gh:[2,15],soc:'Békés, társas fenéklakó: legalább 4–6 példányt tarts.',feed:'Süllyedő száraz eleség és kis élő vagy fagyasztott eleség (szúnyoglárva, tubifex).',note:'Finom homok való neki (a lekerekített kavics is jó, ha nagyon tiszta). Időnként a felszínre jön levegőért: ez természetes. A mellúszója tüskéje megszúrhat: hálózáskor vigyázz. Albínó színváltozata is van (tenyésztett forma).',src:['sfCory','sfCoryAlb']},
+ /* v86 (tesztelői javaslat, Fiedler Kinga, dec. 3.): páncélosharcsa-fajok – Seriously Fish (2024-től új nemzetségnevek: Hoplisoma, Gastrodermus) */
+ 'Borsos páncélosharcsa':{n:'Borsos (foltos) páncélosharcsa (Hoplisoma paleatum, korábban Corydoras paleatus)',cm:'7 cm',tank:'legalább 61 × 38 cm alapterületű, kb. 70 literes',t:[22,26],ph:[6,7],gh:[0,12],soc:'Békés, csoportban érzi jól magát: több példányt tarts.',feed:'Mindenevő: jó minőségű süllyedő száraz eleség, mellé rendszeresen kis élő és fagyasztott eleség.',note:'Finom homok vagy lekerekített, tiszta aljzat való neki; a felszínre néha feljön levegőért, ez természetes.',src:['sfPaleatum']},
+ 'Panda páncélosharcsa':{n:'Panda páncélosharcsa (Hoplisoma panda, korábban Corydoras panda)',cm:'5 cm',tank:'legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[22,25],ph:[6,7.4],gh:[1,12],soc:'Békés: legalább 6 példányt tarts.',feed:'Mindenevő: süllyedő száraz eleség, mellé kis élő és fagyasztott eleség.',note:'Hűvösebb vizet kedvel: a tartósan meleg víz jelentősen megrövidítheti az életét.',src:['sfPanda']},
+ 'Sterba páncélosharcsa':{n:'Sterba páncélosharcsa (Hoplisoma sterbai, korábban Corydoras sterbai)',cm:'6,5 cm',tank:'kis csapatnak legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[24,28],ph:[6,7.6],gh:[1,15],soc:'Békés: legalább 6 példányt tarts. Kis pontylazacok, pontyfélék, labirintkopoltyúsok, törpesügérek és más békés harcsák mellé való.',feed:'Mindenevő: süllyedő száraz eleség, mellé kis élő és fagyasztott eleség.',note:'Melegebb, egyenletes hőmérsékletű vizet kér (24–28 °C).',src:['sfSterbai']},
+ 'Törpe páncélosharcsa':{n:'Törpe páncélosharcsa (Gastrodermus pygmaeus, korábban Corydoras pygmaeus)',cm:'3 cm',tank:'legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[22,26],ph:[6.4,7.4],gh:[0,8],soc:'Békés, szorosan együtt úszó rajhal: legalább 6, inkább 10 vagy több példányt tarts. Más apró halakkal is jól rajzik.',feed:'Apró szemcséjű süllyedő eleség, mellé apró élő és fagyasztott eleség.',note:'A legtöbb rokonától eltérően a víz középső rétegében úszik, nem csak a talajon.',src:['sfPygmaeus']},
  'Díszsügér':{n:'Díszsügér',gen:'A „díszsügér” gyűjtőnév: a fajok mérete, vízigénye és vérmérséklete nagyon eltér, ezért ehhez a névhez nincs fajlap és célérték. Ha a halad a listában szerepel (törpesügér, Malawi-sügér, vitorláshal, diszkoszhal), válaszd azt a profilban; egyébként nézz utána a saját fajodnak.',src:[]},
  'Szivárványhal':{n:'Szivárványhal – a Boeseman- és a törpe szivárványhal adatai',cm:'8 cm (törpe), illetve 11 cm (Boeseman)',tank:'legalább 60 × 30 × 30 cm-es (törpe), illetve 120 × 30 × 30 cm-es (Boeseman)',t:[23,30],ph:[6.8,8],gh:[5,20],soc:'Nagyon békés, mozgékony rajhal: legalább 6–8 példányt tarts.',feed:'Szinte minden eleséget elfogad.',note:'Sűrű növényzet és szabad úszótér kell neki, jó vízminőséggel. A Boeseman-szivárványhal 27–30 °C-os, keményebb vizet kíván, a törpe szivárványhal 23–28 °C-osat.',src:['sfBoes','sfPraecox']},
  Platti:{n:'Platti (Xiphophorus maculatus)',cm:'5 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes',t:[20,26],ph:[7,8.2],gh:[10,30],soc:'Nagyon békés; egy hímre több nőstény jusson.',feed:'Nem válogatós: a száraz, a fagyasztott és az élő eleséget is elfogadja.',note:'Közepesen kemény vagy keményebb, lúgos víz kell neki: lágy, savas vízben nem érzi jól magát.',src:['sfPlaty']},
@@ -2183,6 +2188,19 @@ const INVD={
    soc:'Békés; a csigaevő csiga megeszi.',
    feed:'Az aljzatban maradék eleséget és szerves törmeléket eszik.',
    note:'Nappal az aljzatban turkál: átforgatja és szellőzteti. Egyetlen nőstény is népességet alapíthat, ezért ha egyszer bekerül, nehéz megszabadulni tőle. '+INV_CU},
+ /* v86 (tesztelői javaslat, Fiedler Kinga, dec. 3.) – egyik sincs az uniós inváziós listán */
+ 'Szellemcsiga (Filopaludina martensi)':{g:'csiga',cm:'kb. 5 cm',t:[23,26],ph:[7,8.5],tank:'Legalább kb. 38 literes akvárium.',
+   soc:'Békés, a társakat és a növényeket nem bántja.',
+   feed:'Mindenevő dögevő: biofilmet, puha algát és bomló szerves anyagot legel.',
+   note:'Elevenszülő: a kicsik az anya testében fejlődnek. 6,5 alatti pH-n a háza oldódik. Ne keverd össze a rokon kínai mocsáricsigával (Cipangopaludina chinensis): az az uniós inváziós listán van, tartása tilos. '+INV_CU},
+ 'Lávacsiga (Faunus ater)':{g:'csiga',cm:'legfeljebb 9 cm',t:[21.5,25],ph:[7,8.5],tank:'Legalább kb. 38 literes akvárium.',
+   soc:'Békés, a növényeket nem bántja.',
+   feed:'Mindenevő: algát, szerves törmeléket és eleséget is eszik.',
+   note:'Édesvízben nem szaporodik el: a szaporodásához valószínűleg brakk- vagy sós víz kell. Savas vízben a háza kopik, ezért semleges vagy enyhén lúgos víz való neki. '+INV_CU},
+ 'Herkules csiga (Brotia herculea)':{g:'csiga',cm:'akár 10 cm',t:[22,28],ph:[6.5,8],gh:[5,15],tank:'Legalább kb. 38 literes akvárium.',
+   soc:'Teljesen békés: a társakat és az egészséges élő növényt nem bántja.',
+   feed:'Sokat eszik: zöldséget és haleleség-tablettát adj neki; jól etetve a növényeket nem bántja.',
+   note:'Oxigéndús, mozgó vizet kér: ha folyton a vízfelszínen ül, a víz túl meleg vagy túl álló. Külön ivarú, de az ivarok nem különböztethetők meg; kb. 2 évesen (kb. 6 cm-esen) ivarérett. '+INV_CU},
  'Csigaevő csiga':{g:'csiga',
    soc:'Más csigákat (pl. postakürt, tornyos csiga) vadászik és megeszik: csak akkor tedd be, ha a csigák számát csökkenteni szeretnéd.',
    feed:'Elsősorban csigát eszik; ha nincs, haleleséget és fagyasztott, húsos eleséget is.',
@@ -2203,7 +2221,7 @@ function invPair(a,b){const r=[],ga=invG(a),gb=invG(b);
   return r}
 const invCard=p=>{const k=fkey(p),f=INVD[k]||{},G=wGoals(p),row=(n,v)=>v?`<li><div style="flex:1"><b>${n}</b><span class="when">${v}</span></div></li>`:'',rg=(x,u)=>G[x]?wGoal(x,G[x])+(u?' '+u:''):'';
   return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${esc(k)}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row('Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Jó tudni',f.note)}</ul>`}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(k)}</div>`};
-const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legalább kb. 75 literes'},'Páncélosharcsa':{l:72,n:4},'Szivárványhal':{l:54,lt:'legalább kb. 54 literes (a törpe szivárványhalnak; a Boeseman-félének 120 cm hosszú)',n:6},
+const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legalább kb. 75 literes'},'Páncélosharcsa':{l:72,n:4},'Borsos páncélosharcsa':{l:70},'Panda páncélosharcsa':{l:41,n:6},'Sterba páncélosharcsa':{l:41,n:6},'Törpe páncélosharcsa':{l:41,n:6,nt:'inkább 10 vagy több'},'Szivárványhal':{l:54,lt:'legalább kb. 54 literes (a törpe szivárványhalnak; a Boeseman-félének 120 cm hosszú)',n:6},
   Platti:{l:54},Molli:{l:81,n:4},'Xifó (kardfarkú hal)':{l:108},'Vörös neonhal':{l:54,n:8},'Zebradánió':{l:81,n:8},'Szumátrai díszmárna':{l:72,n:8,nt:'kevesebb hal mellett agresszív, és megcsipkedi más halak úszóit'},
   'Vitorláshal':{l:200},'Diszkoszhal':{l:255,n:5},'Gurámi':{l:54,lt:'legalább kb. 54 literes (a törpegurámi egy párjának)'},'Algaevő harcsa (ancistrus)':{l:54},'Razbóra':{l:54,n:8},'Törpesügér':{l:54,n:2,nt:'párban tartsd'},
   'Malawi-sügér':{l:154},Koi:{pond:1,n:5},'Bohóchal':{l:110},'Zöld korallsügér':{n:6,nt:'egyedül stresszes'},
@@ -2406,16 +2424,24 @@ Object.assign(SRC,{
  invChewyNer:['Chewy: Nerite Snail Care Guide','https://www.chewy.com/education/fish/general/nerite-snail-care-guide'],
  invAqueonSn:['Aqueon: Types of Aquarium Snails','https://aqueon.com/articles/types-of-aquarium-snails'],
  invChewyAss:['Chewy: Keeping Assassin Snails','https://www.chewy.com/education/fish/general/keeping-assassin-snails'],
+ invPaWiz:['Planted Aquaria: White Wizard Snail (Filopaludina martensi)','https://plantedaquaria.ca/shop/livestock/snails/white-wizard-snail/'],
+ invGensouWiz:['Gensou: White Wizard Snail Care Guide','https://gensou.sg/?p=23747'],
+ invAdFaunus:['Aquariadise: Black Devil Snail (Faunus ater) Care Guide','https://aquariadise.com/caresheet-faunus-ater/'],
+ invFkFaunus:['Fishkeeper: Lava Snail','https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/lava-snail'],
+ invWhBrotia:['Whitlyn Aquatics: White Hercules Snail (Brotia herculea)','https://whitlynaquatics.com/products/white-hercules-snail-brotia-herculea'],
+ invAlBrotia:['AquaLibs: Brotia herculea (Hercules Snail)','https://aqualibs.com/aquarium-snails/brotia-herculea-hercules-snail/'],
+ invAgBrotia:['Aquarium Glaser: Brotia herculea','https://www.aquariumglaser.de/en/fish-archives/brotia_herculea_en/'],
+ invAmBrotia:['Aquatic Motiv: Hercules Snail','https://aquaticmotiv.com/a/careguides/inverts/hercules-snail'],
  invEuIas:['EUR-Lex: az uniós szempontból veszélyes inváziós idegenhonos fajok jegyzéke (2016/1141, egységes szerkezet)','https://eur-lex.europa.eu/eli/reg_impl/2016/1141/2025-08-07/eng'],
  invEuPom:['EUR-Lex: 2012/697/EU határozat a Pomacea nemzetségről','https://eur-lex.europa.eu/eli/dec_impl/2012/697/oj']});
 Object.assign(GSRC,{
  garnela:{food:['invAcoCherry','invSsCrs'],care:['invAcoCherry','invSsCrs','invWikiAmano'],trip:['rspcaFishE','merckAqEnv']},
  rak:{food:['invTsfCpo','invMfAlleni'],care:['invMfAlleni','invTsfCpo','invFwsCub','invEuIas'],trip:['rspcaFishE','merckAqEnv']},
- csiga:{food:['invTsfRam','invChewyNer','invChewyAss'],care:['invTsfRam','invChewyNer','invAqueonSn','invChewyAss','invEuIas','invEuPom'],trip:['rspcaFishE','merckAqEnv']}});
+ csiga:{food:['invTsfRam','invChewyNer','invChewyAss','invGensouWiz','invAdFaunus','invAgBrotia'],care:['invTsfRam','invChewyNer','invAqueonSn','invChewyAss','invPaWiz','invGensouWiz','invAdFaunus','invFkFaunus','invWhBrotia','invAlBrotia','invAgBrotia','invAmBrotia','invEuIas','invEuPom'],trip:['rspcaFishE','merckAqEnv']}});
 
 {const SF='https://www.seriouslyfish.com/species/',PM='https://www.petmd.com/fish/',MA='https://www.fishkeeper.co.uk/fish/',MV='https://www.merckvetmanual.com/',RS='https://www.rspca.org.uk/adviceandwelfare/pets/fish/';
  Object.assign(SRC,{
- sfGuppy:['Seriously Fish: Poecilia reticulata (guppi)',SF+'poecilia-reticulata'],sfNeon:['Seriously Fish: Paracheirodon innesi (neonhal)',SF+'paracheirodon-innesi/'],sfCory:['Seriously Fish: Osteogaster aenea (bronz páncélosharcsa)',SF+'osteogaster-aenea'],
+ sfGuppy:['Seriously Fish: Poecilia reticulata (guppi)',SF+'poecilia-reticulata'],sfNeon:['Seriously Fish: Paracheirodon innesi (neonhal)',SF+'paracheirodon-innesi/'],sfCory:['Seriously Fish: Osteogaster aenea (bronz páncélosharcsa)',SF+'osteogaster-aenea'],sfCoryAlb:['Seriously Fish: Osteogaster aenea – albínó forma (Notes)',SF+'osteogaster-aenea/'],sfPaleatum:['Seriously Fish: Hoplisoma paleatum (borsos páncélosharcsa)',SF+'hoplisoma-paleatum'],sfPanda:['Seriously Fish: Hoplisoma panda (panda páncélosharcsa)',SF+'hoplisoma-panda'],sfSterbai:['Seriously Fish: Hoplisoma sterbai (Sterba páncélosharcsa)',SF+'hoplisoma-sterbai'],sfPygmaeus:['Seriously Fish: Gastrodermus pygmaeus (törpe páncélosharcsa)',SF+'gastrodermus-pygmaeus'],
  sfPlaty:['Seriously Fish: Xiphophorus maculatus (platti)',SF+'xiphophorus-maculatus'],sfSword:['Seriously Fish: Xiphophorus hellerii (xifó)',SF+'xiphophorus-hellerii'],sfMolly:['Seriously Fish: Poecilia sphenops (molli)',SF+'poecilia-sphenops'],
  sfCard:['Seriously Fish: Paracheirodon axelrodi (vörös neonhal)',SF+'paracheirodon-axelrodi'],sfTiger:['Seriously Fish: Puntigrus tetrazona (szumátrai díszmárna)',SF+'puntigrus-tetrazona'],sfDanio:['Seriously Fish: Danio rerio (zebradánió)',SF+'danio-rerio'],
  sfRasb:['Seriously Fish: Trigonostigma heteromorpha (ékfoltos razbóra)',SF+'trigonostigma-heteromorpha'],sfAngel:['Seriously Fish: Pterophyllum scalare (vitorláshal)',SF+'pterophyllum-scalare/'],sfAnc:['Seriously Fish: Ancistrus (algaevő harcsa)',SF+'ancistrus-cf-cirrhosus/'],

@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Új csigák és páncélosharcsák (2026. dec. 3.)
+- **12-03 – v86:** akváriumi csiga: szellemcsiga (Filopaludina martensi), lávacsiga (Faunus ater), herkules csiga (Brotia herculea); édesvízi díszhal: borsos, panda, Sterba és törpe páncélosharcsa saját fajlappal (Seriously Fish); a régi „Páncélosharcsa” (bronz) megmarad, albínó megjegyzéssel. Tesztelői javaslat.
+
 ### Akváriumi gerinctelenek (2026. dec. 3.)
 - **12-03 – v85:** új fajok a Hal csoportban: törpegarnéla (Neocaridina, kristálygarnéla, amano), akváriumi rák (kubai kék, floridai kék, mexikói törperák), akváriumi csiga (postakürt, nerita, tornyos, csigaevő) – fajlap, vízértékek, közös akvárium, társítási figyelmeztetések (hal ↔ garnéla, nagy rák, csigaevő), étrend, gondozás, otthon, „Kinek való?”, források, fajképek. Uniós tiltás miatt kimarad: márványrák, vörös mocsári rák, yabby, óriás tekercscsiga, almacsiga. Tesztelői javaslat.
 
