@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Akváriumi gerinctelenek (2026. dec. 3.)
+- **12-03 – v85:** új fajok a Hal csoportban: törpegarnéla (Neocaridina, kristálygarnéla, amano), akváriumi rák (kubai kék, floridai kék, mexikói törperák), akváriumi csiga (postakürt, nerita, tornyos, csigaevő) – fajlap, vízértékek, közös akvárium, társítási figyelmeztetések (hal ↔ garnéla, nagy rák, csigaevő), étrend, gondozás, otthon, „Kinek való?”, források, fajképek. Uniós tiltás miatt kimarad: márványrák, vörös mocsári rák, yabby, óriás tekercscsiga, almacsiga. Tesztelői javaslat.
+
 ### Vegyes halállomány útmutató (2026. dec. 2.)
 - **12-02 – v84:** halaknál a „Vegyes állomány / nem tudom” választásakor útmutató jelenik meg (a fajokat egyenként, ugyanabba az akváriumba); a hal profilján „Halfaj hozzáadása ehhez az akváriumhoz” gomb (kitöltött akváriummal nyitja a felvételt). Tesztelői javaslat.
 

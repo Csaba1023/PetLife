@@ -109,6 +109,8 @@ const SPECIES={kutya:{n:'Kutya',g:'emlos'},macska:{n:'Macska',g:'emlos'},nyul:{n
   axolotl:{n:'Axolotl',g:'keteltu'},levelibeka:{n:'Levelibéka',g:'keteltu'},unka:{n:'Unka',g:'keteltu'},nyilmeregbeka:{n:'Nyílméregbéka',g:'keteltu'},szarvasbeka:{n:'Szarvasbéka',g:'keteltu'},torpekarmosbeka:{n:'Törpe karmosbéka',g:'keteltu'},
   tigrisszalamandra:{n:'Tigrisszalamandra',g:'keteltu'},bordasgote:{n:'Bordás gőte',g:'keteltu'},tuzhasugote:{n:'Tűzhasú gőte',g:'keteltu'},
   edesvizi:{n:'Édesvízi díszhal',g:'hal'},tengeri:{n:'Tengeri díszhal',g:'hal'},harcoshal:{n:'Harcoshal',g:'hal'},
+  /* v85 (tesztelői javaslat, Fiedler Erika, dec. 3.): akváriumi gerinctelenek a Hal csoportban (akvárium, vízértékek, közös akvárium) */
+  garnela:{n:'Törpegarnéla',g:'hal',vt:'Faj'},rak:{n:'Akváriumi rák',g:'hal',vt:'Faj'},csiga:{n:'Akváriumi csiga',g:'hal',vt:'Faj'},
   madarpok:{n:'Madárpók',g:'gerinctelen',vt:'Faj'},ugropok:{n:'Ugrópók',g:'gerinctelen'},csaszarskorpio:{n:'Császárskorpió',g:'gerinctelen'},botsaska:{n:'Botsáska',g:'gerinctelen',vt:'Faj'},imadkozosaska:{n:'Imádkozó sáska',g:'gerinctelen'},achatcsiga:{n:'Óriás achátcsiga',g:'gerinctelen'},
   egyeb:{n:'Egyéb',g:'egyeb'}};
 const sp=p=>SPECIES[p.species]||SPECIES.egyeb;
@@ -133,7 +135,10 @@ Object.assign(FLAG,{nappaligekko:citesFlag('A nappaligekkók'),sisakoskameleon:c
   nyilmeregbeka:citesFlag('A nyílméregbékák'),csaszarskorpio:citesFlag('A császárskorpió'),
   madarpok:'A Brachypelma és a Tliltocatl nembe tartozó madárpókok (pl. a mexikói vöröstérdű és a göndörszőrű madárpók) a veszélyeztetett fajok kereskedelméről szóló egyezmény (CITES) hatálya alá tartoznak: vásárláskor kérj származási igazolást.',
   imadkozosaska:'A hazai imádkozó sáskát ne gyűjtsd be a természetből: hobbiállatként tenyésztett trópusi fajokat tartanak.',
-  achatcsiga:'Az óriás achátcsiga a világ sok táján inváziós faj: szabadon engedni tilos és káros.'});
+  achatcsiga:'Az óriás achátcsiga a világ sok táján inváziós faj: szabadon engedni tilos és káros.',
+  garnela:'Akváriumi állatot szabadba (tóba, patakba) engedni tilos és káros.',
+  rak:'Több akváriumi rákfaj (pl. a márványrák, a vörös mocsári rák, a yabby) az uniós inváziós fajok listáján van: ezeket tartani, szaporítani és forgalmazni tilos. Vásárlás előtt ellenőrizd a faj nevét és a hatályos szabályt; akváriumi rákot szabadba engedni tilos.',
+  csiga:'Az almacsiga (Pomacea) és az óriás tekercscsiga (Marisa cornuarietis) az EU-ban tiltott vagy korlátozott: ne vásárold meg. Akváriumi csigát szabadba engedni tilos.'});
 const flagHtml=k=>FLAG[k]?`<p class="note">${FLAG[k]} ${FLAG_GEN}</p>`:'';
 const SIZES={s:'kicsi',m:'kozepes',l:'nagy',g:'orias'};
 const SIZE_HU={kicsi:'kistestű',kozepes:'közepes testű',nagy:'nagytestű',orias:'óriás testű'};
@@ -169,7 +174,11 @@ const BREEDS={
   tengeri:['Bohóchal','Palettás doktorhal','Sárga doktorhal','Mandarinhal','Királygramma','Zöld korallsügér'],
   madarpok:['Chilei rózsaszín madárpók','Mexikói vöröstérdű madárpók','Göndörszőrű madárpók','Fehértérdű madárpók','Brazil fekete madárpók'],
   botsaska:['Indiai botsáska','Ausztrál óriás botsáska'],
-  harcoshal:['Fátyolfarkú','Félhold (halfmoon)','Koronafarkú','Plakat','Delta']};
+  harcoshal:['Fátyolfarkú','Félhold (halfmoon)','Koronafarkú','Plakat','Delta'],
+  /* v85: csak uniós tiltólistán NEM szereplő fajok (a márványrák, a vörös mocsári rák, a yabby, az óriás tekercscsiga és az almacsiga kimarad) */
+  garnela:['Neocaridina (red cherry és színváltozatai)','Kristálygarnéla (Caridina)','Amanogarnéla'],
+  rak:['Kubai kék rák','Floridai kék rák','Mexikói törperák (CPO)'],
+  csiga:['Postakürt csiga','Neritacsiga','Tornyos csiga (maláj)','Csigaevő csiga']};
 for(const k in BREEDS)BREEDS[k].sort((a,b)=>a.localeCompare(b,'hu'));
 
 const STAGES=['kolyok','novendek','felnott','idos'];
@@ -298,7 +307,7 @@ Object.assign(MS,{
  leopardgekko:[EXVET,EXCHECK],agama:[EXVET,UVB,EXCHECK],kiralypiton:[EXVET,EXCHECK],kukoricasiklo:[EXVET,EXCHECK],
  gorogteknos:[EXVET,UVB,EXCHECK],mocsariteknos:[EXVET,UVB,EXCHECK],diszteknos:[EXVET,UVB,EXCHECK],
  axolotl:[CYCLE,EXVET],levelibeka:[EXVET,EXCHECK],unka:[EXVET,EXCHECK],
- edesvizi:[CYCLE],harcoshal:[CYCLE],tengeri:[CYCLE],
+ edesvizi:[CYCLE],harcoshal:[CYCLE],tengeri:[CYCLE],garnela:[CYCLE],rak:[CYCLE],csiga:[CYCLE],
  vitorlasgekko:[EXVET,EXCHECK],zsirfarkugekko:[EXVET,EXCHECK],nappaligekko:[EXVET,UVB,EXCHECK],sisakoskameleon:[EXVET,UVB,EXCHECK],parduckameleon:[EXVET,UVB,EXCHECK],keknyelvuszkink:[EXVET,UVB,EXCHECK],zoldleguan:[EXVET,UVB,EXCHECK],viziagama:[EXVET,UVB,EXCHECK],
  kiralyboa:[EXVET,EXCHECK],szivarvanyosboa:[EXVET,EXCHECK],homokiboa:[EXVET,EXCHECK],tejsiklo:[EXVET,EXCHECK],patkanysiklo:[EXVET,EXCHECK],szalagossiklo:[EXVET,EXCHECK],hazikigyo:[EXVET,EXCHECK],torpepiton:[EXVET,EXCHECK],zoldfapiton:[EXVET,EXCHECK],
  morteknos:[EXVET,UVB,EXCHECK],szegelyesteknos:[EXVET,UVB,EXCHECK],sarkantyusteknos:[EXVET,UVB,EXCHECK],szenesteknos:[EXVET,UVB,EXCHECK],
@@ -365,6 +374,10 @@ Object.assign(TIPS,{
  unka:{all:['Félig vízi, félig szárazföldi terrárium kell neki, sekély vízzel és kimászóval.','A bőrváladéka irritáló: fogás után moss kezet, és ne nyúlj a szemedhez.','Rovarevő: az eleségrovarokat kalcium- és vitaminporral szórd be.','Klórmentesített vizet használj, és tartsd tisztán a vízrészt.']},
  edesvizi:{all:['Halat csak beüzemelt (ciklusolt) akváriumba telepíts: a nitrit már kis mennyiségben is mérgező.','Hetente cserélj részlegesen vizet, klórmentesített, hasonló hőmérsékletű vízzel.','Annyit etess, amennyit pár perc alatt megesznek: a túletetés rontja a vízminőséget.','A szűrőanyagot akváriumvízben öblítsd, ne csapvízben: így megmaradnak a hasznos baktériumok.']},
  harcoshal:{all:['A hímeket külön tartsd: egymással verekednek.','Fűtött, szűrt, lefedett akvárium kell neki; a pohár és a gömbakvárium nem megfelelő.','Gyenge áramlást, növényeket és a felszín közelében pihenőhelyet igényel.','Naponta kis adagot etess; hetente cserélj részlegesen vizet, klórmentesített vízzel.']}});
+Object.assign(TIPS,{
+ garnela:{all:['Csak beállt, érett akváriumba telepítsd; a stabil víz fontosabb a pontos értékeknél.','Garnélaeleség kalciummal a vedléshez; keveset adj.','Réztartalmú szert (gyógyszer, csigairtó, növénytáp) ne használj: halálos a garnélának.']},
+ rak:{all:['A nagy rákot magában tartsd: megfogja a halat és a garnélát.','Szökésbiztos fedél és sok búvóhely kell; vedléskor ne zavard.','Szabadba engedni tilos: több rákfaj inváziós.']},
+ csiga:{all:['A házhoz kalcium kell: savas vízben kopik.','Túletetésnél elszaporodnak: vedd ki a maradék eleséget.','Réztartalmú szert ne használj: halálos a csigának.']}});
 /* fajbővítés: közös, általános tudnivalók csoportonként, mellettük a forrásokban szereplő, fajra jellemző tények */
 const T_GRAD='Meleg és hűvös oldal is kell a terráriumban, hogy maga szabályozhassa a testhőjét. Hőmérővel ellenőrizd.',
  T_CALC='Az eleségrovarokat kalciumporral szórd be; a vitaminozás rendjét egzotikus állatorvossal egyeztesd.',
@@ -568,7 +581,7 @@ const GPROD={
   felsz:[['Red Sea','tengeri akváriumrendszer','p'],['EHEIM','szűrő, áramoltató','p'],['JUWEL','akvárium','p'],['AQUAEL','fűtő, világítás','k']],jatek:[]},
  gerinctelen:{tap:[],alom:[['Exo Terra','terráriumi aljzat (kókuszrost, humusz)','p'],['Zoo Med','terráriumi aljzat','p'],['Trixie','terráriumi aljzat','k']],felsz:[['Exo Terra','kis terrárium, faunárium, hő- és páramérő','p'],['Trixie','terrárium, fűtőlap, permetező','k']],jatek:[['Exo Terra','búvóhely, műnövény','p'],['Trixie','búvóhely, parafakéreg','k']]}};
 const AQUA=new Set(['axolotl','torpekarmosbeka','bordasgote','tuzhasugote']),WTURTLE=new Set(['mocsariteknos','diszteknos']);
-const kitOf=p=>{const k=p.species,tl=tileOf(p);return k==='tengeri'?'tengeri':tl==='hal'?'edesvizi':AQUA.has(k)?'vizi':WTURTLE.has(k)?'viziteknos':['gyik','kigyo','teknos','keteltu','gerinctelen'].includes(tl)?tl:null};
+const kitOf=p=>{const k=p.species,tl=tileOf(p);if(INVS.has(k))return null;return k==='tengeri'?'tengeri':tl==='hal'?'edesvizi':AQUA.has(k)?'vizi':WTURTLE.has(k)?'viziteknos':['gyik','kigyo','teknos','keteltu','gerinctelen'].includes(tl)?tl:null};
 const prodOf=p=>PROD[p.species]||GPROD[kitOf(p)]||null;
 /* a kategóriák neve a tartás módjához igazodik */
 const pcat=p=>{const k=kitOf(p);return['edesvizi','vizi','viziteknos'].includes(k)?{tap:'Eleség',alom:'Vízkezelés és teszt',felsz:'Akvárium és technika',jatek:'Berendezés'}
@@ -2113,9 +2126,9 @@ const FISH={
 const fishOf=p=>stock(p)&&p.breed!=='mix'&&FISH[p.breed]||null;
 /* vízértékek: mezők, általános határok (Merck: ammónia és nitrit 0; nitrát édesvízben 20, tengervízben 70 mg/l alatt), [null,b] = csak felső határ */
 const WF={temp:['Hőmérséklet','°C','hőmérséklet',45,'pl. 25,5'],sg:['Sűrűség','','sűrűség',1.05,'pl. 1,023'],ph:['pH','','pH',14,'pl. 7,2'],nh3:['Ammónia','mg/l','ammónia',20,'pl. 0'],no2:['Nitrit','mg/l','nitrit',20,'pl. 0'],no3:['Nitrát','mg/l','nitrát',500,'pl. 10'],gh:['Összkeménység (GH)','°dH','GH',60,'pl. 8'],kh:['Karbonátkeménység (KH)','°dH','KH',40,'pl. 5']};
-const WGEN={edesvizi:{nh3:[null,0],no2:[null,0],no3:[null,20]},harcoshal:{temp:[24,27],ph:[6.5,7.8],nh3:[null,0],no2:[null,0],no3:[null,20]},tengeri:{sg:[1.02,1.025],ph:[7.8,8.5],nh3:[null,0],no2:[null,0],no3:[null,70]}};
+const WGEN={edesvizi:{nh3:[null,0],no2:[null,0],no3:[null,20]},garnela:{nh3:[null,0],no2:[null,0],no3:[null,20]},rak:{nh3:[null,0],no2:[null,0],no3:[null,20]},csiga:{nh3:[null,0],no2:[null,0],no3:[null,20]},harcoshal:{temp:[24,27],ph:[6.5,7.8],nh3:[null,0],no2:[null,0],no3:[null,20]},tengeri:{sg:[1.02,1.025],ph:[7.8,8.5],nh3:[null,0],no2:[null,0],no3:[null,70]}};
 const wFields=p=>p.species==='tengeri'?['temp','sg','ph','nh3','no2','no3']:['temp','ph','nh3','no2','no3','gh','kh'];
-const wGoals=p=>{const f=fishOf(p)||{};return Object.assign({},WGEN[p.species],f.t&&{temp:f.t},p.species!=='tengeri'&&f.ph&&{ph:f.ph},f.gh&&{gh:f.gh})};
+const wGoals=p=>{const f=fishOf(p)||(INVS.has(p.species)&&INVD[fkey(p)])||{};return Object.assign({},WGEN[p.species],f.t&&{temp:f.t},p.species!=='tengeri'&&f.ph&&{ph:f.ph},f.gh&&{gh:f.gh})};
 const aqNum=(f,v)=>(f==='sg'?v.toFixed(3):String(Math.round(v*(f==='nh3'||f==='no2'?100:10))/(f==='nh3'||f==='no2'?100:10))).replace('.',',');
 const wGoal=(f,r)=>r[0]==null?(r[1]===0?'0':`legfeljebb ${aqNum(f,r[1])}`):`${aqNum(f,r[0])}–${aqNum(f,r[1])}`;
 const wStat=(v,r)=>!r||v==null?'':r[0]!=null&&v<r[0]?'lo':v>r[1]?'hi':'ok';
@@ -2125,18 +2138,85 @@ const wcDue=p=>{if(grp(p)!=='hal')return null;const d=wcNext(p);return d&&d-toda
 /* ---------- Halak: akváriumméret, létszám, társíthatóság (v69, nov. 21.) ----------
    Minden szám és szabály a FISH adatlapok forrásolt szövegéből (tank, soc, t/ph/gh) és a harcoshal útmutatójából van;
    ahol a forrás nem ad számot, nincs ellenőrzés. Csak figyelmeztet, soha nem tilt (a mentés mindig engedélyezett). */
+/* ---------- v85: akváriumi gerinctelenek (garnéla, rák, csiga) – fajlap, vízigény, társítás ----------
+   Minden szám a forráslistában szereplő oldalakról (dec. 3.); ahol a forrás nem ad számot, nincs ellenőrzés. Csak figyelmeztet, nem tilt. */
+const INVS=new Set(['garnela','rak','csiga']);
+const INVGEN={garnela:'Törpegarnéla',rak:'Akváriumi rák',csiga:'Akváriumi csiga'};
+const INV_CU='A rézre (rézalapú gyógyszer, csigairtó, egyes növénytápok) rendkívül érzékeny: már nyomokban is halálos lehet.';
+const INVD={
+ 'Törpegarnéla':{g:'garnela',gen:'Válaszd ki a profilban a garnéla faját (red cherry, kristály vagy amano), és itt a fajlapját látod. Közös szabály: beállt, ciklusolt akvárium, stabil vízértékek, garnélaeleség kalciummal; a fiatal garnélákat szinte minden hal megeszi.'},
+ 'Neocaridina (red cherry és színváltozatai)':{g:'garnela',t:[22,24],ph:[6.5,8.5],tank:'Kolóniához legalább kb. 38 literes akvárium ajánlott; kisebbben is elél, de szaporításhoz nem ajánlott. Régóta beállt, érett akvárium a legjobb.',
+   soc:'Legalább 10-et tarts, hogy biztosan legyen hím és nőstény. Más törpegarnélák, csigák, otocinclus és békés, apró halak mellé való. A fiatal garnélákat szinte minden hal megeszi: szaporításhoz csak garnélás akvárium.',
+   feed:'Garnélaeleség kalciummal és ásványi anyagokkal (a vedléshez), hosszabb legelésre zselés eleség vagy forrázott cukkini; a fiatal és a petés nőstény több fehérjét igényel. A kicsiknek porszerű eleség és biofilm (pl. katappalevél) való.',
+   note:'16–28 °C-ot tűr, 22–24 °C a legjobb: melegebb vízben gyorsabban nő, de rövidebb ideig él. A GH legalább 6 °dH, a KH legalább 2 °dH legyen; lágy vízben pótold az ásványi anyagokat. '+INV_CU},
+ 'Kristálygarnéla (Caridina)':{g:'garnela',cm:'kb. 3 cm',t:[20,25],ph:[5.5,7],gh:[4,6],
+   soc:'A red cherry és más Neocaridina-színváltozatok mellé tehető; más Caridina-változatokkal kereszteződhet. Apró halak (pl. neonhal) néha elférnek mellette, de a hal megeheti, főleg a kicsiket: szaporításhoz hal nélkül tartsd.',
+   feed:'Garnélaeleség kalciummal és ásványi anyagokkal; mellé biofilm és porszerű eleség a kicsiknek.',
+   note:'Közepesen nehéz faj: alacsony KH (0–2 °dH) kell, ehhez pufferelő (aktív) aljzat ajánlott, hogy a pH ne ingadozzon; ez a vedlési gondokat is csökkenti. Élettartama 1–2 év. '+INV_CU},
+ 'Amanogarnéla':{g:'garnela',cm:'kb. 5 cm',t:[18,28],ph:[6.5,7.5],
+   soc:'Békés: békés közösségi halak, más garnélák és csigák mellé való.',
+   feed:'Algát és biofilmet legel; mellé garnélaeleség.',
+   note:'Melegebb vízben aktívabb, de rövidebb ideig élhet. Édesvízben nem szaporítható: a lárváknak sós vagy brakkvíz kell. '+INV_CU},
+ 'Akváriumi rák':{g:'rak',gen:'Válaszd ki a profilban a rák faját, és itt a fajlapját látod. Közös szabály: szökésbiztos fedél, sok búvóhely (vedléskor a páncélja puha), stabil vízértékek; a nagy rákok a halat, a garnélát és a csigát is megfoghatják.'},
+ 'Kubai kék rák':{g:'rak',cm:'5–7 cm',
+   soc:'Kevés megbízható tartási adat van róla. A rokon Procambarus-rákokhoz hasonlóan inkább külön akváriumban tartsd: a halat, a garnélát és a csigát megfoghatja.',
+   feed:'Mindenevő: süllyedő rákeleség, mellé zöldség.',
+   note:'Kubában őshonos faj; Európában (pl. Németországban, Csehországban) díszállatként kapható. Vedléskor búvóhely kell neki.'},
+ 'Floridai kék rák':{g:'rak',cm:'kb. 13 cm',t:[18,28],ph:[7,8],tank:'Legalább kb. 113 literes, saját akvárium.',
+   soc:'Magányosan, saját akváriumban tartsd: agresszív és területvédő, a növényeket kitépi, a halat és más rákot megtámad.',
+   feed:'Mindenevő: süllyedő rákeleség, mellé zöldség.',
+   note:'Élettartama kb. 5 év. Szökésbiztos fedél és búvóhely kell neki; vedléskor ne zavard. '+INV_CU},
+ 'Mexikói törperák (CPO)':{g:'rak',cm:'kb. 5 cm',t:[18.5,26.5],ph:[6.5,8],tank:'Kb. 38 literes akvárium jó kezdés.',
+   soc:'Békés halak és garnélák mellé tehető, de olyan hal mellé ne, amely lenyelheti. Ha szaporítani szeretnéd, hal nélkül tartsd.',
+   feed:'Mindenevő: süllyedő eleség, mellé zöldség.',
+   note:'Beállt, ciklusolt akvárium és stabil víz kell neki. Rendszeresen vedlik, utána a páncélja egy ideig puha: legyen sok búvóhely (élő növény, garnélacső). '+INV_CU},
+ 'Akváriumi csiga':{g:'csiga',gen:'Válaszd ki a profilban a csiga faját, és itt a fajlapját látod. Közös szabály: a házhoz kalcium kell (savas vízben kopik), túletetésnél elszaporodik, a rézre rendkívül érzékeny.'},
+ 'Postakürt csiga':{g:'csiga',t:[22,28],ph:[6.5,8],
+   soc:'Békés; a csigaevő csiga megeszi.',
+   feed:'Elhalt növényi részeket, maradék eleséget és algát eszik, az egészséges növényt ritkán bántja. Közösségi akváriumban a kalciumon kívül alig kell etetni.',
+   note:'Túletetésnél elszaporodik: etess kevesebbet, és vedd ki a maradékot. Savas vízben a háza kopik: ilyenkor kalciumpótlás segít. Ne keverd össze az óriás tekercscsigával (Marisa cornuarietis): az az EU-ban tiltott. '+INV_CU},
+ 'Neritacsiga':{g:'csiga',t:[22,28],ph:[7.5,8.5],gh:[6,12],tank:'Egy kis csigának legalább kb. 19 literes, beállt akvárium; többnek nagyobb.',
+   soc:'Békés, a növényeket nem bántja.',
+   feed:'Algát, maradék eleséget és elhalt növényi részt eszik; ha kevés az alga, pótold (pl. algatablettával).',
+   note:'Édesvízben lerakhat petét, de a lárvák csak sós vagy brakkvízben fejlődnek, ezért nem szaporodik el. Szorosan záró fedél kell: kimászhat. '+INV_CU},
+ 'Tornyos csiga (maláj)':{g:'csiga',
+   soc:'Békés; a csigaevő csiga megeszi.',
+   feed:'Az aljzatban maradék eleséget és szerves törmeléket eszik.',
+   note:'Nappal az aljzatban turkál: átforgatja és szellőzteti. Egyetlen nőstény is népességet alapíthat, ezért ha egyszer bekerül, nehéz megszabadulni tőle. '+INV_CU},
+ 'Csigaevő csiga':{g:'csiga',
+   soc:'Más csigákat (pl. postakürt, tornyos csiga) vadászik és megeszik: csak akkor tedd be, ha a csigák számát csökkenteni szeretnéd.',
+   feed:'Elsősorban csigát eszik; ha nincs, haleleséget és fagyasztott, húsos eleséget is.',
+   note:'Trópusi, mérsékelten kemény vizet kedvel. '+INV_CU}};
+const invG=k=>INVD[k]&&INVD[k].g;
+const INV_BIG=k=>invG(k)==='rak'&&k!=='Mexikói törperák (CPO)';
+/* nagyobb, ragadozó vagy mindenevő halak: a garnélát (a felnőttet is) megehetik; a törperákot lenyelhetik */
+const FT_EATINV=['Aranyhal','Koi','Díszsügér','Vitorláshal','Diszkoszhal','Malawi-sügér','Gurámi','Törpesügér','harcoshal','Szumátrai díszmárna'];
+function invPair(a,b){const r=[],ga=invG(a),gb=invG(b);
+  if(INV_BIG(a)&&b)r.push('a nagy rák megfoghatja: a rákot külön akváriumban tartsd');
+  else if(INV_BIG(b))r.push('a nagy rák megfoghatja');
+  if(ga==='garnela'&&FT_EATINV.includes(b))r.push('megeheti a garnélát');
+  if(gb==='garnela'&&FT_EATINV.includes(a))r.push('a garnélát megeheti');
+  if(a==='Mexikói törperák (CPO)'&&FT_EATINV.includes(b))r.push('lenyelheti a törperákot');
+  if(b==='Mexikói törperák (CPO)'&&FT_EATINV.includes(a))r.push('a törperákot lenyelheti');
+  if(a==='Csigaevő csiga'&&gb==='csiga'&&b!=='Csigaevő csiga')r.push('megeszi');
+  if(b==='Csigaevő csiga'&&ga==='csiga'&&a!=='Csigaevő csiga')r.push('megeszi őt');
+  return r}
+const invCard=p=>{const k=fkey(p),f=INVD[k]||{},G=wGoals(p),row=(n,v)=>v?`<li><div style="flex:1"><b>${n}</b><span class="when">${v}</span></div></li>`:'',rg=(x,u)=>G[x]?wGoal(x,G[x])+(u?' '+u:''):'';
+  return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${esc(k)}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row('Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Jó tudni',f.note)}</ul>`}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(k)}</div>`};
 const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legalább kb. 75 literes'},'Páncélosharcsa':{l:72,n:4},'Szivárványhal':{l:54,lt:'legalább kb. 54 literes (a törpe szivárványhalnak; a Boeseman-félének 120 cm hosszú)',n:6},
   Platti:{l:54},Molli:{l:81,n:4},'Xifó (kardfarkú hal)':{l:108},'Vörös neonhal':{l:54,n:8},'Zebradánió':{l:81,n:8},'Szumátrai díszmárna':{l:72,n:8,nt:'kevesebb hal mellett agresszív, és megcsipkedi más halak úszóit'},
   'Vitorláshal':{l:200},'Diszkoszhal':{l:255,n:5},'Gurámi':{l:54,lt:'legalább kb. 54 literes (a törpegurámi egy párjának)'},'Algaevő harcsa (ancistrus)':{l:54},'Razbóra':{l:54,n:8},'Törpesügér':{l:54,n:2,nt:'párban tartsd'},
   'Malawi-sügér':{l:154},Koi:{pond:1,n:5},'Bohóchal':{l:110},'Zöld korallsügér':{n:6,nt:'egyedül stresszes'},
   harcoshal:{l:10,li:19}};
+/* v85: gerinctelenek akváriummérete/létszáma külön táblában (a FISHX csak halfajlapra mutat) */
+const INVX={'Neocaridina (red cherry és színváltozatai)':{l:38,n:10,nt:'hogy biztosan legyen hím és nőstény'},'Amanogarnéla':{l:38},'Floridai kék rák':{l:113},'Mexikói törperák (CPO)':{l:38}};
 const FT={cold:['Aranyhal','Koi'],coldOk:['Aranyhal','Zebradánió','Koi'],nip:['Szumátrai díszmárna'],long:['Vitorláshal','Gurámi','Guppi','harcoshal'],
   eats:{'Vitorláshal':['Neonhal','Vörös neonhal']},cichl:['Vitorláshal','Diszkoszhal','Malawi-sügér'],doktor:['Palettás doktorhal','Sárga doktorhal']};
-const fkey=p=>p.species==='harcoshal'?'harcoshal':stock(p)&&p.breed&&p.breed!=='mix'&&FISH[p.breed]&&!FISH[p.breed].gen?p.breed:null;
+const fkey=p=>p.species==='harcoshal'?'harcoshal':INVS.has(p.species)?((BREEDS[p.species]||[]).includes(p.breed)?p.breed:INVGEN[p.species]):stock(p)&&p.breed&&p.breed!=='mix'&&FISH[p.breed]&&!FISH[p.breed].gen?p.breed:null;
 const fname=k=>k==='harcoshal'?'Harcoshal':k;
 const fsea=k=>BREEDS.tengeri.includes(k);
 const az=w=>/^[aáeéiíoóöőuúüű]/i.test(w)?'Az':'A';
-const frg=(k,x)=>k==='harcoshal'?WGEN.harcoshal[x==='t'?'temp':x]:FISH[k]&&FISH[k][x];
+const frg=(k,x)=>k==='harcoshal'?WGEN.harcoshal[x==='t'?'temp':x]:INVD[k]?INVD[k][x]:FISH[k]&&FISH[k][x];
 const fgap=(a,b)=>!!(a&&b&&a[0]!=null&&b[1]!=null&&a[1]!=null&&b[0]!=null&&(a[1]<b[0]||b[1]<a[0]));
 /* a és b párosításának okai, a szemszögéből (az „ok” rövid, a listában a társ neve mellé kerül) */
 function fishPair(a,b){if(a===b)return[];const r=[];
@@ -2144,7 +2224,8 @@ function fishPair(a,b){if(a===b)return[];const r=[];
   if(fgap(frg(a,'t'),frg(b,'t')))r.push('eltérő hőmérséklet-igény');
   if(fgap(frg(a,'ph'),frg(b,'ph')))r.push('eltérő pH-igény');
   if(fgap(frg(a,'gh'),frg(b,'gh')))r.push('eltérő vízkeménység-igény');
-  if(FT.cold.includes(a)&&!FT.coldOk.includes(b))r.push('nem hidegvízi hal (mellé csak hidegvízi társ való)');
+  if(invG(a)||invG(b)){/* v85: gerinctelennél a hőmérséklet-tartomány dönt (fgap fent) */}
+  else if(FT.cold.includes(a)&&!FT.coldOk.includes(b))r.push('nem hidegvízi hal (mellé csak hidegvízi társ való)');
   else if(FT.cold.includes(b)&&!FT.coldOk.includes(a))r.push('hidegvízi hal, csak hidegvízi társ mellé való');
   if(FT.nip.includes(a)&&FT.long.includes(b))r.push('hosszú úszójú: megcsipkedné az úszóit');
   if(FT.long.includes(a)&&FT.nip.includes(b))r.push('megcsipkedi az úszóit');
@@ -2157,9 +2238,10 @@ function fishPair(a,b){if(a===b)return[];const r=[];
   if(a==='Törpesügér'&&FT.cichl.includes(b))r.push('más sügér: a törpesügér mellé nem való');
   if(b==='Törpesügér'&&FT.cichl.includes(a))r.push('a törpesügér más sügér mellé nem való');
   if(FT.doktor.includes(a)&&FT.doktor.includes(b))r.push('rokon doktorhal');
+  r.push(...invPair(a,b));
   return[...new Set(r)]}
 /* „Kivel nem tartható?”: okok szerint csoportosítva (a tengeri/édesvízi különbség egy sorban) */
-function fishNoList(k){const all=[...Object.keys(FISH).filter(x=>!FISH[x].gen),'harcoshal'],by={};
+function fishNoList(k){const all=[...Object.keys(FISH).filter(x=>!FISH[x].gen),'harcoshal',...Object.keys(INVD).filter(x=>!INVD[x].gen)],by={};
   all.forEach(o=>{const r=fishPair(k,o);if(r[0]==='édesvízi hal'||r[0]==='tengeri hal')return;r.forEach(x=>(by[x]=by[x]||[]).push(fname(o)))});
   const rows=Object.entries(by).map(([ok,l])=>`<li>${esc(l.join(', '))}: ${esc(ok)}</li>`);
   rows.push(`<li>${fsea(k)?'Édesvízi halakkal':'Tengeri halakkal'} nem tartható együtt.</li>`);
@@ -2170,7 +2252,7 @@ const SEXK={harcoshal:{},Guppi:{f:2,t:'Guppinál egy hímre 2–3 nőstény juss
   'Malawi-sügér':{f:2,t:'Malawi-sügérnél egy hímre több nőstény jusson'},'Gurámi':{m:'A gurámihímek territoriálisak: két hímet csak nagyon nagy akváriumban tarts.'},
   Mandarinhal:{m:'A mandarinhal-hímek hevesen verekednek: egy példányt vagy egy hím–nőstény párt tarts.'},'Xifó (kardfarkú hal)':{m:'Szűk helyen a xifóhímek sokat marakodnak a rangsorért: bőséges hely kell nekik.'}};
 const intOr=(v,d=null)=>{const n=typeof v==='number'?v:parseInt(String(v==null?'':v).trim(),10);return Number.isInteger(n)&&n>=0?n:d};
-function fishWarns(k,count,tankL,males){const X=FISHX[k]||{},S2=SEXK[k],w=[],n=fname(k),c=intOr(count),m=intOr(males),L=typeof tankL==='number'?tankL:numHU(String(tankL||''));
+function fishWarns(k,count,tankL,males){const X=FISHX[k]||INVX[k]||{},S2=SEXK[k],w=[],n=fname(k),c=intOr(count),m=intOr(males),L=typeof tankL==='number'?tankL:numHU(String(tankL||''));
   if(X.pond)w.push('A koi kerti tóba való: felnőttnek kb. 38 liter víz kell a testhossza minden 2,5 centiméterére, és a tó legalább 0,9–1,8 m mély legyen.');
   if(L>0&&X.l&&L<X.l)w.push(k==='harcoshal'?`A harcoshalnak legalább kb. 10 literes akvárium kell; a megadott ${fmtKg(L)} liter ennél kevesebb.`:`${az(n)} ${n.toLowerCase()} számára ${X.lt||'legalább kb. '+X.l+' literes'} akváriumot ajánlanak; a megadott ${fmtKg(L)} liter ennél kevesebb.`);
   else if(L>0&&X.li&&L<X.li)w.push(`A harcoshalnak az ideális akvárium 19–38 liter vagy több; a megadott ${fmtKg(L)} liter a legkisebb ajánlott méretet eléri, de ennél kevesebb.`);
@@ -2197,13 +2279,13 @@ const aqWarn=(p,id)=>{const k=fkey(p);return k?fishWarnHtml(k,p.count,p.tankL,id
 function aqTanks(exclId){const m=new Map();S.pets.filter(q=>isFishPet(q)&&q.id!==exclId).forEach(q=>{const T=tankOf(q);if(!m.has(T))m.set(T,{id:T,pets:[],L:q.tankL});m.get(T).pets.push(q)});return[...m.values()]}
 const wzMates=w=>w.tank&&w.tank!=='new'?S.pets.filter(q=>isFishPet(q)&&q.id!==w.id&&tankOf(q)===w.tank):[];
 function wzFish(w){const k=fkey(w),T=aqTanks(w.id),sex=k&&SEXK[k];
-  const cl=w.species==='harcoshal'?'Hány harcoshal van?':k?'Hány ilyen hal van?':'Hány hal van ebben a csoportban?';
+  const cl=w.species==='harcoshal'?'Hány harcoshal van?':INVS.has(w.species)?'Hány darab van?':k?'Hány ilyen hal van?':'Hány hal van ebben a csoportban?';
   return`${T.length?`<label class="f"><span>Melyik akváriumban van?</span><select name="tank" id="wzTank"><option value="new"${!w.tank||w.tank==='new'?' selected':''}>Új akvárium</option>${T.map(t=>`<option value="${esc(t.id)}"${w.tank===t.id?' selected':''}>${esc(t.pets.map(q=>q.name||(fkey(q)?fname(fkey(q)):petName(q))).join(', ')+(t.L?` (${fmtKg(t.L)} l)`:''))}</option>`).join('')}</select><span class="hint" style="font-weight:400;margin-top:6px">Ha több halfaj él egy akváriumban, mindegyiket külön halcsoportként vedd fel, és válaszd ki itt a közös akváriumot.</span></label>`:''}
     <label class="f"><span>${cl}</span><input type="number" inputmode="numeric" min="1" max="999" name="count" value="${esc(w.count)}" placeholder="pl. 6">${w.species==='harcoshal'?'<span class="hint" style="font-weight:400;margin-top:6px">A többi halat külön halcsoportként vedd fel.</span>':''}</label>
     ${sex?`<label class="f"><span>Ebből hány hím? (nem kötelező)</span><input type="number" inputmode="numeric" min="0" max="999" name="males" value="${esc(w.males==null?'':w.males)}" placeholder="ha nem tudod, hagyd üresen"></label>`:''}
     <label class="f"><span>Az akvárium mérete literben${w.tank&&w.tank!=='new'?' (közös: a módosítás az akvárium minden halcsoportjánál érvényes)':''}</span><input name="tankL" inputmode="decimal" value="${esc(w.tankL)}" placeholder="pl. 60"></label>
     ${k?fishWarnHtml(k,w.count,w.tankL,'wzAq',1,w.males,wzMates(w)):''}`}
-const fishCard=p=>{if(p.species==='harcoshal')return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Kivel nem tartható?</b>${fishNoList('harcoshal')}</div>`;const f=fishOf(p);
+const fishCard=p=>{if(INVS.has(p.species))return invCard(p);if(p.species==='harcoshal')return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Kivel nem tartható?</b>${fishNoList('harcoshal')}</div>`;const f=fishOf(p);
   if(!f)return stock(p)?`<div class="card guide" id="fishCard"><b>Vegyes állomány</b><p>Vegyes állománynál minden halfaj igényét külön nézd meg: a szükséges akváriumméret, a hőmérséklet és a vízértékek tartománya fajonként eltér. Olyan fajokat tarts együtt, amelyeknek az igényei átfedik egymást. Ha a profilban megadod a fő halfajt, itt a fajlapját látod, és a vízértékek naplója ahhoz igazodik.</p></div>`:'';
   const G=wGoals(p),row=(k,v)=>v?`<li><div style="flex:1"><b>${k}</b><span class="when">${v}</span></div></li>`:'',rg=(k,u)=>G[k]?wGoal(k,G[k])+(u?' '+u:''):'';
   return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${f.n}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row(f.pond?'Kerti tó':'Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('Sűrűség',rg('sg'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Jó tudni',f.note)}</ul>${fkey(p)?`<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(fkey(p))}`:''}`}</div>`};
@@ -2284,6 +2366,53 @@ const TR_FISH=[['Állatorvoshoz','A forrás szerint jobb, ha a halakhoz értő �
   ['Ha elutazol','Kérj meg egy megbízható embert, hogy naponta nézzen rá a halakra és a technikára; hagyj neki írásos, kimért adagolást. Az automata etető is jó, napi ellenőrzéssel.'],
   ['Ne engedd szabadon','Akváriumi halat ne engedj természetes vízbe vagy kerti tóba: kárt tehet az élővilágban, és betegséget terjeszthet.'],TR_NOPASS('Díszhalra')];
 Object.assign(TRIP,{edesvizi:TR_FISH,harcoshal:TR_FISH,tengeri:TR_FISH});
+/* v85: akváriumi gerinctelenek – étrend, gondozás, otthon, utazás (források: GSRC.garnela/rak/csiga) */
+const INV_CYCLE=['Beüzemelés','Csak beállt (ciklusolt) akváriumba telepítsd: az ammónia és a nitrit 0 legyen. A garnélának a régóta működő, érett akvárium a legjobb (biofilm, apró élőlények).'];
+const INV_ADD=['Betelepítés','Lassan szoktasd az akvárium vizéhez (a zacskó vizét fokozatosan keverd az akváriuméval), a szállítóvizet ne öntsd az akváriumba.'];
+const INV_CUW=['Réz és vegyszer','Réztartalmú gyógyszert, csigairtót és rezes növénytápot ne használj: már nyomokban is halálos. Halbetegség kezelése előtt nézd meg a szer leírását, vagy kérdezz szakembert.'];
+const INV_WC=['Vízcsere','Rendszeresen cserélj kis mennyiségű vizet (klórmentesített, azonos hőmérsékletű vízzel); a hirtelen nagy változás megterheli az állatokat. A stabil víz fontosabb a pontos értékeknél.'];
+const INV_TEST=['Vízteszt','Mérd rendszeresen az ammóniát, a nitritet, a nitrátot, a pH-t és a keménységet.'+FI_LOG];
+const INV_VET=['Szakember','Ha baj van, először a vízértékeket ellenőrizd. Gerinctelenekhez kevés állatorvos ért: kérdezz egzotikus állatorvost vagy tapasztalt akvaristát.'];
+Object.assign(FOOD,{
+ garnela:fiFood(['Garnélának készült eleséget adj, amely kalciumot és ásványi anyagokat is tartalmaz (a vedléshez).','Hosszabb legelésre zselés eleség vagy forrázott cukkini jó; a fiatal és a petés nőstény több fehérjét igényel.','Az újszülötteknek porszerű eleség való, a biofilmhez katappalevél vagy cholla-fa segít.','Keveset adj: a maradék rontja a vizet, vedd ki.'],
+  'Kis adagokat adj; ha néhány óra alatt nem fogy el, vedd ki a maradékot. Az amanogarnéla az algát is legeli.',FI_HOL),
+ rak:fiFood(['Mindenevő: süllyedő rákeleséget adj, mellé zöldséget.','A vedléshez kalcium kell: válassz kalciumot is tartalmazó eleséget.','Keveset adj, a maradékot vedd ki: rontja a vizet.'],
+  'Naponta vagy kétnaponta adj kis adagot.',FI_HOL),
+ csiga:fiFood(['A legtöbb akváriumi csiga elhalt növényi részt, maradék eleséget és algát eszik; ha kevés az alga, adj algatablettát vagy forrázott zöldséget.','A házhoz kalcium kell: lágy, savas vízben pótold (pl. kalciumtartalmú eleséggel).','A csigaevő csiga csigát, mellette haleleséget és fagyasztott, húsos eleséget eszik.'],
+  'Közösségi akváriumban a csigákat alig kell külön etetni; túletetésnél elszaporodnak.',FI_HOL)});
+Object.assign(CARE,{
+ garnela:{g:{all:[INV_CYCLE,INV_ADD,['Csoport','A red cherryből legalább 10-et tarts, hogy legyen hím és nőstény. Szaporításhoz garnélás akvárium kell: a kicsiket szinte minden hal megeszi.'],INV_WC,INV_TEST,INV_CUW,INV_VET]},
+  i:['Sok növény és moha: búvóhely és legelő.','A szűrő szívónyílására tegyél szivacsot, hogy a kicsiket ne szívja be.','A levedlett páncélt hagyd bent néhány napig: visszaeszik az ásványi anyagokért.'],
+  p:[['Elpusztulnak vedléskor','Gyakran a víz ásványianyag-hiánya vagy hirtelen vízértékváltozás az ok: mérd a keménységet, és csak kis vízcseréket végezz.'],['Hirtelen több elhullás','Mérd meg a vízértékeket, és gondolj a rézre (gyógyszer, növénytáp).']]},
+ rak:{g:{all:[INV_CYCLE,INV_ADD,['Társak','A nagy rákot (pl. floridai kék rák) magában, saját akváriumban tartsd: megtámadja a halat, a garnélát és más rákot, a növényt kitépi. A mexikói törperák békésebb.'],['Vedlés','Rendszeresen vedlik; utána a páncélja egy ideig puha. Legyen sok búvóhely, és ilyenkor ne zavard.'],INV_WC,INV_TEST,INV_CUW,INV_VET]},
+  i:['Szökésbiztos, szorosan záró fedél: a rák kimászik a vezetékeken is.','Barlangok, csövek, gyökerek búvóhelynek.'],
+  p:[['Nem mozdul, elbújt','Vedlés előtt és után ez normális; ha napokig nem eszik, mérd meg a vízértékeket.']]},
+ csiga:{g:{all:[INV_CYCLE,['Kalcium','A ház kalciumból épül: savas, lágy vízben kopik. Ilyenkor kalciumpótlás segít.'],['Elszaporodás','Túletetésnél elszaporodnak: etess kevesebbet, és vedd ki a maradékot. A csigaevő csiga csökkenti a számukat.'],INV_WC,INV_TEST,INV_CUW,INV_VET]},
+  i:['Szorosan záró fedél: egyes csigák kimásznak.','A csigaevő csigát csak akkor tedd be, ha a többi csiga számát csökkenteni szeretnéd.'],
+  p:[['Kopik, fehéredik a háza','Savas, lágy víz vagy kalciumhiány: mérd a pH-t és a keménységet, és pótold a kalciumot.']]}});
+Object.assign(HOME,{
+ garnela:[['Akvárium','Beállt, lehetőleg régóta működő akvárium; a red cherry kolóniához legalább kb. 38 liter ajánlott. Fedél, sok növény és moha.',AM_TANK],['Szűrő','Gyenge áramlású szűrő, a szívónyíláson szivaccsal (szivacsszűrő is jó).',AM_FILT],['Vízteszt','Ammónia, nitrit, nitrát, pH és keménység mérésére.',AM_TEST]],
+ rak:[['Akvárium','A floridai kék ráknak legalább kb. 113 literes saját akvárium, a mexikói törperáknak kb. 38 liter jó kezdés. Szökésbiztos fedél kell.',AM_TANK],['Búvóhely','Barlangok, csövek, gyökerek: vedléskor ide húzódik.',''],['Vízteszt','Ammónia, nitrit, nitrát, pH és keménység mérésére.',AM_TEST]],
+ csiga:[['Akvárium','Beállt akvárium; egy kis neritacsigának legalább kb. 19 liter. Szorosan záró fedél.',AM_TANK],['Kalcium','Lágy, savas víznél kalciumpótlás kell a házhoz.',''],['Vízteszt','pH és keménység mérésére is.',AM_TEST]]});
+Object.assign(TRIP,{garnela:TR_FISH,rak:TR_FISH,csiga:TR_FISH});
+Object.assign(SRC,{
+ invAcoCherry:['Aquarium Co-Op: Care Guide for Cherry Shrimp','https://aquariumcoop.com/blogs/aquarium/cherry-shrimp-care'],
+ invSsCrs:['Shrimp Science: Crystal Red Shrimp – Care Guide','https://www.shrimpscience.com/species/caridina/crystal-red-shrimp/'],
+ invWikiAmano:['Wikipedia: Caridina multidentata (amanogarnéla)','https://en.wikipedia.org/wiki/Caridina_multidentata'],
+ invMfAlleni:['Modest Fish: Blue Crayfish Care Guide','https://modestfish.com/blue-crayfish-care/'],
+ invFwsCub:['U.S. Fish and Wildlife Service: Procambarus cubensis – Ecological Risk Screening Summary','https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Procambarus-cubensis-crayfish.pdf'],
+ invTsfCpo:['The Shrimp Farm: Dwarf Orange Crayfish (CPO) care','https://www.theshrimpfarm.com/posts/mexican-dwarf-crayfish/'],
+ invTsfRam:['The Shrimp Farm: Ramshorn Snail Care Guide','https://www.theshrimpfarm.com/posts/ramshorn-snail-care/'],
+ invChewyNer:['Chewy: Nerite Snail Care Guide','https://www.chewy.com/education/fish/general/nerite-snail-care-guide'],
+ invAqueonSn:['Aqueon: Types of Aquarium Snails','https://aqueon.com/articles/types-of-aquarium-snails'],
+ invChewyAss:['Chewy: Keeping Assassin Snails','https://www.chewy.com/education/fish/general/keeping-assassin-snails'],
+ invEuIas:['EUR-Lex: az uniós szempontból veszélyes inváziós idegenhonos fajok jegyzéke (2016/1141, egységes szerkezet)','https://eur-lex.europa.eu/eli/reg_impl/2016/1141/2025-08-07/eng'],
+ invEuPom:['EUR-Lex: 2012/697/EU határozat a Pomacea nemzetségről','https://eur-lex.europa.eu/eli/dec_impl/2012/697/oj']});
+Object.assign(GSRC,{
+ garnela:{food:['invAcoCherry','invSsCrs'],care:['invAcoCherry','invSsCrs','invWikiAmano'],trip:['rspcaFishE','merckAqEnv']},
+ rak:{food:['invTsfCpo','invMfAlleni'],care:['invMfAlleni','invTsfCpo','invFwsCub','invEuIas'],trip:['rspcaFishE','merckAqEnv']},
+ csiga:{food:['invTsfRam','invChewyNer','invChewyAss'],care:['invTsfRam','invChewyNer','invAqueonSn','invChewyAss','invEuIas','invEuPom'],trip:['rspcaFishE','merckAqEnv']}});
+
 {const SF='https://www.seriouslyfish.com/species/',PM='https://www.petmd.com/fish/',MA='https://www.fishkeeper.co.uk/fish/',MV='https://www.merckvetmanual.com/',RS='https://www.rspca.org.uk/adviceandwelfare/pets/fish/';
  Object.assign(SRC,{
  sfGuppy:['Seriously Fish: Poecilia reticulata (guppi)',SF+'poecilia-reticulata'],sfNeon:['Seriously Fish: Paracheirodon innesi (neonhal)',SF+'paracheirodon-innesi/'],sfCory:['Seriously Fish: Osteogaster aenea (bronz páncélosharcsa)',SF+'osteogaster-aenea'],
@@ -3792,6 +3921,9 @@ Object.assign(KINEK,{
   tuzhasugote:{t:'Vízben élő kis gőte.',s:'Kis csoportban (pl. két pár) tartható.',e:'fogságban kb. 10 év (30 év fölött is)',f:['Kiválóan szökik: zárható fedő kell.','A szélsőséges hőmérsékletet rosszul bírja.'],src:[['Reptiles Magazine: Japanese fire-bellied newt','https://reptilesmagazine.com/?p=8029']]},
   edesvizi:{t:'Állandó figyelmet és rendszeres gondozást igénylő akváriumi állatok.',f:['Az akváriumot halak nélkül kell beindítani, legalább 2 hétig.','A rajhalak csoportban érzik biztonságban magukat, mások a fajtársaikkal is verekedhetnek.','Az aranyhal akár 25 évig él és 30 cm fölé nő; halat postán vagy vásári nyereményként ne szerezz.'],src:[['RSPCA: Pet fish','https://www.rspca.org.uk/adviceandwelfare/pets/fish']]},
   tengeri:{t:'Látványos, de nehezen tartható akváriumi halak.',f:['A forrás szerint a kezdők kb. fele hat hónapon belül feladja.','Napi figyelem és heti vízvizsgálat kell; a beindítás egy héttől egy hónapig tart.','Érdemes előbb édesvízi akváriummal kezdeni.'],src:[['UC Santa Barbara: Is the marine aquarium hobby right for you?','https://reeffriendlyaquariums.msi.ucsb.edu/node/5']]},
+  garnela:{t:'Nézni való, apró akváriumi állat, kis kolóniában.',s:'Csoportban tartandó; a red cherryből legalább 10.',f:['Beállt, érett akvárium és stabil víz kell neki.','A fiatal garnélákat szinte minden hal megeszi.','A rézre rendkívül érzékeny.'],src:[['Aquarium Co-Op: Care Guide for Cherry Shrimp','https://aquariumcoop.com/blogs/aquarium/cherry-shrimp-care']]},
+  rak:{t:'Érdekes, de területvédő akváriumi állat – a nagy fajok magányosan.',s:'A floridai kék rákot magában, saját akváriumban tartsd; a mexikói törperák békésebb.',f:['Szökésbiztos fedél és sok búvóhely kell.','Több rákfaj az EU-ban tiltott: vásárlás előtt ellenőrizd a faj nevét.'],src:[['Modest Fish: Blue Crayfish Care Guide','https://modestfish.com/blue-crayfish-care/'],['The Shrimp Farm: Dwarf Orange Crayfish (CPO) care','https://www.theshrimpfarm.com/posts/mexican-dwarf-crayfish/']]},
+  csiga:{t:'Csendes takarító az akváriumban.',s:'Egyedül vagy csoportban is tartható; a csigaevő csiga a többi csigát megeszi.',f:['A házhoz kalcium kell.','Túletetésnél elszaporodik.','Az almacsiga és az óriás tekercscsiga az EU-ban tiltott vagy korlátozott.'],src:[['The Shrimp Farm: Ramshorn Snail Care Guide','https://www.theshrimpfarm.com/posts/ramshorn-snail-care/']]},
   harcoshal:{t:'Látványos, magányosan tartandó hal – nem tál való.',s:'Két harcoshalat soha ne tarts együtt: megsebezhetik, megölhetik egymást.',f:['Legalább kb. 19 literes akvárium, fűtő és gyenge áramlású szűrő kell.','Túletetésnél elhízik.'],src:[['Illinoisi Egyetem állatorvosi kar: Bettas need more than bowls','https://vetmed.illinois.edu/pet-health-columns/betta-fish/']]},
   madarpok:{t:'Nézni való, nem kézbe vehető pók.',s:'Egyedül tartandó (kannibalizmus).',f:['Csak a legszükségesebb esetben vedd kézbe: egyes fajok csalánzó szőrt szórnak, és az esés megsebezheti.','Szökésbiztos terrárium kell.'],src:[['RVC: Tarantula care','https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Tarantula%20care%202023%20vb.pdf']]},
   ugropok:{t:'Nappal aktív, kezelhető, de kiszámíthatatlanul ugró pók.',a:'Nappal aktív.',e:'1–3 év (a nőstény tovább él)',k:'igen',f:['A pókfiókák megeszik egymást, külön kell tartani őket.','Túletetésnél vedlési gondok alakulhatnak ki.'],src:[['The Tarantula Collective: Phidippus regius','https://thetarantulacollective.com/care-sheets-2/phidippus-regius']]},
