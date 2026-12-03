@@ -75,7 +75,7 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 - **11-21 – v66:** további 46 faj forrásolt kártyája (így mind a 67 faj); a kártyákon a meglévő jogi jelzés (védett, CITES, inváziós) és minden kártyán „tájékoztató jellegű” sor.
 
 ### „Melyik állat illik hozzám?” fajkártyák (2026. nov. 21.)
-- **11-21 – v65:** a „Még nincs állatom” oldalon új nézet: 21 emlős- és madárfaj rövid, forrásolt jellemzése (milyen társ, napi ritmus, társigény, élettartam, gyerek mellé, mire figyelj), három szűrővel. A Tartás és nevelés oldal tetején összecsukható „A fajról” kártya. Hüllők, kétéltűek, halak és gerinctelenek később. Tesztelői ötlet (Körtés János).
+- **11-21 – v65:** a „Még nincs állatom” oldalon új nézet: 21 emlős- és madárfaj rövid, forrásolt jellemzése (milyen társ, napi ritmus, társigény, élettartam, gyerek mellé, mire figyelj), három szűrővel. A Tartás és nevelés oldal tetején összecsukható „A fajról” kártya. Hüllők, kétéltűek, halak és gerinctelenek később. Tesztelői ötlet (egy tesztelő).
 
 ### Tanácsadó – helyzethez illő tartalékszöveg (2026. nov. 19.)
 - **11-19 – v64:** ha a Tanácsadó válasza nem jeleníthető meg, a vészhelyzeti (állatorvos/ügyelet) útmutatás csak tünetvizsgálatnál vagy tünetre utaló kérdésnél jelenik meg; tápajánlásnál, más feladatoknál és egyéb kérdéseknél semleges, a helyzethez illő szöveg. Kétes esetben marad a vészhelyzeti útmutatás.

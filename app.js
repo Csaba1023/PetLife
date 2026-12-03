@@ -109,7 +109,7 @@ const SPECIES={kutya:{n:'Kutya',g:'emlos'},macska:{n:'Macska',g:'emlos'},nyul:{n
   axolotl:{n:'Axolotl',g:'keteltu'},levelibeka:{n:'Levelibéka',g:'keteltu'},unka:{n:'Unka',g:'keteltu'},nyilmeregbeka:{n:'Nyílméregbéka',g:'keteltu'},szarvasbeka:{n:'Szarvasbéka',g:'keteltu'},torpekarmosbeka:{n:'Törpe karmosbéka',g:'keteltu'},
   tigrisszalamandra:{n:'Tigrisszalamandra',g:'keteltu'},bordasgote:{n:'Bordás gőte',g:'keteltu'},tuzhasugote:{n:'Tűzhasú gőte',g:'keteltu'},
   edesvizi:{n:'Édesvízi díszhal',g:'hal'},tengeri:{n:'Tengeri díszhal',g:'hal'},harcoshal:{n:'Harcoshal',g:'hal'},
-  /* v85 (tesztelői javaslat, Fiedler Erika, dec. 3.): akváriumi gerinctelenek a Hal csoportban (akvárium, vízértékek, közös akvárium) */
+  /* v85 (tesztelői javaslat, dec. 3.): akváriumi gerinctelenek a Hal csoportban (akvárium, vízértékek, közös akvárium) */
   garnela:{n:'Törpegarnéla',g:'hal',vt:'Faj'},rak:{n:'Akváriumi rák',g:'hal',vt:'Faj'},csiga:{n:'Akváriumi csiga',g:'hal',vt:'Faj'},
   madarpok:{n:'Madárpók',g:'gerinctelen',vt:'Faj'},ugropok:{n:'Ugrópók',g:'gerinctelen'},csaszarskorpio:{n:'Császárskorpió',g:'gerinctelen'},botsaska:{n:'Botsáska',g:'gerinctelen',vt:'Faj'},imadkozosaska:{n:'Imádkozó sáska',g:'gerinctelen'},achatcsiga:{n:'Óriás achátcsiga',g:'gerinctelen'},
   egyeb:{n:'Egyéb',g:'egyeb'}};
@@ -771,7 +771,7 @@ const HOME={
  kutya:[['Fekhely','Akkora legyen, hogy kinyújtózva is elférjen rajta, és tedd nyugodt, huzatmentes helyre. Kölyöknek mosható, strapabíró, idős kutyának vastag, ortopéd fekhely való.','Trixie, Ferplast, Hunter'],
   ['Hordozó vagy szobakennel','Akkora kell, hogy fel tudjon állni, meg tudjon fordulni és el tudjon nyúlni benne. Pihenőhelyként szoktasd meg, büntetésre ne használd.','Ferplast, Trixie, Savic'],
   ['Tálak','Stabil, csúszásmentes, könnyen tisztítható tál (rozsdamentes acél vagy kerámia). Friss víz mindig legyen előtte.','Trixie, Hunter'],
-  /* v83 (tesztelői tipp, Molnár Béla #27, dec. 2.) – forrás: Dog Aging Project, Mobility Tips and Tricks for Senior Dogs (dapMob) */
+  /* v83 (tesztelői tipp, dec. 2.) – forrás: Dog Aging Project, Mobility Tips and Tricks for Senior Dogs (dapMob) */
   ['Csúszós padló','Parkettán, laminált padlón vagy járólapon a kutya elcsúszhat, és meg is ijedhet tőle. A gyakori útvonalakra (fekhely, tál, ajtó, lépcső) tegyél csúszásgátló aljú szőnyeget vagy futószőnyeget, a karmát tartsd rövidre, és ne hagyd, hogy csúszós felületen rohangáljon, ugráljon. Kölyöknél és idős kutyánál különösen fontos.',''],
   ['Nyakörv, hám, póráz','A hám ne dörzsöljön és ne akadályozza a váll mozgását. Kölyöknél állítható méretet válassz, mert gyorsan kinövi.','Julius-K9, Hunter, Flexi, Trixie'],
   ['Kölyökkori higiénia','A szobatisztaság kialakulásáig segíthet a kutyapelenka, de a cél a kinti ürítés.','Trixie, Savic'],
@@ -2101,7 +2101,7 @@ const FISH={
  Neonhal:{n:'Neonhal (Paracheirodon innesi)',cm:'3 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes',t:[21,25],ph:[4,7.5],gh:[1,12],soc:'Békés rajhal: legalább 8–10 példányt tarts.',feed:'Mindenevő: a száraz eleség mellé élő vagy fagyasztott szúnyoglárvát, vízibolhát is adj.',note:'Stabil hőmérséklet, gyenge fény és növények kellenek neki. Hajlamos a neonhalbetegségre, amely előrehaladott állapotban gyakorlatilag gyógyíthatatlan: gondosan válaszd ki a halakat.',src:['sfNeon']},
  Aranyhal:{n:'Aranyhal (Carassius auratus)',cm:'fajtától függően akár 45 cm',tank:'fiatalnak legalább kb. 75 liter; ökölszabály: kb. 19 liter a testhossz minden 2,5 centiméterére (egy másik forrás szerint halanként legalább 60 liter)',t:[10,24],ph:[6.5,7.5],soc:'Egyedül vagy csoportban is tartható; társnak hidegvízi halak valók (más aranyhal, zebradánió).',feed:'Aranyhalnak készült eleséget adj (trópusi lemezest ne), mellé zöldséget (borsó, spenót). A süllyedő pellet csökkenti a levegőnyelést. Naponta egyszer, 1–2 perc alatt elfogyó adagot kapjon.',note:'Sok szennyezést termel: a szűrő óránként legalább a víz négyszeresét forgassa át. Megeszi a növényeket; lenyelhető méretű kavics ne legyen az aljzatban. Fűtés általában nem kell.',src:['pmGold','rspcaFishE','rspcaFishD']},
  'Páncélosharcsa':{n:'Páncélosharcsa – a bronz páncélosharcsa (Osteogaster aenea) adatai',cm:'7,5 cm',tank:'legalább 80 × 30 cm alapterületű, kb. 72 literes',t:[21,27],ph:[6,8],gh:[2,15],soc:'Békés, társas fenéklakó: legalább 4–6 példányt tarts.',feed:'Süllyedő száraz eleség és kis élő vagy fagyasztott eleség (szúnyoglárva, tubifex).',note:'Finom homok való neki (a lekerekített kavics is jó, ha nagyon tiszta). Időnként a felszínre jön levegőért: ez természetes. A mellúszója tüskéje megszúrhat: hálózáskor vigyázz. Albínó színváltozata is van (tenyésztett forma).',src:['sfCory','sfCoryAlb']},
- /* v86 (tesztelői javaslat, Fiedler Kinga, dec. 3.): páncélosharcsa-fajok – Seriously Fish (2024-től új nemzetségnevek: Hoplisoma, Gastrodermus) */
+ /* v86 (tesztelői javaslat, dec. 3.): páncélosharcsa-fajok – Seriously Fish (2024-től új nemzetségnevek: Hoplisoma, Gastrodermus) */
  'Borsos páncélosharcsa':{n:'Borsos (foltos) páncélosharcsa (Hoplisoma paleatum, korábban Corydoras paleatus)',cm:'7 cm',tank:'legalább 61 × 38 cm alapterületű, kb. 70 literes',t:[22,26],ph:[6,7],gh:[0,12],soc:'Békés, csoportban érzi jól magát: több példányt tarts.',feed:'Mindenevő: jó minőségű süllyedő száraz eleség, mellé rendszeresen kis élő és fagyasztott eleség.',note:'Finom homok vagy lekerekített, tiszta aljzat való neki; a felszínre néha feljön levegőért, ez természetes.',src:['sfPaleatum']},
  'Panda páncélosharcsa':{n:'Panda páncélosharcsa (Hoplisoma panda, korábban Corydoras panda)',cm:'5 cm',tank:'legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[22,25],ph:[6,7.4],gh:[1,12],soc:'Békés: legalább 6 példányt tarts.',feed:'Mindenevő: süllyedő száraz eleség, mellé kis élő és fagyasztott eleség.',note:'Hűvösebb vizet kedvel: a tartósan meleg víz jelentősen megrövidítheti az életét.',src:['sfPanda']},
  'Sterba páncélosharcsa':{n:'Sterba páncélosharcsa (Hoplisoma sterbai, korábban Corydoras sterbai)',cm:'6,5 cm',tank:'kis csapatnak legalább 45 × 30 cm alapterületű, kb. 41 literes',t:[24,28],ph:[6,7.6],gh:[1,15],soc:'Békés: legalább 6 példányt tarts. Kis pontylazacok, pontyfélék, labirintkopoltyúsok, törpesügérek és más békés harcsák mellé való.',feed:'Mindenevő: süllyedő száraz eleség, mellé kis élő és fagyasztott eleség.',note:'Melegebb, egyenletes hőmérsékletű vizet kér (24–28 °C).',src:['sfSterbai']},
@@ -2188,7 +2188,7 @@ const INVD={
    soc:'Békés; a csigaevő csiga megeszi.',
    feed:'Az aljzatban maradék eleséget és szerves törmeléket eszik.',
    note:'Nappal az aljzatban turkál: átforgatja és szellőzteti. Egyetlen nőstény is népességet alapíthat, ezért ha egyszer bekerül, nehéz megszabadulni tőle. '+INV_CU},
- /* v86 (tesztelői javaslat, Fiedler Kinga, dec. 3.) – egyik sincs az uniós inváziós listán */
+ /* v86 (tesztelői javaslat, dec. 3.) – egyik sincs az uniós inváziós listán */
  'Szellemcsiga (Filopaludina martensi)':{g:'csiga',cm:'kb. 5 cm',t:[23,26],ph:[7,8.5],tank:'Legalább kb. 38 literes akvárium.',
    soc:'Békés, a társakat és a növényeket nem bántja.',
    feed:'Mindenevő dögevő: biofilmet, puha algát és bomló szerves anyagot legel.',
@@ -3157,7 +3157,7 @@ function vAszf(){return`<div class="empty start"><h1>Felhasználási feltételek
 function vEmpty(){return`<div class="empty start"><img class="startpic" src="img/kezdo.webp" alt="Petavira – Okos gazdi, boldog családtag." width="720" height="1279"><h1 class="sr-only">Kövesd végig a kedvenced életét</h1>
   <p class="sub">Életút, egészség, táplálkozás, gondozás és tanácsadó – több mint 60 állatfajra</p>
   <p><button class="btn" data-act="petNew">Állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">Még nincs állatom</button></p>${cloud.state==='sync'?'<p class="hint">Korábban mentett adatok keresése…</p>':''}</div>`}
-/* v82 (tesztelői javaslat, Árva Balázs #22, dec. 2.): „Állataim” oldal kártyákkal és külön Profil oldal; a Főoldal csak kis fejlécet kap.
+/* v82 (tesztelői javaslat, dec. 2.): „Állataim” oldal kártyákkal és külön Profil oldal; a Főoldal csak kis fejlécet kap.
    Minden név és szöveg esc()-kel megy ki; az azonosító csak a saját S.pets-ből jön. */
 let profId=null;
 const nextTask=p=>{try{const d=dueList(p,buildItems(p))[0];return d?d.m.t:''}catch(e){return''}};
@@ -3881,7 +3881,7 @@ function vNoPet(){
   ${seg('npSp',npSp,[['kutya','Kutya'],['macska','Macska']],'Milyen állatot keresel?')}${seg('npTab',npTab,[['adopt','Örökbefogadás'],['breed','Fajtatiszta']],'Honnan szeretnéd?')}
   ${npRespHtml()}${npTab==='breed'?npBreedHtml():npAdoptHtml()}
   <h2>Megvan az új családtag?</h2><p class="sub">Vedd fel, és a Petavira végigkíséri az életét.</p><button class="btn" data-act="petNew">Állat felvétele</button>`}
-/* ---------- „Kinek való?” fajkártyák (nov. 21., 1/a kör: emlősök és madarak; Körtés János ötlete) ----------
+/* ---------- „Kinek való?” fajkártyák (nov. 21., 1/a kör: emlősök és madarak; egy tesztelő ötlete) ----------
    Csak statikus, forrásból vett szöveg (forrás: KINEK[faj].src, letöltéssel ellenőrizve 2026-11-21). Felhasználói bevitel nincs,
    a szűrők állapota (fitF) nem mentődik, szerver és AI nem kell. A „kezdőknek” és az „időigény” csak ott van kitöltve,
    ahol a forrás kifejezetten kimondja; a „gyerek mellé” szűrő azokat mutatja, ahol a forrás felügyelettel engedi.
@@ -3988,7 +3988,7 @@ function vFit(){const f=KFILT.find(z=>z[0]===fitF),keys=Object.keys(KINEK).filte
   <div class="chips" id="fitF" role="group" aria-label="Szűrés" style="margin-top:12px">${KFILT.map(([v,n])=>`<button type="button" class="chip" data-act="fitF" data-v="${v}" aria-pressed="${fitF===v}">${n}</button>`).join('')}</div>
   ${keys.length?Object.keys(grpH).filter(g=>list(g).length).map(g=>`<h2>${grpH[g]}</h2>${list(g).map(k=>`<details class="acc fitsp" data-sp="${k}"><summary><span style="display:flex;flex-direction:column;gap:2px;padding:10px 0"><b>${esc(SPECIES[k].n)}</b><span class="sub" style="font-weight:400;margin:0">${esc(KINEK[k].t)}</span></span></summary><div style="padding-bottom:12px">${kinekBody(KINEK[k],k)}</div></details>`).join('')}`).join(''):`<p class="sub" id="fitNone" style="margin-top:12px">Ehhez a szűréshez nincs forrással alátámasztott faj.</p>`}
   `}
-/* ---------- Fajtakártyák (v67, nov. 21.; Körtés János ötlete) ----------
+/* ---------- Fajtakártyák (v67, nov. 21.; egy tesztelő ötlete) ----------
    16 macska- és 30 kutyafajta. Minden állítás a src forrásokból van; ahol nincs adat, a sor kimarad.
    A Royal Canin kereskedelmi tápgyártó; az 1–5 skálájú besorolásait csak irányadónak vesszük át szövegesen.
    Minden kártyán ott a KINFO („tájékoztató jellegű”) és a Források. */
@@ -5149,7 +5149,7 @@ const ACT={
   close:closeSheet,
   pets(){tab='pets';chatNote='';closeSheet();render({top:true})},
   petNew(){if(petCapped()){capSheet();return}wizard()},
-  /* v84 (tesztelői javaslat, Fiedler Kinga, dec. 2.): új halfaj felvétele kitöltött akváriummal */
+  /* v84 (tesztelői javaslat, dec. 2.): új halfaj felvétele kitöltött akváriummal */
   fishAdd(el){const p=S.pets.find(x=>x.id===el.dataset.id);if(!p||!isFishPet(p))return;if(petCapped()){capSheet();return}wizard();Object.assign(W,{group:tileOf(p),species:p.species,breed:'mix',tank:tankOf(p),tankL:p.tankL??'',step:2});drawWizard()},petEdit(el){wizard(el.dataset.id)},varEdit(el){wizard(el.dataset.id);W.step=2;drawWizard()},
   npSp(el){npSp=el.dataset.v;render()},fitF(el){fitF=fitF===el.dataset.v?'':el.dataset.v;render()},npTab(el){npTab=el.dataset.v;render()},
   petUse(el){S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();closeSheet();if(tab==='more'||tab==='profile'||tab==='pets')tab='home';render({top:true,toToday:true})},
