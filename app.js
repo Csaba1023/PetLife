@@ -3686,16 +3686,16 @@ const symAsk=e=>{symOpen=e.id;const p=pet();aiConsent(()=>runAi('sym:'+e.id,aiPa
 let cTab='guide',lesOpen='';
 function vCare(p){
   const k=gkey(p),C=CARE[k],cur=stageOf(p);
-  if(!C&&VARPICK[p.species])return`${BACK}<h1>Tartás és nevelés</h1>${fitCard(p)}${varPick(p)}`;
-  if(!C)return`${BACK}<h1>Tartás és nevelés</h1>${fitCard(p)}<div class="card" style="margin-top:14px"><p>Ehhez a fajhoz (${esc(speciesLabel(p))}) nincs beépített útmutató.</p><p class="sub">A tartásáról a jobb alsó Kérdezz gombbal a Tanácsadót kérdezheted.</p></div>${prodOf(p)?['felsz','alom','jatek'].filter(c=>(prodOf(p)[c]||[]).length).map(c=>`<h2>${pcat(p)[c]}</h2>${prodList(p,prodOf(p)[c],1)}`).join('')+`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}`;
+  if(!C&&VARPICK[p.species])return`${BACK}<h1>Tartás és nevelés</h1>${varPick(p)}`;
+  if(!C)return`${BACK}<h1>Tartás és nevelés</h1><div class="card" style="margin-top:14px"><p>Ehhez a fajhoz (${esc(speciesLabel(p))}) nincs beépített útmutató.</p><p class="sub">A tartásáról a jobb alsó Kérdezz gombbal a Tanácsadót kérdezheted.</p></div>${prodOf(p)?['felsz','alom','jatek'].filter(c=>(prodOf(p)[c]||[]).length).map(c=>`<h2>${pcat(p)[c]}</h2>${prodList(p,prodOf(p)[c],1)}`).join('')+`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}`;
   const ask=(q,l='Kérdezd erről a Tanácsadót')=>`<button class="btn text" style="padding:0" data-act="askQ" data-q="${esc(q)}">${l}</button>`;
   const card=([t,d,br])=>`<div class="card guide"><b>${t}</b><p>${d}</p>${br?`<p style="color:var(--ink)"><span class="tag" style="margin:0 6px 0 0">bevált márkák</span>${brs(br,p)}</p>`:''}</div>`;
   /* adatvezérelt adatlap: csak azok a fülek látszanak, amelyekhez az adott fajnál van tartalom */
   const has={guide:C.g,home:HOME[k],les:(LESSONS[k]||[]).length,play:PLAY[k],prob:C.p,trip:TRIP[k]},tabs=Object.keys(CT).filter(x=>has[x]),ct=tabs.includes(cTab)?cTab:tabs[0];
   let b='';
-  if(ct==='guide'){const st=cur&&STAGES.some(x=>C.g[x])?(careSt&&C.g[careSt]?careSt:cur):null,list=(st&&C.g[st])||C.g.all||[];
-    b=`${fishCard(p)}${st?`<div class="seg2" role="group" aria-label="Életszakasz">${STAGES.filter(x=>C.g[x]).map(x=>`<button data-act="careSt" data-v="${x}" aria-pressed="${x===st}">${stHU(p,x)}${x===cur?' (most)':''}</button>`).join('')}</div>
-    <h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${moreCards(list,card)}
+  /* v94 (Csaba döntése, dec. 4.): a „Kinek való?” kártya itt már nem kell (az állat megvan), és csak az aktuális életszakasz útmutatója látszik, szakaszváltó nélkül */
+  if(ct==='guide'){const st=cur&&C.g[cur]?cur:null,list=(st&&C.g[st])||C.g.all||[];
+    b=`${fishCard(p)}${st?`<h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${moreCards(list,card)}
     ${C.i?`<h2>Ötletek a mindennapokra</h2>${moreTips(C.i,x=>`<li>${x}</li>`)}`:''}`}
   if(ct==='home')b=`<h2>Mire van szüksége otthon?</h2>${moreCards(HOME[k],card)}
     ${HOME[k].some(c=>c[2])?`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}<h2>Személyre szabott ajánlás</h2>${aiBox(p,'home','Mi kell neki pontosan? Ajánlás kérése')}`;
@@ -3710,7 +3710,7 @@ function vCare(p){
   if(ct==='prob')b=`<h2>Gyakori problémák</h2>${C.p.map(([q,a])=>`<details class="acc"><summary>${q}</summary><p>${a}</p><p>${ask(q+': mit tegyek?')}</p></details>`).join('')}`;
   if(ct==='trip')b=`<h2>Utazás és szállítás</h2>${TRIP[k].map(card).join('')}${TRIP_ON(k)?tripMore(p,k):''}
     <p class="sub" style="margin-top:10px">Tájékoztató összefoglaló. A szabályok változhatnak: külföldi út előtt mindig ellenőrizd a hatályos feltételeket a Nébihnél és a célország hatóságánál.</p><p>${ask('Mire figyeljek, ha utazom vele, vagy szállítanom kell?')}</p>`;
-  return`${BACK}<h1>Tartás és nevelés</h1><p class="sub" style="margin-top:4px">${esc(petName(p))}, ${fmtAge(p)}${cur?', '+stHU(p,cur).toLowerCase():''}</p>${fitCard(p)}
+  return`${BACK}<h1>Tartás és nevelés</h1><p class="sub" style="margin-top:4px">${esc(petName(p))}, ${fmtAge(p)}${cur?', '+stHU(p,cur).toLowerCase():''}</p>
   <div class="seg2" role="group" aria-label="A Tartás és nevelés részei">${tabs.map(x=>`<button data-act="cTab" data-v="${x}" aria-pressed="${ct===x}">${CT[x]}</button>`).join('')}</div>${b}${infoNote('care:'+ct,p,ct==='prob')}${srcBox(p,ct==='trip'?'trip':'care')}`}
 function vProd(p){
   const P=prodOf(p),st=stageOf(p),C=pcat(p);
