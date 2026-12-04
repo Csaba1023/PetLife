@@ -3686,18 +3686,18 @@ const symAsk=e=>{symOpen=e.id;const p=pet();aiConsent(()=>runAi('sym:'+e.id,aiPa
 let cTab='guide',lesOpen='';
 function vCare(p){
   const k=gkey(p),C=CARE[k],cur=stageOf(p);
-  if(!C&&VARPICK[p.species])return`${BACK}<h1>Tartás és nevelés</h1>${fitCard(p)}${varPick(p)}`;
-  if(!C)return`${BACK}<h1>Tartás és nevelés</h1>${fitCard(p)}<div class="card" style="margin-top:14px"><p>Ehhez a fajhoz (${esc(speciesLabel(p))}) nincs beépített útmutató.</p><p class="sub">A tartásáról a jobb alsó Kérdezz gombbal a Tanácsadót kérdezheted.</p></div>${prodOf(p)?['felsz','alom','jatek'].filter(c=>(prodOf(p)[c]||[]).length).map(c=>`<h2>${pcat(p)[c]}</h2>${prodList(p,prodOf(p)[c],1)}`).join('')+`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}`;
+  if(!C&&VARPICK[p.species])return`${BACK}<h1>Tartás és nevelés</h1>${varPick(p)}`;
+  if(!C)return`${BACK}<h1>Tartás és nevelés</h1><div class="card" style="margin-top:14px"><p>Ehhez a fajhoz (${esc(speciesLabel(p))}) nincs beépített útmutató.</p><p class="sub">A tartásáról a jobb alsó Kérdezz gombbal a Tanácsadót kérdezheted.</p></div>${prodOf(p)?['felsz','alom','jatek'].filter(c=>(prodOf(p)[c]||[]).length).map(c=>`<h2>${pcat(p)[c]}</h2>${prodList(p,prodOf(p)[c],1)}`).join('')+`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}`;
   const ask=(q,l='Kérdezd erről a Tanácsadót')=>`<button class="btn text" style="padding:0" data-act="askQ" data-q="${esc(q)}">${l}</button>`;
   const card=([t,d,br])=>`<div class="card guide"><b>${t}</b><p>${d}</p>${br?`<p style="color:var(--ink)"><span class="tag" style="margin:0 6px 0 0">bevált márkák</span>${brs(br,p)}</p>`:''}</div>`;
   /* adatvezérelt adatlap: csak azok a fülek látszanak, amelyekhez az adott fajnál van tartalom */
   const has={guide:C.g,home:HOME[k],les:(LESSONS[k]||[]).length,play:PLAY[k],prob:C.p,trip:TRIP[k]},tabs=Object.keys(CT).filter(x=>has[x]),ct=tabs.includes(cTab)?cTab:tabs[0];
   let b='';
-  if(ct==='guide'){const st=cur&&STAGES.some(x=>C.g[x])?(careSt&&C.g[careSt]?careSt:cur):null,list=(st&&C.g[st])||C.g.all||[];
-    b=`${fishCard(p)}${st?`<div class="seg2" role="group" aria-label="Életszakasz">${STAGES.filter(x=>C.g[x]).map(x=>`<button data-act="careSt" data-v="${x}" aria-pressed="${x===st}">${stHU(p,x)}${x===cur?' (most)':''}</button>`).join('')}</div>
-    <h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${list.map(card).join('')}
-    ${C.i?`<h2>Ötletek a mindennapokra</h2><ul class="tips">${C.i.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`}
-  if(ct==='home')b=`<h2>Mire van szüksége otthon?</h2>${HOME[k].map(card).join('')}
+  /* v94 (Csaba döntése, dec. 4.): a „Kinek való?” kártya itt már nem kell (az állat megvan), és csak az aktuális életszakasz útmutatója látszik, szakaszváltó nélkül */
+  if(ct==='guide'){const st=cur&&C.g[cur]?cur:null,list=(st&&C.g[st])||C.g.all||[];
+    b=`${fishCard(p)}${st?`<h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${moreCards(list,card)}
+    ${C.i?`<h2>Ötletek a mindennapokra</h2>${moreTips(C.i,x=>`<li>${x}</li>`)}`:''}`}
+  if(ct==='home')b=`<h2>Mire van szüksége otthon?</h2>${moreCards(HOME[k],card)}
     ${HOME[k].some(c=>c[2])?`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}<h2>Személyre szabott ajánlás</h2>${aiBox(p,'home','Mi kell neki pontosan? Ajánlás kérése')}`;
   if(ct==='les'){const done=p.lessons||{};
     b=`<p class="sub" style="margin-top:14px">Rövid, napi gyakorlásra szánt leckék. Jutalmazással taníts, büntetés nélkül; egy alkalom néhány perc legyen.</p>${LESSONS[k].map(x=>{const ok=done[x.k],now=!ok&&(!x.st||x.st.includes(cur));
@@ -3705,12 +3705,12 @@ function vCare(p){
       <p><button class="btn small${ok?' ghost':''}" data-act="lesDone" data-k="${x.k}">${ok?'Még gyakoroljuk':'Megtanulta'}</button></p><p>${ask(x.t+': hogyan tanítsam meg neki lépésről lépésre, és mit tegyek, ha elakadunk?','Elakadtatok? Kérdezd a Tanácsadót')}</p></details>`}).join('')}`}
   if(ct==='play'){const P=PLAY[k],J=(prodOf(p)||{}).jatek;
     b=`<h2>Mozgásigény${cur?` ${stHU(p,cur).toLowerCase()} korban`:''}</h2><p>${(cur&&P.need[cur])||P.need.all}</p>${P.walk?`<h2>Séta</h2><p>${P.walk}</p>`:''}
-    ${P.games?`<h2>Játékok</h2><ul class="tips">${P.games.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${J&&J.length?`<p class="sub">Bevált játékmárkák: ${J.map(x=>`${blink(x[0],p)} (${parts(x[1]).map(t=>{const u=plGet(p,x[0],t);return u?`<a class="blink" ${ext(u)}>${esc(t)}</a>`:esc(t)}).join(', ')})`).join('; ')}.</p>`:''}
+    ${P.games?`<h2>Játékok</h2>${moreTips(P.games,x=>`<li>${x}</li>`)}`:''}${J&&J.length?`<p class="sub">Bevált játékmárkák: ${J.map(x=>`${blink(x[0],p)} (${parts(x[1]).map(t=>{const u=plGet(p,x[0],t);return u?`<a class="blink" ${ext(u)}>${esc(t)}</a>`:esc(t)}).join(', ')})`).join('; ')}.</p>`:''}
     <h2>Így foglalkozz vele</h2><p>${P.engage}</p><h2>Személyre szabott terv</h2>${aiBox(p,'play','Napi mozgás- és játékterv kérése')}`}
   if(ct==='prob')b=`<h2>Gyakori problémák</h2>${C.p.map(([q,a])=>`<details class="acc"><summary>${q}</summary><p>${a}</p><p>${ask(q+': mit tegyek?')}</p></details>`).join('')}`;
   if(ct==='trip')b=`<h2>Utazás és szállítás</h2>${TRIP[k].map(card).join('')}${TRIP_ON(k)?tripMore(p,k):''}
     <p class="sub" style="margin-top:10px">Tájékoztató összefoglaló. A szabályok változhatnak: külföldi út előtt mindig ellenőrizd a hatályos feltételeket a Nébihnél és a célország hatóságánál.</p><p>${ask('Mire figyeljek, ha utazom vele, vagy szállítanom kell?')}</p>`;
-  return`${BACK}<h1>Tartás és nevelés</h1><p class="sub" style="margin-top:4px">${esc(petName(p))}, ${fmtAge(p)}${cur?', '+stHU(p,cur).toLowerCase():''}</p>${fitCard(p)}
+  return`${BACK}<h1>Tartás és nevelés</h1><p class="sub" style="margin-top:4px">${esc(petName(p))}, ${fmtAge(p)}${cur?', '+stHU(p,cur).toLowerCase():''}</p>
   <div class="seg2" role="group" aria-label="A Tartás és nevelés részei">${tabs.map(x=>`<button data-act="cTab" data-v="${x}" aria-pressed="${ct===x}">${CT[x]}</button>`).join('')}</div>${b}${infoNote('care:'+ct,p,ct==='prob')}${srcBox(p,ct==='trip'?'trip':'care')}`}
 function vProd(p){
   const P=prodOf(p),st=stageOf(p),C=pcat(p);
@@ -4275,6 +4275,11 @@ function vHub(p){
   const row=(t,i,b,d)=>`<button data-act="tab" data-tab="${t}"><i>${ic(i)}</i><span><b>${b}</b><small>${d}</small></span></button>`;
   return`<h1>Gondozás</h1><p class="sub" style="margin-top:4px">${esc(petName(p))}, ${fmtAge(p)}</p>
   <div class="hub">${row('food','bowl','Táplálkozás','Mennyit, milyen gyakran, és mit ne kapjon')}${row('care','home','Tartás és nevelés','Otthon, nevelés, játék és utazás')}${row('prod','bag','Ajánlott termékek','Táp, alom, felszerelés és játék, bevált márkák')}${row('vets','pin','Állatorvosok','Keress egyet a közeledben')}${p.species==='kutya'?row('walk','paw','Sétanapló','Hány percet sétáltatok, hétről hétre'):''}${row('cost','coin','Költségek','Mennyibe kerül egy hónapban, és mire megy el')}<button data-act="sitterOpen"><i>${ic('memo')}</i><span><b>Átadó lap</b><small>Ha valaki más vigyáz rá: minden, amit tudnia kell</small></span></button><button data-act="lostOpen"><i>${ic('pin')}</i><span><b>Elveszett az állatom</b><small>Plakát fotóval és letéphető telefonszámmal, gyorsan kinyomtatható</small></span></button></div>`}
+/* v94: a Gondozás menüpontjai mind láthatók maradnak (Csaba döntése, dec. 4.) */
+/* v94 (tesztelői javaslat, dec. 4.): hosszú listák – az első MORE_N elem látszik, a többi „Mutass többet” alatt (natív <details>, JS nélkül; a tartalom változatlan) */
+const MORE_N=3;
+const moreCards=(arr,fn)=>arr.length<=MORE_N+1?arr.map(fn).join(''):arr.slice(0,MORE_N).map(fn).join('')+`<details class="more"><summary>Mutass többet (${arr.length-MORE_N})</summary>${arr.slice(MORE_N).map(fn).join('')}</details>`;
+const moreTips=(arr,fn)=>arr.length<=MORE_N+1?`<ul class="tips">${arr.map(fn).join('')}</ul>`:`<ul class="tips">${arr.slice(0,MORE_N).map(fn).join('')}</ul><details class="more"><summary>Mutass többet (${arr.length-MORE_N})</summary><ul class="tips">${arr.slice(MORE_N).map(fn).join('')}</ul></details>`;
 /* ---------- Költségnapló (okt. 28.; 5. prémium funkció) ----------
    Adat: S.events, kind:'cost' {date, ft (egész Ft, 1–5 000 000), cat, note? (max. 60, clean)}. Szerver, SQL és AI nincs.
    Nézet: e havi és idei összeg, 12 havi oszlopgrafikon, kategóriánkénti bontás, lista; „ez az állat” / „minden állatom”.
@@ -4465,8 +4470,8 @@ function vMore(){
   <p style="margin-top:10px"><button class="btn" data-act="petNew">Új állat felvétele</button></p><p><button class="btn ghost" data-act="tab" data-tab="nopet">${S.pets.length?'Újabb állatot keresek':'Még nincs állatom'}</button></p>
   <h2>Fiók</h2>${accountHtml()}
   <h2>Értesítések</h2>${pushHtml()}
-  <h2>Megjelenés</h2><div class="chips">${[['auto','Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,n])=>`<label><input type="radio" name="theme" value="${v}"${th===v?' checked':''}><span>${n}</span></label>`).join('')}</div>
-  ${installedApp()?'':`<h2>Telepítés</h2>${installHtml()}`}
+  <details class="more" id="setMore"><summary>Továbbiak: megjelenés${installedApp()?'':', telepítés'}</summary><h2>Megjelenés</h2><div class="chips">${[['auto','Rendszer szerint'],['light','Világos'],['dark','Sötét']].map(([v,n])=>`<label><input type="radio" name="theme" value="${v}"${th===v?' checked':''}><span>${n}</span></label>`).join('')}</div>
+  ${installedApp()?'':`<h2>Telepítés</h2>${installHtml()}`}</details>
   <h2 id="fbH">Visszajelzés</h2>${fbHtml()}
   <h2>Adatvédelem</h2><p class="sub">Mit tárol a Petavira, hol, meddig, és milyen jogaid vannak.</p><button class="btn ghost" data-act="tab" data-tab="privacy">Adatkezelési tájékoztató</button>${ASZF_ON?'<button class="btn ghost" style="margin-top:10px" data-act="aszfOpen">Felhasználási feltételek (ÁSZF)</button>':''}<button class="btn ghost" style="margin-top:10px" data-act="exportData">Adataim letöltése</button><p class="sub weblnk" style="margin-top:10px">Weben is: <a href="adatvedelem.html" target="_blank" rel="noopener">adatkezelési tájékoztató</a> · <a href="fioktorles.html" target="_blank" rel="noopener">fióktörlés</a></p>
   <h2>Impresszum</h2><div class="card imp"><p><b>Üzemeltető:</b> ${PRIV.name} (magánszemély)</p><p><b>Kapcsolat:</b> <a href="mailto:${PRIV.mail}">${PRIV.mail}</a></p><p><b>Tárhely:</b> Cloudflare, Inc. (USA); adatbázis és fiókkezelés: Supabase, Inc. (EU, Írország)</p><p><b>Adatvédelmi felügyelet:</b> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</p></div>
