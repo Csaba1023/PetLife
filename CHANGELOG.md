@@ -10,7 +10,7 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 - **12-04 – v89:** terrárium-célértékeknél csak alsó határú éjszakai értéknél „éjjel legalább X” (eddig a nappali felső határral együtt jelent meg); agáma: UVB-szöveg a távolság helyett az UV-index mérésére épül (cső típusa, reflektor, rács; Zoo Med, LafeberVet), a hőlámpa-távolság pontosítva, a „Kinek való?” aljzat-mondata árnyaltabb; hüllő-kiegészítők között Arcadia EarthPro. Tesztelői javaslat.
 
 ### Letisztultabb szerkezet (2026. dec. 4.)
-- **12-04 – v94:** Gondozás: felül Táplálkozás, Tartás és nevelés, Állatorvosok, Elveszett az állatom; „Továbbiak” alatt Termékek, Sétanapló, Költségek, Átadó lap. Hosszú útmutató- és tipplisták: az első 3 látszik, a többi „Mutass többet”. Beállítások: Megjelenés (és böngészőben Telepítés) a „Továbbiak” alatt. Semmi nem tűnt el. Tesztelői javaslat.
+- **12-04 – v94:** Hosszú útmutató- és tipplisták: az első 3 látszik, a többi „Mutass többet”. Beállítások: Megjelenés (és böngészőben Telepítés) a „Továbbiak” alatt. Semmi nem tűnt el. Tesztelői javaslat.
 
 ### Emberibb szövegek (2026. dec. 4.)
 - **12-04 – v93:** melegebb, tegező hang a fő képernyőkön (szakaszváltás, üres állapot, profil, állatfelvétel, Gondozás, Életút, tápkészlet, Beállítások, termékek), kevesebb gondolatjel. Változatlan: fajadatok, források, egészségügyi és biztonsági figyelmeztetések, a tájékoztató és a személyesadat-figyelmeztetés, az AI-jelölés, a jogi oldalak. Tesztelői javaslat.
