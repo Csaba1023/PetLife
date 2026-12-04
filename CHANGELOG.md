@@ -9,6 +9,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 ### Agáma-pontosítások (2026. dec. 4.)
 - **12-04 – v89:** terrárium-célértékeknél csak alsó határú éjszakai értéknél „éjjel legalább X” (eddig a nappali felső határral együtt jelent meg); agáma: UVB-szöveg a távolság helyett az UV-index mérésére épül (cső típusa, reflektor, rács; Zoo Med, LafeberVet), a hőlámpa-távolság pontosítva, a „Kinek való?” aljzat-mondata árnyaltabb; hüllő-kiegészítők között Arcadia EarthPro. Tesztelői javaslat.
 
+### Több morph egyszerre (2026. dec. 4.)
+- **12-04 – v92:** agámánál, leopárdgekkónál, királypitonnál és kukoricasiklónál a fő morph mellé legfeljebb 3 további jelölhető (pl. Hypo + Translucent); az agáma listája bővült (Silkback, Dunner, Zero, Witblits – MorphMarket Morphpedia); a profilon silkback- és translucent-tudnivaló forrással. Csak listaérték menthető, betöltéskor is szűrve. Tesztelői javaslat.
+
 ### Beszédesebb csoportnevek (2026. dec. 4.)
 - **12-04 – v91:** az állatfelvétel csempéin „Hal” helyett „Akváriumi állat” (hal, garnéla, rák, csiga), „Gerinctelen” helyett „Terráriumi gerinctelen” (pók, skorpió, sáska, csiga); a „Melyik állat illik hozzám?” csoportcímei ugyanígy. A mentett adatok és a fajcsoportok nem változnak. Tesztelői javaslat.
 

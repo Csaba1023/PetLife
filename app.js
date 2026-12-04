@@ -163,7 +163,8 @@ const BREEDS={
   kanari:['Énekes kanári','Színkanári','Alakkanári'],
   pinty:['Zebrapinty','Japán sirálykapinty','Gould-amandina'],
   leopardgekko:['Vad színezetű (normál)','High yellow','Tangerine','Mack snow','Albínó','Blizzard'],
-  agama:['Normál','Hypo','Translucent','Leatherback','Citrus','Red'],
+  /* v92: Silkback, Dunner, Zero, Witblits – SRC.mmBeardie (MorphMarket Morphpedia) */
+  agama:['Normál','Hypo','Translucent','Leatherback','Silkback','Dunner','Zero','Witblits','Citrus','Red'],
   kiralypiton:['Normál','Pastel','Albínó','Piebald','Mojave','Banana'],
   kukoricasiklo:['Normál (vad színezetű)','Amelanisztikus','Anerythrisztikus','Snow','Okeetee','Motley'],
   gorogteknos:['Nyugati alfaj','Keleti alfaj'],
@@ -230,7 +231,15 @@ const limitsFor=p=>{if(p.species==='kutya')return LIMITS['kutya:'+sizeOf(p)];if(
 function stageAt(p,at){const L=limitsFor(p);if(!L)return null;const m=ageMAt(p,at);return m<L[0]?'kolyok':m<L[1]?'novendek':m<L[2]?'felnott':'idos'}
 const stageOf=p=>stageAt(p,today());
 const speciesLabel=p=>sp(p)===SPECIES.egyeb?(p.speciesName||'Egyéb állat'):sp(p).n;
-const breedLabel=p=>{const b=p.breed&&p.breed!=='mix'?p.breed:'';return p.species==='egyeb'?b:b||(stock(p)?'vegyes állomány':grp(p)==='emlos'&&!sp(p).vt&&(BREEDS[p.species]||[]).length?'keverék vagy ismeretlen fajta':'')};
+/* v92 (tesztelői javaslat, dec. 4.): több morph egyszerre (pl. Hypo + Translucent) a morphos hüllőknél.
+   Adat: p.breed = az első (fő) morph, p.morphs = legfeljebb 3 további, CSAK a BREEDS-lista elemei (nincs szabad szöveg),
+   a „normál” elem (MORPH_BASE) és a fő morph nélkül. Betöltéskor (fixState) és mentéskor is szűrve. */
+const MORPH_SP=new Set(['leopardgekko','agama','kiralypiton','kukoricasiklo']),MORPH_MAX=3;
+/* a „normál” elem név szerint (a BREEDS-listák induláskor ábécérendbe kerülnek, az első elem nem biztos) */
+const MORPH_BASE={leopardgekko:'Vad színezetű (normál)',agama:'Normál',kiralypiton:'Normál',kukoricasiklo:'Normál (vad színezetű)'};
+const morphFix=(sp,breed,arr)=>{const L=BREEDS[sp]||[];if(!MORPH_SP.has(sp)||!Array.isArray(arr))return[];const out=[];for(const m of arr)if(typeof m==='string'&&L.includes(m)&&m!==MORPH_BASE[sp]&&m!==breed&&!out.includes(m))out.push(m);return out.slice(0,MORPH_MAX)};
+const morphTxt=p=>(p.morphs&&p.morphs.length?' + '+p.morphs.join(' + '):'');
+const breedLabel=p=>{const b=p.breed&&p.breed!=='mix'?p.breed+morphTxt(p):'';return p.species==='egyeb'?b:b||(stock(p)?'vegyes állomány':grp(p)==='emlos'&&!sp(p).vt&&(BREEDS[p.species]||[]).length?'keverék vagy ismeretlen fajta':'')};
 /* súly: a kis testű fajoknál grammban kérjük és írjuk ki, a tárolás mindig kg */
 const GRAM=new Set(['horcsog','csincsilla','eger','patkany','futoeger','degu','torpesun','cukormokus','tuskeseger','csikosfueger','torpeeger','torpepele']);
 /* a nagyra növő hüllőknél kg */
@@ -2497,6 +2506,7 @@ Object.assign(GSRC,{
  Object.assign(SRC,{
  sfGuppy:['Seriously Fish: Poecilia reticulata (guppi)',SF+'poecilia-reticulata'],sfNeon:['Seriously Fish: Paracheirodon innesi (neonhal)',SF+'paracheirodon-innesi/'],sfCory:['Seriously Fish: Osteogaster aenea (bronz páncélosharcsa)',SF+'osteogaster-aenea'],sfCoryAlb:['Seriously Fish: Osteogaster aenea – albínó forma (Notes)',SF+'osteogaster-aenea/'],sfPaleatum:['Seriously Fish: Hoplisoma paleatum (borsos páncélosharcsa)',SF+'hoplisoma-paleatum'],sfPanda:['Seriously Fish: Hoplisoma panda (panda páncélosharcsa)',SF+'hoplisoma-panda'],sfSterbai:['Seriously Fish: Hoplisoma sterbai (Sterba páncélosharcsa)',SF+'hoplisoma-sterbai'],sfPygmaeus:['Seriously Fish: Gastrodermus pygmaeus (törpe páncélosharcsa)',SF+'gastrodermus-pygmaeus'],
  sfHerbert:['Seriously Fish: Hyphessobrycon herbertaxelrodi (fekete neonhal)',SF+'hyphessobrycon-herbertaxelrodi/'],sfErythro:['Seriously Fish: Hemigrammus erythrozonus (izzófényű pontylazac)',SF+'hemigrammus-erythrozonus/'],sfNana:['Seriously Fish: Hasemania nana (rézlazac)',SF+'hasemania-nana/'],sfRummy:['Seriously Fish: Petitella rhodostoma (vörösorrú pontylazac)',SF+'petitella-rhodostoma/'],sfPulchri:['Seriously Fish: Hyphessobrycon pulchripinnis (citromlazac)',SF+'hyphessobrycon-pulchripinnis/'],sfSweglesi:['Seriously Fish: Hyphessobrycon sweglesi (vörös fantomlazac)',SF+'hyphessobrycon-sweglesi/'],sfMegalo:['Seriously Fish: Hyphessobrycon megalopterus (fekete fantomlazac)',SF+'hyphessobrycon-megalopterus/'],sfSancta:['Seriously Fish: Moenkhausia sanctaefilomenae (vörösszemű pontylazac)',SF+'moenkhausia-sanctaefilomenae/'],sfTernetzi:['Seriously Fish: Gymnocorymbus ternetzi (fekete tetra)',SF+'gymnocorymbus-ternetzi/'],sfTitteya:['Seriously Fish: Puntius titteya (cseresznyemárna)',SF+'puntius-titteya/'],sfConch:['Seriously Fish: Pethia conchonius (rózsás díszmárna)',SF+'pethia-conchonius/'],sfMargar:['Seriously Fish: Danio margaritatus (gyöngydánió)',SF+'danio-margaritatus/'],
+ /* v92 */ mmIssues:['MorphMarket közösség: Morph Issues – Bearded Dragons (tenyésztői összesítés)','https://community.morphmarket.com/t/morph-issues-bearded-dragons/29242'],mmBeardie:['MorphMarket Morphpedia: szakállas agáma – morphok listája','https://morphmarket.com/morphpedia/bearded-dragons/white'],
  /* v90 */ sfChuna:['Seriously Fish: Trichogaster chuna (mézgurámi)',SF+'trichogaster-chuna/'],sfLeerii:['Seriously Fish: Trichopodus leerii (gyöngygurámi)',SF+'trichopodus-leerii/'],sfMacro:['Seriously Fish: Macropodus opercularis (paradicsomhal)',SF+'macropodus-opercularis/'],sfHelo:['Seriously Fish: Helostoma temminckii (csókos gurámi)',SF+'helostoma-temminckii/'],sfCaca:['Seriously Fish: Apistogramma cacatuoides (kakadu törpesügér)',SF+'apistogramma-cacatuoides/'],sfAgass:['Seriously Fish: Apistogramma agassizii (agassizi törpesügér)',SF+'apistogramma-agassizii/'],pfkApisto:['Practical Fishkeeping: The essential guide to the Apistogramma dwarf cichlids','https://www.practicalfishkeeping.co.uk/features/the-essential-guide-to-the-apistogramma-dwarf-cichlids/'],sfAlti:['Seriously Fish: Mikrogeophagus altispinosus (bolíviai pillangósügér)',SF+'mikrogeophagus-altispinosus/'],sfPulcher:['Seriously Fish: Pelvicachromis pulcher (kribensis)',SF+'pelvicachromis-pulcher/'],sfOto:['Seriously Fish: Otocinclus macrospilus (otocinclus)',SF+'otocinclus-macrospilus/'],sfLangei:['Seriously Fish: Crossocheilus langei (algaevő márna, SAE)',SF+'crossocheilus-langei/'],sfBorM:['Seriously Fish: Boraras maculatus (törpe razbóra)',SF+'boraras-maculatus/'],sfBorB:['Seriously Fish: Boraras brigittae (szúnyograzbóra)',SF+'boraras-brigittae/'],sfHengeli:['Seriously Fish: Trigonostigma hengeli (hengeli razbóra)',SF+'trigonostigma-hengeli/'],
  sfPlaty:['Seriously Fish: Xiphophorus maculatus (platti)',SF+'xiphophorus-maculatus'],sfSword:['Seriously Fish: Xiphophorus hellerii (xifó)',SF+'xiphophorus-hellerii'],sfMolly:['Seriously Fish: Poecilia sphenops (molli)',SF+'poecilia-sphenops'],
  sfCard:['Seriously Fish: Paracheirodon axelrodi (vörös neonhal)',SF+'paracheirodon-axelrodi'],sfTiger:['Seriously Fish: Puntigrus tetrazona (szumátrai díszmárna)',SF+'puntigrus-tetrazona'],sfDanio:['Seriously Fish: Danio rerio (zebradánió)',SF+'danio-rerio'],
@@ -2806,6 +2816,7 @@ function fixState(st){
     {const ok=o=>isObj(o)&&+o.g>0&&+o.g<=100000&&+o.d>0&&+o.d<=5000&&dateOk(o.start)&&(o.name==null||typeof o.name==='string');
      if(p.sitter!=null&&!(isObj(p.sitter)&&(p.sitter.note==null||typeof p.sitter.note==='string')&&(p.sitter.vet==null||typeof p.sitter.vet==='string')))delete p.sitter;
      if(p.marks!=null&&typeof p.marks!=='string')delete p.marks;
+     /* v92: morph-kombináció csak a listából */ if(p.morphs!=null){const m=morphFix(p.species,p.breed,p.morphs);if(m.length)p.morphs=m;else delete p.morphs}
      if(p.tankId!=null&&!idOk(p.tankId))delete p.tankId;if(p.males!=null&&!(Number.isInteger(p.males)&&p.males>=0&&p.males<=999))delete p.males;
      if(p.home!=null&&!dateOk(p.home))delete p.home;
      if(p.stock!=null&&!ok(p.stock))delete p.stock;if(p.stockHist!=null)p.stockHist=Array.isArray(p.stockHist)?p.stockHist.filter(h=>ok(h)&&dateOk(h.end)).slice(0,5):[]}}
@@ -3225,7 +3236,11 @@ function vProfile(){const p=S.pets.find(x=>x.id===profId);if(!p){tab='pets';retu
   return`<button class="btn text back" data-act="tab" data-tab="pets">‹ Állataim</button>${heroHtml(p)}
   ${cur&&cur.id===p.id?'<p class="sub" style="margin-top:12px">Ezt az állatot nézed: a Főoldal, az Életút, a Gondozás és az Egészség az ő adatait mutatja.</p>':`<p style="margin-top:14px"><button class="btn" data-act="petUse" data-id="${p.id}">Ezt az állatot nézem</button></p>`}
   ${isFishPet(p)?`<p><button class="btn ghost" data-act="fishAdd" data-id="${p.id}">Halfaj hozzáadása ehhez az akváriumhoz</button></p>`:''}
-  <p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
+  ${morphNote(p)}<p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
+/* v92: morphhoz kötött tudnivaló (szakállas agáma) – forrás: MorphMarket közösségi összesítő (tenyésztők), lásd SRC.mmIssues */
+const MORPH_NOTE={agama:{Silkback:'A silkback bőre pikkelyek nélkül sérülékenyebb. A bőr krémezése, olajozása tenyésztők között vitatott: túlzásba víve többet árthat, mint használ. Bőrprobléma esetén egzotikus állatorvoshoz fordulj.',Translucent:'Egyes translucent vonalakban remegés, görcsroham és más idegrendszeri tünet fordult elő, főleg szoros beltenyésztés mellett. Vásárláskor kérdezz rá a származásra.'}};
+function morphNote(p){const N=MORPH_NOTE[p.species];if(!N)return'';const all=[p.breed,...(p.morphs||[])].filter(m=>N[m]);if(!all.length)return'';
+  return`<div class="card" style="margin:14px 0"><b>A morphjáról</b>${all.map(m=>`<p style="margin:6px 0 0"><b>${esc(m)}:</b> ${N[m]}</p>`).join('')}<p class="sub" style="margin:8px 0 0">Forrás: <a href="${esc(SRC.mmIssues[1])}" target="_blank" rel="noopener noreferrer">${esc(SRC.mmIssues[0])}</a></p></div>`}
 /* v80 (tesztelői javaslat, dec. 1.): állat nélkül a többi fül ne a kezdőképernyőt ismételje, hanem mondja meg, mi a teendő */
 const NEED_T={path:'Életút',ai:'Tanácsadó',hub:'Gondozás',health:'Egészség',food:'Táplálkozás',care:'Tartás és nevelés',prod:'Ajánlott termékek',cost:'Költségnapló',walk:'Sétanapló'};
 function vNeedPet(){return`<h1>${NEED_T[tab]||'Petavira'}</h1><div class="card needpet" style="margin-top:14px"><p>Ehhez előbb vegyél fel egy állatot: a tartalom a faja, fajtája és életkora szerint készül.</p>
@@ -4776,11 +4791,15 @@ function fillBreeds(){const sel=$('#wzBreed');if(!sel||!W)return;const list=BREE
   const none=$('#wzBreedNone');if(none)none.hidden=!(wzQ.trim()&&!breedHits(list,wzQ).length)}
 function wizard(id){wzQ='';
   const p=id&&S.pets.find(x=>x.id===id);
-  W=p?{...p,group:tileOf(p),count:p.count??'',tankL:p.tankL??'',males:p.males??'',tank:isFishPet(p)&&tankMates(p).length?tankOf(p):'new',weight:p.weight==null?'':gramSp(p)?Math.round(p.weight*1000):p.weight,step:3,mode:'date',edit:true,ey:'',em:'',ew:'',err:''}
-     :{group:'',species:'',speciesName:'',breed:'mix',size:'',count:'',tankL:'',males:'',tank:'new',birth:'',est:false,mode:'date',ey:'',em:'',ew:'',name:'',sex:'',neutered:'',weight:'',photo:'',home:'',step:1,err:''};
+  W=p?{...p,group:tileOf(p),count:p.count??'',tankL:p.tankL??'',males:p.males??'',tank:isFishPet(p)&&tankMates(p).length?tankOf(p):'new',weight:p.weight==null?'':gramSp(p)?Math.round(p.weight*1000):p.weight,step:3,mode:'date',edit:true,morphs:[...(p.morphs||[])],ey:'',em:'',ew:'',err:''}
+     :{group:'',species:'',speciesName:'',breed:'mix',morphs:[],size:'',count:'',tankL:'',males:'',tank:'new',birth:'',est:false,mode:'date',ey:'',em:'',ew:'',name:'',sex:'',neutered:'',weight:'',photo:'',home:'',step:1,err:''};
   drawWizard();
 }
-function readWizard(){const f=$('#wz');if(!f)return;f.querySelectorAll('[name]').forEach(el=>{if(el.type==='radio'){if(el.checked)W[el.name]=el.value}else if(el.type!=='file')W[el.name]=el.value.trim()})}
+/* v92: „Kombináció” – további morphok jelölőnégyzetekkel (a lista értékei, escapelve) */
+function morphPick(w){if(!MORPH_SP.has(w.species))return'';const L=(BREEDS[w.species]||[]).filter(m=>m!==MORPH_BASE[w.species]),on=new Set(w.morphs||[]);
+  return`<fieldset class="f" id="wzMorphs" style="border:0;padding:0;margin:4px 0 0"><legend style="padding:0"><span>További morph (kombináció, nem kötelező)</span></legend><p class="sub" style="margin:2px 0 8px">Ha az állatod több morphot hordoz, itt jelöld a többit (legfeljebb ${MORPH_MAX}-at), pl. Hypo + Translucent.${w.species==='agama'?' A wero a Zero és a Witblits kombinációja: jelöld mindkettőt.':''}</p><div class="chips">${L.map(m=>`<label><input type="checkbox" name="morphs" value="${esc(m)}"${on.has(m)?' checked':''}><span>${esc(m)}</span></label>`).join('')}</div></fieldset>`}
+function readWizard(){const f=$('#wz');if(!f)return;f.querySelectorAll('[name]').forEach(el=>{if(el.type==='radio'){if(el.checked)W[el.name]=el.value}else if(el.type!=='file'&&el.type!=='checkbox')W[el.name]=el.value.trim()});
+  /* v92: további morphok (jelölőnégyzetek) */ if(f.querySelector('[name="morphs"]'))W.morphs=[...f.querySelectorAll('[name="morphs"]:checked')].map(e=>e.value)}
 const radio=(name,opts,cur)=>`<div class="chips">${opts.map(([v,n])=>`<label><input type="radio" name="${name}" value="${v}"${cur===v?' checked':''}><span>${n}</span></label>`).join('')}</div>`;
 function drawWizard(){
   const pop=wzPop;wzPop='';
@@ -4793,7 +4812,7 @@ function drawWizard(){
     const ttl=stock(w)?'Halfaj':sp(w).vt||(g==='emlos'||g==='egyeb'?'Fajta':'Változat'),mix=stock(w)?'Vegyes állomány / nem tudom':g==='emlos'&&!sp(w).vt?'Keverék / nem tudom':'Nem tudom';
     body=`<h2>${ttl}</h2>${w.species==='egyeb'
       ?`<label class="f"><span>Fajta (nem kötelező)</span><input name="breed" value="${esc(w.breed==='mix'?'':w.breed)}" maxlength="40"></label>`
-      :list.length?`${list.length>=BREED_Q_MIN?`<label class="f"><span>Keresés a fajták között</span><input type="search" id="wzBreedQ" value="${esc(wzQ)}" maxlength="${BREED_Q_MAX}" placeholder="pl. német, terrier" autocomplete="off" enterkeyhint="search"></label><p class="sub" id="wzBreedNone"${wzQ.trim()&&!breedHits(list,wzQ).length?'':' hidden'}>Nincs ilyen fajta a listában. Próbáld másképp, vagy válaszd: ${mix}.</p>`:''}<label class="f"><span>Válassz a listából</span><select name="breed" id="wzBreed"><option value="mix">${mix}</option>${(list.length>=BREED_Q_MIN?breedShown(list,wzQ,w.breed):list).map(b=>`<option${w.breed===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${stock(w)&&w.breed==='mix'?'<p class="note info" id="wzMixHint">Vegyes állományod van? Vedd fel a halfajokat egyenként: először ezt, utána a többi fajnál a „Melyik akváriumban van?” mezőnél válaszd ugyanezt az akváriumot. Így minden faj saját etetési és tartási adatot kap, és az app jelzi, ha nem férnek össze.</p>':''}${fajtaCard(w.species,w.breed,'wzFajta')}`
+      :list.length?`${list.length>=BREED_Q_MIN?`<label class="f"><span>Keresés a fajták között</span><input type="search" id="wzBreedQ" value="${esc(wzQ)}" maxlength="${BREED_Q_MAX}" placeholder="pl. német, terrier" autocomplete="off" enterkeyhint="search"></label><p class="sub" id="wzBreedNone"${wzQ.trim()&&!breedHits(list,wzQ).length?'':' hidden'}>Nincs ilyen fajta a listában. Próbáld másképp, vagy válaszd: ${mix}.</p>`:''}<label class="f"><span>Válassz a listából</span><select name="breed" id="wzBreed"><option value="mix">${mix}</option>${(list.length>=BREED_Q_MIN?breedShown(list,wzQ,w.breed):list).map(b=>`<option${w.breed===b?' selected':''}>${esc(b)}</option>`).join('')}</select></label>${morphPick(w)}${stock(w)&&w.breed==='mix'?'<p class="note info" id="wzMixHint">Vegyes állományod van? Vedd fel a halfajokat egyenként: először ezt, utána a többi fajnál a „Melyik akváriumban van?” mezőnél válaszd ugyanezt az akváriumot. Így minden faj saját etetési és tartási adatot kap, és az app jelzi, ha nem férnek össze.</p>':''}${fajtaCard(w.species,w.breed,'wzFajta')}`
       :'<p class="sub">Ennél a fajnál nincs választható változat, lépj tovább.</p>'}
     ${w.species==='kutya'?(dogKnown?`<p class="sub">Méret a fajta alapján: ${SIZE_HU[dogKnown]}. Ettől függ, mikor számít felnőttnek és idősnek.</p>`
       :`<div class="f"><span>Mekkora (lesz) felnőttként?</span>${radio('size',Object.entries(SIZE_HINT),w.size)}</div><p class="sub">A nagyobb testű kutyák később nőnek fel és korábban számítanak idősnek.</p>`):''}
@@ -4818,7 +4837,8 @@ function drawWizard(){
 function wizardNext(){
   readWizard();const w=W,g=grp(w);w.err='';
   if(w.step===1){if(!w.species)w.err=w.group?'Válaszd ki a fajt.':'Válaszd ki, milyen állatról van szó.';else if(w.species==='egyeb'&&!clean(w.speciesName))w.err='Írd be, milyen állat.'}
-  else if(w.step===2){if(w.species==='egyeb'&&!w.breed)w.breed='';if(w.species==='kutya'&&!(w.breed!=='mix'&&DOGSIZE[w.breed])&&!w.size)w.err='Válaszd ki a kutya méretét.'}
+  else if(w.step===2){if(w.species==='egyeb'&&!w.breed)w.breed='';
+    /* v92: a fő morph a listából; ha csak a kombinációban jelölt, az első lesz a fő */ if(MORPH_SP.has(w.species)){const L=BREEDS[w.species]||[],picked=(w.morphs||[]).filter(m=>L.includes(m)&&m!==MORPH_BASE[w.species]),main=(w.breed==='mix'||w.breed===MORPH_BASE[w.species])&&picked.length?picked[0]:w.breed;if(picked.filter(m=>m!==main).length>MORPH_MAX)w.err=`Legfeljebb ${MORPH_MAX} további morphot jelölhetsz be.`;else{w.breed=main;w.morphs=morphFix(w.species,main,picked)}}if(w.species==='kutya'&&!(w.breed!=='mix'&&DOGSIZE[w.breed])&&!w.size)w.err='Válaszd ki a kutya méretét.'}
   else{
     let birth=null;const t=today();
     if(w.mode==='date'){if(!w.birth)w.err='Add meg a születési dátumot, vagy válaszd a becsült kort.';else birth=D(w.birth)}
@@ -4834,7 +4854,7 @@ function wizardNext(){
     if(!w.err){
       const old=w.edit&&S.pets.find(x=>x.id===w.id),bs=iso(birth);
       const p={id:old?old.id:newId(),name:clean(w.name),species:w.species,speciesName:w.species==='egyeb'?clean(w.speciesName):'',breed:(w.species==='egyeb'?clean(w.breed):w.breed)||'mix',size:w.size,count:cnt,tankL:tank,birth:bs,
-        est:w.mode==='est'||!!(old&&old.est&&old.birth===bs),sex:fish?'':w.sex,neutered:g==='emlos'||g==='egyeb'?w.neutered:'',weight:kg,photo:w.photo||'',createdAt:old?old.createdAt:iso(t),...(fish&&String(w.males??'').trim()!==''?{males:intOr(w.males)}:{}),kcal100:old?old.kcal100||null:null,lessons:old?old.lessons||{}:{},...(!fish&&w.home?{home:w.home}:{})};
+        est:w.mode==='est'||!!(old&&old.est&&old.birth===bs),sex:fish?'':w.sex,neutered:g==='emlos'||g==='egyeb'?w.neutered:'',weight:kg,photo:w.photo||'',createdAt:old?old.createdAt:iso(t),...(MORPH_SP.has(w.species)&&morphFix(w.species,w.breed,w.morphs).length?{morphs:morphFix(w.species,w.breed,w.morphs)}:{}),...(fish&&String(w.males??'').trim()!==''?{males:intOr(w.males)}:{}),kcal100:old?old.kcal100||null:null,lessons:old?old.lessons||{}:{},...(!fish&&w.home?{home:w.home}:{})};
       /* okt. 28.: a profil szerkesztése ne veszítse el a máshol beállított értékeket (UVB-időköz, vízcsere, utazási lista, tápkészlet) */
       if(old)for(const k of ['uvbM','uvbOn','wcW','tripChk','stock','stockHist','sitter','marks'])if(old[k]!=null)p[k]=old[k];
       p.lastStage=old&&old.birth===bs&&old.species===p.species&&String(limitsFor(old))===String(limitsFor(p))?old.lastStage:stageOf(p);
@@ -5207,7 +5227,7 @@ const ACT={
   petDelAsk(el){const p=S.pets.find(x=>x.id===el.dataset.id);confirmSheet('Biztosan törlöd?',`${esc(petName(p))} profilja, eseményei és beszélgetései véglegesen törlődnek.`,'Igen, törlöm','petDel',p.id)},
   petDel(el){const id=el.dataset.id;S.pets=S.pets.filter(p=>p.id!==id);S.events=S.events.filter(e=>e.petId!==id);delete S.chat[id];delete S.ai[id];if(S.settings.activePetId===id)S.settings.activePetId=null;save('chat','photo_'+id);closeSheet();tab='home';render({top:true});toast('Állat törölve')},
   wzGroup(el){readWizard();const v=el.dataset.v;if(W.group!==v){wzPop='g';wzQ='';W.group=v;W.species=v==='egyeb'?'egyeb':'';W.breed='mix';W.size='';W.weight=''}W.err='';drawWizard()},
-  wzSpecies(el){readWizard();if(W.species!==el.dataset.v){wzPop='s';wzQ='';W.species=el.dataset.v;W.breed='mix';W.size='';W.weight=''}W.err='';drawWizard()},
+  wzSpecies(el){readWizard();if(W.species!==el.dataset.v){wzPop='s';wzQ='';W.species=el.dataset.v;W.breed='mix';W.morphs=[];W.size='';W.weight=''}W.err='';drawWizard()},
   wzNext:wizardNext,wzBack(){readWizard();W.err='';W.step--;drawWizard()},wzNoPhoto(){readWizard();W.photo='';drawWizard()},
   stageAck(){const p=pet();p.lastStage=stageOf(p);save();render()},
   tick(el){tickSheet(el.dataset.key)},
