@@ -96,6 +96,8 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</sv
 const GROUPS={emlos:{n:'Emlős',i:'paw',c:'#B84E28'},madar:{n:'Madár',i:'feather',c:'#2A78B8'},hullo:{n:'Hüllő',i:'scale',c:'#5C7A1F'},keteltu:{n:'Kétéltű',i:'drop',c:'#0F7F78'},hal:{n:'Hal',i:'fish',c:'#4A55B5'},gerinctelen:{n:'Gerinctelen',i:'spider',c:'#7A4694'},egyeb:{n:'Egyéb',i:'paw',c:'#1F5A4C'}};
 /* a felvétel csempéi: a hüllők három csempén (gyík, kígyó, teknős) jelennek meg, a fajcsoportjuk közös (hullo); a fajnál t = csempe */
 const TILES={emlos:0,madar:0,gyik:{n:'Gyík',i:'scale'},kigyo:{n:'Kígyó',i:'snake'},teknos:{n:'Teknős',i:'turtle'},keteltu:0,hal:0,gerinctelen:0,egyeb:0};
+/* v91 (tesztelői javaslat, dec. 4.): a felvétel csempéin beszédesebb név + alcím; a fajcsoport (GROUPS.n, a tanácsadó profilja) nem változik. Statikus HTML (csak &shy;). */
+const TILE_LABEL={hal:{tn:'Akvá&shy;riumi állat',sub:'hal, garnéla, rák, csiga'},gerinctelen:{tn:'Terrá&shy;riumi gerinc&shy;telen',sub:'pók, skorpió, sáska, csiga'}};
 const tileInfo=k=>({...GROUPS[TILES[k]?'hullo':k],...(TILES[k]||{})});
 const SPECIES={kutya:{n:'Kutya',g:'emlos'},macska:{n:'Macska',g:'emlos'},nyul:{n:'Nyúl',g:'emlos'},tengerimalac:{n:'Tengerimalac',g:'emlos'},horcsog:{n:'Hörcsög',g:'emlos'},csincsilla:{n:'Csincsilla',g:'emlos'},goreny:{n:'Vadászgörény',g:'emlos'},
   eger:{n:'Egér',g:'emlos'},patkany:{n:'Patkány',g:'emlos'},futoeger:{n:'Futóegér',g:'emlos',vt:'Faj'},degu:{n:'Degu',g:'emlos'},torpesun:{n:'Afrikai törpesün',g:'emlos'},cukormokus:{n:'Törpe erszényesmókus (cukormókus)',g:'emlos'},
@@ -4027,7 +4029,7 @@ const wzFit=w=>{const x=KINEK[w.species];return x?`<details class="acc" id="wzFi
 function fitCard(p){const x=KINEK[p.species];if(!x)return'';
   return`<details class="acc" id="fitCard" style="margin-top:14px"><summary><span style="display:flex;flex-direction:column;gap:2px;padding:10px 0"><b>A fajról: kinek való?</b><span class="sub" style="font-weight:400;margin:0">${esc(x.t)}</span></span></summary><div style="padding-bottom:12px">${kinekBody(x,p.species)}</div></details>${p.species==='macska'&&String(p.breed||'').startsWith('Európai')?'':fajtaCard(p.species,p.breed,'fajtaCard')}`}
 function vFit(){const f=KFILT.find(z=>z[0]===fitF),keys=Object.keys(KINEK).filter(k=>!f||f[2](KINEK[k]));
-  const grpH={emlos:'Emlősök',madar:'Madarak',hullo:'Hüllők',keteltu:'Kétéltűek',hal:'Halak',gerinctelen:'Gerinctelenek'},list=g=>Object.keys(SPECIES).filter(k=>SPECIES[k].g===g&&keys.includes(k));
+  const grpH={emlos:'Emlősök',madar:'Madarak',hullo:'Hüllők',keteltu:'Kétéltűek',hal:'Akváriumi állatok',gerinctelen:'Terráriumi gerinctelenek'},list=g=>Object.keys(SPECIES).filter(k=>SPECIES[k].g===g&&keys.includes(k));
   return`<button class="btn text back" data-act="tab" data-tab="nopet">‹ Még nincs állatom</button><h1>Melyik állat illik hozzám?</h1>
   <p class="sub" style="margin-top:6px">Rövid áttekintés fajonként: milyen társ, mennyi időt kíván, meddig él, és mire figyelj. Koppints egy fajra a részletekért. Minden adat forrásból van; ahol nincs ellenőrzött adat, ott a mező kimarad.</p>
   <div class="chips" id="fitF" role="group" aria-label="Szűrés" style="margin-top:12px">${KFILT.map(([v,n])=>`<button type="button" class="chip" data-act="fitF" data-v="${v}" aria-pressed="${fitF===v}">${n}</button>`).join('')}</div>
@@ -4783,7 +4785,7 @@ const radio=(name,opts,cur)=>`<div class="chips">${opts.map(([v,n])=>`<label><in
 function drawWizard(){
   const pop=wzPop;wzPop='';
   const w=W,t=iso(today()),g=grp(w);let body='';
-  if(w.step===1)body=`<h2>Milyen állat?</h2><div class="tiles">${Object.keys(TILES).map(k=>{const x=tileInfo(k);return`<button class="tile${pop==='g'&&w.group===k?' pop':''}" data-act="wzGroup" data-v="${k}" aria-pressed="${w.group===k}"><img class="tpic" src="img/tile-${k}.webp" alt="" width="360" height="360" decoding="async"><span class="tn">${k==='gerinctelen'?'Gerinc&shy;telen':x.n}</span></button>`}).join('')}</div>
+  if(w.step===1)body=`<h2>Milyen állat?</h2><div class="tiles">${Object.keys(TILES).map(k=>{const x=tileInfo(k);return`<button class="tile${pop==='g'&&w.group===k?' pop':''}" data-act="wzGroup" data-v="${k}" aria-pressed="${w.group===k}"><img class="tpic" src="img/tile-${k}.webp" alt="" width="360" height="360" decoding="async"><span class="tn">${TILE_LABEL[k]?TILE_LABEL[k].tn:x.n}${TILE_LABEL[k]?`<small class="tsub">${TILE_LABEL[k].sub}</small>`:''}</span></button>`}).join('')}</div>
     ${w.group&&w.group!=='egyeb'?`<div class="f"><span>Melyik faj?</span><div class="spgrid">${Object.entries(SPECIES).filter(([,x])=>(x.t||x.g)===w.group).map(([k,x])=>`<button type="button" class="chip spc${pop==='s'&&w.species===k?' pop':''}" data-act="wzSpecies" data-v="${k}" aria-pressed="${w.species===k}" aria-label="${x.n}"><img src="${spImg(k)}" alt="" width="320" height="320" loading="lazy" decoding="async"><span aria-hidden="true">${spShort(k,x.n)}</span></button>`).join('')}</div></div>`:''}
     ${w.species==='egyeb'?`<label class="f"><span>Milyen állat pontosan?</span><input name="speciesName" value="${esc(w.speciesName)}" placeholder="pl. törpemalac, galamb, tyúk" maxlength="40"></label>`:''}${flagHtml(w.species)}${wzFit(w)}`;
   if(w.step===2){

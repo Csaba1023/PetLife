@@ -9,6 +9,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 ### Agáma-pontosítások (2026. dec. 4.)
 - **12-04 – v89:** terrárium-célértékeknél csak alsó határú éjszakai értéknél „éjjel legalább X” (eddig a nappali felső határral együtt jelent meg); agáma: UVB-szöveg a távolság helyett az UV-index mérésére épül (cső típusa, reflektor, rács; Zoo Med, LafeberVet), a hőlámpa-távolság pontosítva, a „Kinek való?” aljzat-mondata árnyaltabb; hüllő-kiegészítők között Arcadia EarthPro. Tesztelői javaslat.
 
+### Beszédesebb csoportnevek (2026. dec. 4.)
+- **12-04 – v91:** az állatfelvétel csempéin „Hal” helyett „Akváriumi állat” (hal, garnéla, rák, csiga), „Gerinctelen” helyett „Terráriumi gerinctelen” (pók, skorpió, sáska, csiga); a „Melyik állat illik hozzám?” csoportcímei ugyanígy. A mentett adatok és a fajcsoportok nem változnak. Tesztelői javaslat.
+
 ### Gurámik, törpesügérek, algaevők, nano razbórák (2026. dec. 4.)
 - **12-04 – v90:** 13 új édesvízi díszhal saját fajlappal (Seriously Fish; az agassizi törpesügér pH-ja Practical Fishkeeping): mézgurámi, gyöngygurámi, paradicsomhal, csókos gurámi (nagyra nő – figyelmeztetéssel), kakadu és agassizi törpesügér, bolíviai pillangósügér, kribensis, otocinclus, algaevő márna (SAE), törpe razbóra, szúnyograzbóra, hengeli razbóra; új társítási szabályok (más sügér, két Apistogramma, hasonló testalkat), keresőszavak (pl. „kékpajzsos”, „bronz”, „kobalt”, „pillangó”, „SAE”). Tesztelői javaslat.
 
