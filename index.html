@@ -265,7 +265,7 @@ textarea{padding:12px 14px}
 .tile{position:relative;overflow:hidden;aspect-ratio:1;min-height:0;padding:8px;border-radius:18px;border:1.5px solid var(--line);background:var(--soft);color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;text-align:left}
 .tile .tpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,15,11,.85),rgba(5,15,11,.4) 42%,rgba(5,15,11,0) 68%);pointer-events:none}
-.tile .tn{position:relative;z-index:1;font-size:15px;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.7)}.tsub{display:block;font-size:11.5px;font-weight:500;opacity:.92;margin-top:2px}
+.tile .tn{position:relative;z-index:1;font-size:15px;line-height:1.2;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.7)}details.more{margin:10px 0 4px}details.more>summary{cursor:pointer;list-style:none;color:var(--acc,#1F5A4C);font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:6px}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"▾";transition:transform .2s}details.more[open]>summary::after{transform:rotate(180deg)}details.hubmore{margin-top:14px}.tsub{display:block;font-size:11.5px;font-weight:500;opacity:.92;margin-top:2px}
 .tile[aria-pressed=true]{border-color:var(--ball)}
 .tile[aria-pressed=true] .tpic{transform:scale(1.06)}
 .steps{display:flex;gap:6px;margin:4px 0 16px}
@@ -422,6 +422,6 @@ body>*:not(#print){display:none!important}
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="app.js?v=petlife-v93"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
+<script src="app.js?v=petlife-v94"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
 </body>
 </html>
