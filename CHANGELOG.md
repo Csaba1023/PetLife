@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Tápkészlet és költségek összekötve (2026. dec. 7.)
+- **12-07 – v97:** Új zsáknál nem kötelező ár: megadva a Költségekbe is bekerül („Táp és eleség”), a készlet-kártyán napi költség, az előző zsákoknál ár és napi költség. Fordítva: táp kategóriájú új kiadásnál „Új zsákot bontottam” jelölő – kiszereléssel és napi adaggal elindítja a készletfigyelést. Egy zsák = egy kiadás (hivatkozással), szerkesztéskor szinkronban; a készletfigyelés törlésekor a kiadás megmarad. Felhasználói javaslat.
+
 ### Testhossz a súlynaplóban (2026. dec. 7.)
 - **12-07 – v96:** hüllőknél és kétéltűeknél a súly mellé nem kötelező testhossz (teknősnél páncélhossz) rögzíthető, fajcsoportonkénti mérési útmutatóval; a Súly fülön külön testhossz-kártya és görbe, a mérések listájában és az állatorvosi összesítőben is látszik. Számszerű kondíció-becslés nincs (nincs megbízható hossz–súly forrás), csak a kettő együttes követését javasoljuk. Tesztelői javaslat.
 
