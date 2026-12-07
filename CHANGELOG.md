@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Még több akváriumi hal (2026. dec. 7.)
+- **12-07 – v95:** 13 új édesvízi faj saját fajlappal (Seriously Fish): kongólazac, lángvörös pontylazac, gyémántlazac, rózsás lazac (H. rosaceus és H. bentosi közös lapja), ötöves díszmárna, kolibrihal, endler guppi, vitorlás fogasponty, kuli-kuli, üvegharcsa, tűzfejű tarkasügér, zebrasávos sügér (agresszív), szivárványsügér; új társítási szabályok (kereszteződő fajok, a sokkal kisebb halakat megevő sügér, agresszív sügér, kolibrihal–aranyhal), keresőszavak (pl. „rozsdalazac”, „foltos gurámi”, „konvikt”). Tesztelői javaslat.
+
 ### Agáma-pontosítások (2026. dec. 4.)
 - **12-04 – v89:** terrárium-célértékeknél csak alsó határú éjszakai értéknél „éjjel legalább X” (eddig a nappali felső határral együtt jelent meg); agáma: UVB-szöveg a távolság helyett az UV-index mérésére épül (cső típusa, reflektor, rács; Zoo Med, LafeberVet), a hőlámpa-távolság pontosítva, a „Kinek való?” aljzat-mondata árnyaltabb; hüllő-kiegészítők között Arcadia EarthPro. Tesztelői javaslat.
 
