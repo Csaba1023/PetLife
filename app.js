@@ -251,6 +251,14 @@ const noWeight=p=>grp(p)==='gerinctelen';
 const wU=p=>gramSp(p)?'g':'kg';
 const wNum=(p,kg)=>gramSp(p)?String(Math.round(kg*1000)):fmtKg(kg);
 const wTxt=(p,kg)=>`${wNum(p,kg)} ${wU(p)}`;
+/* v96 (tesztelői javaslat): testhossz a súlymérés mellé – hüllőknél és kétéltűeknél (teknősnél páncélhossz). Nem kötelező; kondíció-számot
+   nem becsülünk (nincs megbízható hossz–súly forrás), csak a kettő együttes követését javasoljuk. Tárolás: kind:'w' esemény cm mezője (0,5–300). */
+const lenSp=p=>['hullo','keteltu'].includes(grp(p));
+const lenLab=p=>sp(p).t==='teknos'?'Páncélhossz':'Testhossz';
+const LEN_HOW={gyik:'Orrtól a farok végéig mérd; ha a farok sérült vagy levált, orrtól a kloákáig. Mindig ugyanúgy mérj.',kigyo:'A teljes hosszt mérd, orrtól a farok végéig. Mindig ugyanúgy mérj.',teknos:'A háti páncél hosszát mérd egyenes vonalban, a páncél elejétől a végéig. Mindig ugyanúgy mérj.'};
+const lenHow=p=>LEN_HOW[sp(p).t]||'Orrtól a farok végéig mérd (békánál orrtól a kloákáig). Mindig ugyanúgy mérj.';
+const cmTxt=v=>String(Math.round(v*10)/10).replace('.',',')+' cm';
+const LEN_MIN=.5,LEN_MAX=300;
 const petName=p=>p.name||speciesLabel(p);
 /* tojásból kel ki (az elevenszülő hüllők és a skorpió nem) */
 const LIVE=new Set(['kiralyboa','szivarvanyosboa','homokiboa','szalagossiklo','keknyelvuszkink','csaszarskorpio']);
@@ -2825,7 +2833,7 @@ const ID_BAD=new Set(['__proto__','constructor','prototype','hasOwnProperty','to
 const idOk=v=>ID_OK.test(String(v))&&!ID_BAD.has(String(v));
 const dateOk=v=>{if(!DATE_OK.test(String(v)))return false;const[y,m,d]=String(v).split('-').map(Number),t=new Date(Date.UTC(y,m-1,d));return y>=1900&&y<=2200&&t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d};
 const MS_KEY=/^(?!(?:constructor|prototype|hasOwnProperty|toString|valueOf)$)[A-Za-z][A-Za-z0-9_-]{0,39}$/;/* a valódi kulcsok: pl. chip, rabies1, rabiesY, vaccY, molt1; J kör (nov. 9., F7 maradék): a JS beépített nevei nem lehetnek kulcsok */
-const EV_NUM=['ft','min','kg','pct','temp','ph','nh3','no2','no3','gh','kh','sg','hot','cool','hum','water'],PET_NUM=['weight','count','tankL','kcal100','uvbM','wcW','males'];
+const EV_NUM=['ft','min','kg','cm','pct','temp','ph','nh3','no2','no3','gh','kh','sg','hot','cool','hum','water'],PET_NUM=['weight','count','tankL','kcal100','uvbM','wcW','males'];
 const numFix=(o,ks)=>ks.forEach(k=>{const v=o[k];if(v==null||v==='')return;if(typeof v==='number'?!Number.isFinite(v):!(typeof v==='string'&&NUM_OK.test(v)))delete o[k];else if(typeof v==='string')o[k]=Number(v.replace(',','.'))});
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 /* okt. 29.: a betöltéskor (fixState) használt állandók ITT, a fixState előtt – később definiálva az induláskori betöltés hibára futott (TDZ), és az app üresen indult */
@@ -2854,6 +2862,7 @@ function fixState(st){
     if(e.kind==='own'&&!EVCAT[e.cat])e.cat='other';
     if(e.kind==='rem'){if(typeof e.title!=='string'||!REM_EV[e.ev])return false;if(e.until!=null&&!dateOk(e.until))delete e.until}
     if(e.kind==='remlog'&&typeof e.rem!=='string')return false;
+    if(e.cm!=null&&!(e.kind==='w'&&typeof e.cm==='number'&&e.cm>=LEN_MIN&&e.cm<=LEN_MAX))delete e.cm;
     if(e.kind==='walk'){if(!(Number.isInteger(+e.min)&&+e.min>0&&+e.min<=WALK_MAX))return false;e.min=+e.min}
     if(e.kind==='cost'){if(!(Number.isInteger(+e.ft)&&+e.ft>0&&+e.ft<=COST_MAX))return false;e.ft=+e.ft;if(!COST_CAT[e.cat])e.cat='other'}return true});
   const byPet=o=>{const r={};if(isObj(o))for(const[k,v]of Object.entries(o)){const k2=re(k);if(ids.has(k2))r[k2]=v}return r};
@@ -3312,13 +3321,14 @@ function vPath(p){
   <p class="note">A mérföldkövek tájékoztató jellegűek, a magyarországi előírások és az általános ajánlások alapján.</p>${infoNote('path',p,1)}`}
 let hTab='vacc';
 const delBtn=id=>`<button class="btn text" data-act="recDel" data-id="${id}">Törlés</button>`;
-function chart(l,p){ /* l: régi → új */
+function chart(l,p,o){ /* l: régi → új; o: {num, txt, lab} – v96: a testhossz-görbéhez is (a kg mezőbe tett értékkel) */
+  o=o||{};const N=o.num||(v=>wNum(p,v)),T=o.txt||(v=>wTxt(p,v));
   if(l.length<2)return'<p class="sub" style="margin:10px 0 0">Legalább két mérés kell a grafikonhoz.</p>';
   l=l.slice(-24);const W=320,H=150,px=40,pr=10,pt=12,pb=24,xs=l.map(e=>+D(e.date)),ys=l.map(e=>e.kg),hi=Math.max(...ys),lo=Math.min(...ys);
   const x0=xs[0],x1=xs[xs.length-1]===x0?x0+DAY:xs[xs.length-1],pad=(hi-lo)*.15||hi*.05,y0=lo-pad,y1=hi+pad;
   const X=x=>px+(x-x0)/(x1-x0)*(W-px-pr),Y=y=>pt+(1-(y-y0)/(y1-y0))*(H-pt-pb),pts=l.map((e,k)=>[X(xs[k]).toFixed(1),Y(e.kg).toFixed(1)]);
-  const grid=v=>`<line x1="${px}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${px-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${wNum(p,v)}</text>`;
-  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Súlygörbe: ${l.length} mérés, ${wTxt(p,ys[0])}-tól ${wTxt(p,ys[ys.length-1])}-ig" font-size="11" fill="var(--muted)">
+  const grid=v=>`<line x1="${px}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/><text x="${px-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${N(v)}</text>`;
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.lab||'Súlygörbe'}: ${l.length} mérés, ${T(ys[0])}-tól ${T(ys[ys.length-1])}-ig" font-size="11" fill="var(--muted)">
   ${grid(hi)}${hi!==lo?grid(lo):''}<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   ${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="var(--card)" stroke="var(--brand)" stroke-width="2"/>`).join('')}
   <text x="${px}" y="${H-6}">${fmtDate(D(l[0].date))}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${fmtDate(D(l[l.length-1].date))}</text></svg>`}
@@ -3452,9 +3462,12 @@ function vHealth(p){
   if(hTab==='w'){
     const l=recs(p,'w'),last=l[0],prev=l[1],d=last&&prev?Math.round((last.kg-prev.kg)*1e4)/1e4:null;
     const diff=d===null?'':d?`, ${d>0?'+':'−'}${wTxt(p,Math.abs(d))} az előző méréshez képest`:', változatlan';
-    b=`<div class="card" style="margin-top:14px">${last?`<div class="num">${wTxt(p,last.kg)}</div><span class="when">${fmtDate(D(last.date))}${diff}</span>${chart([...l].reverse(),p)}`:'<p class="sub" style="margin:0">Még nincs rögzített mérés.</p>'}</div>
-    <p style="margin-top:12px"><button class="btn" data-act="wNew">Súly rögzítése</button></p>
-    ${l.length?`<h2>Mérések</h2><ul class="list">${l.slice(0,12).map(e=>`<li><div style="flex:1"><b>${wTxt(p,e.kg)}</b><span class="when">${fmtDate(D(e.date))}</span></div>${delBtn(e.id)}</li>`).join('')}</ul>`:''}
+    const ls=lenSp(p)?l.filter(e=>e.cm>0):[],lab=lenSp(p)?lenLab(p):'',lc=ls.length>1?Math.round((ls[0].cm-ls[1].cm)*10)/10:null;
+    const lenCard=ls.length?`<div class="card" id="lenCard" style="margin-top:14px"><b>${lab}</b><div class="num">${cmTxt(ls[0].cm)}</div><span class="when">${fmtDate(D(ls[0].date))}${lc===null?'':lc?`, ${lc>0?'+':'−'}${cmTxt(Math.abs(lc))} az előző méréshez képest`:', változatlan'}</span>${ls.length>1?chart([...ls].reverse().map(e=>({date:e.date,kg:e.cm})),p,{num:v=>String(Math.round(v*10)/10).replace('.',','),txt:cmTxt,lab:lab+'-görbe'}):''}</div>`:'';
+    b=`<div class="card" style="margin-top:14px">${last?`<div class="num">${wTxt(p,last.kg)}</div><span class="when">${fmtDate(D(last.date))}${diff}</span>${chart([...l].reverse(),p)}`:'<p class="sub" style="margin:0">Még nincs rögzített mérés.</p>'}</div>${lenCard}
+    <p style="margin-top:12px"><button class="btn" data-act="wNew">${lenSp(p)?'Mérés rögzítése':'Súly rögzítése'}</button></p>
+    ${l.length?`<h2>Mérések</h2><ul class="list">${l.slice(0,12).map(e=>`<li><div style="flex:1"><b>${wTxt(p,e.kg)}${e.cm?` · ${cmTxt(e.cm)}`:''}</b><span class="when">${fmtDate(D(e.date))}</span></div>${delBtn(e.id)}</li>`).join('')}</ul>`:''}
+    ${lenSp(p)?`<p class="sub" style="margin-top:14px" id="lenTip">A súlyt és a ${lab.toLowerCase()}t érdemes együtt követni: ha a súly gyorsan nő, a ${lab.toLowerCase()} viszont alig, elhízhat; ha a súlya csökken, kérj állatorvosi tanácsot. ${lenHow(p)}</p>`:''}
     <p class="sub" style="margin-top:14px">Hirtelen fogyás vagy hízás esetén kérj állatorvosi tanácsot.</p>`}
   if(hTab==='rem')b=remHtml(p);
   if(hTab==='terra')b=terraHtml(p);
@@ -3505,7 +3518,7 @@ function vpHtml(p,per,secs,q){
     return`<h3>Beadott</h3>${tbl(['Dátum','Oltás','Megjegyzés'],got.map(r=>[fd(r[0]),esc(r[1]),esc(r[2]||'')]))}
     ${pend.length?`<h3>Esedékes és várható (tájékoztató)</h3>${tbl(['Időpont','Oltás','Állapot'],pend.map(i=>[i.unknown?'nincs rögzítve':fmtDate(i.date),esc(i.m.t),i.unknown?'ha megvolt, nincs rögzítve':SL[statusOf(i)]]))}`:''}`};
   sec.par=()=>tbl(['Dátum','Kezelés','Készítmény','Következő'],recs(p,'par').filter(e=>inP(e.date)).map(e=>[fd(e.date),PAR_SHORT[e.ptype]||'Kezelés',esc(e.product||'–'),e.next?fd(e.next):'–']));
-  sec.w=()=>{const l=recs(p,'w').filter(e=>inP(e.date));return(l.length>1?chart([...l].reverse(),p):'')+tbl(['Dátum','Súly'],l.slice(0,12).map(e=>[fd(e.date),wTxt(p,e.kg)]))+(l.length>12?`<p class="pe">Az utolsó 12 mérés (összesen ${l.length}).</p>`:'')};
+  sec.w=()=>{const l=recs(p,'w').filter(e=>inP(e.date)),hl=lenSp(p)&&l.some(e=>e.cm>0);return(l.length>1?chart([...l].reverse(),p):'')+tbl(hl?['Dátum','Súly',lenLab(p)]:['Dátum','Súly'],l.slice(0,12).map(e=>hl?[fd(e.date),wTxt(p,e.kg),e.cm?cmTxt(e.cm):'–']:[fd(e.date),wTxt(p,e.kg)]))+(l.length>12?`<p class="pe">Az utolsó 12 mérés (összesen ${l.length}).</p>`:'')};
   sec.sym=()=>tbl(['Dátum','Tünet','Súlyosság'],recs(p,'sym').filter(e=>inP(e.date)).map(e=>[fd(e.date),esc(e.text),SEV[e.sev]||'nincs besorolva']));
   sec.vet=()=>tbl(['Dátum','Látogatás','Megjegyzés'],recs(p,'own').filter(e=>e.cat==='vet'&&inP(e.date)).map(e=>[fd(e.date)+(D(e.date)>t?' (tervezett)':''),esc(e.title),esc(e.note||'')]));
   sec.terra=()=>{const T=TERRA[gkey(p)],F=terraFields(p),tod=e=>e.tod||'d',l=recs(p,'terra').filter(e=>inP(e.date));
@@ -4921,7 +4934,7 @@ function eventSheet(id,cat='other'){const e=id?S.events.find(x=>x.id===id):null;
   <button class="btn" data-act="evSave" data-id="${e?e.id:''}">Esemény mentése</button>${e?`<button class="btn ghost" style="color:var(--alert)" data-act="evDel" data-id="${e.id}">Esemény törlése</button>`:''}<button class="btn ghost" data-act="close">Mégse</button>`)}
 const dateF=(id,label)=>{const t=iso(today());return`<label class="f"><span>${label}</span><input type="date" id="${id}" value="${t}" max="${t}"></label>`};
 const sheetEnd=(act,label,extra='')=>`<p class="err" id="hErr" role="alert" hidden></p><button class="btn" data-act="${act}"${extra}>${label}</button><button class="btn ghost" data-act="close">Mégse</button>`;
-function wSheet(){const gr=gramSp(pet());openSheet(`<h2>Súly rögzítése</h2><label class="f"><span>Súly ${gr?'grammban':'kg-ban'}</span><input id="wKg" inputmode="decimal" placeholder="${gr?'pl. 65':'pl. 12,5'}"></label>${dateF('hDate','Mérés dátuma')}${sheetEnd('wSave','Súly mentése')}`)}
+function wSheet(){const p=pet(),gr=gramSp(p);openSheet(`<h2>Súly rögzítése</h2><label class="f"><span>Súly ${gr?'grammban':'kg-ban'}</span><input id="wKg" inputmode="decimal" placeholder="${gr?'pl. 65':'pl. 12,5'}"></label>${lenSp(p)?`<label class="f"><span>${lenLab(p)} cm-ben (nem kötelező)</span><input id="wCm" inputmode="decimal" maxlength="5" placeholder="pl. 45"></label><p class="sub" style="margin-top:-4px">${lenHow(p)}</p>`:''}${dateF('hDate','Mérés dátuma')}${sheetEnd('wSave','Súly mentése')}`)}
 function symSheet(){openSheet(`<h2>Tünet rögzítése</h2><label class="f"><span>Mit vettél észre?</span><textarea id="syText" rows="2" maxlength="200" placeholder="pl. reggel óta nem eszik"></textarea></label>${dateF('hDate','Mikor?')}
   <div class="f"><span>Mennyire tűnik súlyosnak?</span>${radio('sySev',Object.entries(SEV).map(([k,v])=>[k,v[0].toUpperCase()+v.slice(1)]),'enyhe')}</div>
   <p class="sub">Súlyos vagy gyorsan romló tünetnél ne várj: fordulj állatorvoshoz.</p><p class="err" id="hErr" role="alert" hidden></p>
@@ -5331,8 +5344,9 @@ const ACT={
     S.events=S.events.filter(x=>!(x.petId===p.id&&x.kind==='terra'&&x.date===d&&(x.tod||'d')===tod));S.events.push(e);save();closeSheet();render();toast('Mérés mentve')},
   uvbOn(){pet().uvbOn=true;save();render()},uvbOff(){pet().uvbOn=false;save();render()},
   wSave(){const p=pet(),gr=gramSp(p),kg=numHU($('#wKg').value)/(gr?1000:1),d=$('#hDate').value;if(!(kg>0&&kg<200))return showErr('#hErr',gr?'A súlyt számmal add meg grammban, pl. 65.':'A súlyt számmal add meg kg-ban, pl. 12,5.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
+    let cm=null;{const el=$('#wCm'),raw=el&&lenSp(p)?el.value.trim():'';if(raw){const v=numHU(raw);if(!/^\d{1,3}([.,]\d)?$/.test(raw)||!(v>=LEN_MIN&&v<=LEN_MAX))return showErr('#hErr',`${az(lenLab(p))} ${lenLab(p).toLowerCase()}t 0,5 és 300 cm közötti számmal add meg, pl. 45.`);cm=Math.round(v*10)/10}}
     {const w=dogWarn(p,kg,d),btn=$('#sheet [data-act="wSave"]');if(w&&btn&&btn.dataset.ok!==String(kg)){btn.dataset.ok=String(kg);return showErr('#hErr',w)}}
-    S.events=S.events.filter(e=>!(e.petId===p.id&&e.kind==='w'&&e.date===d));S.events.push({id:newId(),petId:p.id,kind:'w',date:d,kg});syncWeight(p);save();closeSheet();render();toast('Súly mentve')},
+    S.events=S.events.filter(e=>!(e.petId===p.id&&e.kind==='w'&&e.date===d));S.events.push({id:newId(),petId:p.id,kind:'w',date:d,kg,...(cm?{cm}:{})});syncWeight(p);save();closeSheet();render();toast(cm?'Mérés mentve':'Súly mentve')},
   symSave(el){const text=$('#syText').value.trim(),d=$('#hDate').value,ai=el.dataset.ai;if(!text)return showErr('#hErr','Írd le röviden, mit vettél észre.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
     const e={id:newId(),petId:pet().id,kind:'sym',date:d,text,sev:($('input[name=sySev]:checked')||{}).value||''};S.events.push(e);save();closeSheet();render();toast('Tünet mentve');if(ai)symAsk(e)},
   symAi(el){const e=S.events.find(x=>x.id===el.dataset.id);e&&symAsk(e)},
