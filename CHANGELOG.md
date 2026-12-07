@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Testhossz a súlynaplóban (2026. dec. 7.)
+- **12-07 – v96:** hüllőknél és kétéltűeknél a súly mellé nem kötelező testhossz (teknősnél páncélhossz) rögzíthető, fajcsoportonkénti mérési útmutatóval; a Súly fülön külön testhossz-kártya és görbe, a mérések listájában és az állatorvosi összesítőben is látszik. Számszerű kondíció-becslés nincs (nincs megbízható hossz–súly forrás), csak a kettő együttes követését javasoljuk. Tesztelői javaslat.
+
 ### Még több akváriumi hal (2026. dec. 7.)
 - **12-07 – v95:** 13 új édesvízi faj saját fajlappal (Seriously Fish): kongólazac, lángvörös pontylazac, gyémántlazac, rózsás lazac (H. rosaceus és H. bentosi közös lapja), ötöves díszmárna, kolibrihal, endler guppi, vitorlás fogasponty, kuli-kuli, üvegharcsa, tűzfejű tarkasügér, zebrasávos sügér (agresszív), szivárványsügér; új társítási szabályok (kereszteződő fajok, a sokkal kisebb halakat megevő sügér, agresszív sügér, kolibrihal–aranyhal), keresőszavak (pl. „rozsdalazac”, „foltos gurámi”, „konvikt”). Tesztelői javaslat.
 
