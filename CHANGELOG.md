@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Egészségkártya és állatorvosi kérdőív (2026. dec. 9.)
+- **12-09 – v99:** az Állatorvosi összesítő (PDF) nem kötelező azonosítókat kap (mikrochipszám, útlevélszám, oltási könyv száma – formátum-ellenőrzéssel, a profilban megmaradnak, választható, hogy rákerüljenek-e), és egy alap állatorvosi kérdőívet minden fajnak (honnan és mióta van, étrend, kiegészítők, korábbi betegség, tüneti ellenőrzőlista; az app adataiból előtöltve). A kérdőív válaszai csak az eszközön maradnak (fiókmentésbe, felhőbe, Tanácsadóhoz nem kerülnek). Felirat: tájékoztató összesítő, nem helyettesíti az oltási könyvet és a kisállatútlevelet. Tesztelői javaslat.
+
 ### A Tanácsadó látja a tápkészletet (2026. dec. 9.)
 - **12-09 – v98:** ha az állatnál fut a készletfigyelés, a Tanácsadó egy sorban megkapja: a zsák neve és kiszerelése, a napi adag, a kibontás napja és hogy az app becslése szerint kb. hány napra elég. Ár nem kerül át, csak az aktuálisan kiválasztott állat adata. Felhasználói javaslat.
 
