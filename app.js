@@ -3661,6 +3661,10 @@ function stockLinkCost(p,o,ft){/* ár megadva: kiadás létrehozása vagy friss�
   const e=stockCost(p,o);if(!(ft>0)){if(e)o.ft=e.ft;return}
   if(e)Object.assign(e,{ft,date:o.start,note:stockNote(o)});else{const id=newId();S.events.push({id,petId:p.id,kind:'cost',cat:'food',ft,date:o.start,note:stockNote(o)});o.costId=id}o.ft=ft}
 const stockClose=(p,edit)=>{if(edit||!p.stock)return;const old=p.stock,end=iso(today())>=old.start?iso(today()):old.start,ft=stockFt(p,old);p.stockHist=[{name:old.name,g:old.g,d:old.d,start:old.start,end,...(ft?{ft}:{})},...(Array.isArray(p.stockHist)?p.stockHist:[])].slice(0,5)};
+/* v98 (Csaba ötlete, dec. 7.): a Tanácsadó lássa a készletet. Egy profilsor, csak az aktuális állat, csak premOK('food') mellett;
+   ár nélkül (a standing utasítás szerint árat nem adunk), a név a clean(…,40)-nel szűrt mező; az aiPayload aiClean(…,200)-zal vágja. */
+const stockAi=p=>{if(!premOK('food'))return null;const s=p.stock,i=stockInfo(p);if(!i)return null;const w=stockWord(p),nm=clean(s.name||'',40);
+  return`- ${w[0].toUpperCase()+w.slice(1)}készlet (az app becslése): ${nm?nm+' – ':''}${s.g>=1000?fmtKg(s.g/1000)+' kg':s.g+' g'}, napi ${s.d} g, kibontva ${s.start}, ${i.left>0?`kb. ${i.left} napra elég (várhatóan ${iso(i.end)}-ig)`:i.left===0?'ma fogy el':'a becslés szerint elfogyott'}`};
 const ftDay=(ft,days)=>ft>0&&days>0?ftTxt(Math.round(ft/days)):'';
 function stockHtml(p){const s=p.stock,i=stockInfo(p),w=stockWord(p),H=Array.isArray(p.stockHist)?p.stockHist:[];
   if(!premOK('food')&&!s)return'';
@@ -5089,7 +5093,7 @@ function aiPayload(p,task,x={}){
     size?`- Méret: ${SIZE_HU[size]}`:null,`- Életkor: ${fmtAge(p)} (születési dátum: ${p.birth}${p.est?', becsült':''})`,`- Életszakasz: ${st?stHU(p,st):'ennél a fajnál nincs meghatározva'}`,
     `- Ivar: ${{him:'hím',nosteny:'nőstény'}[p.sex]||'nincs megadva'}`,grp(p)==='emlos'||grp(p)==='egyeb'?`- Ivartalanított: ${p.neutered||'nincs megadva'}`:null,
     grp(p)==='hal'?`- Állomány: ${p.count||'?'} db, ${p.tankL?fmtKg(p.tankL):'?'} literes akvárium`:noWeight(p)?null:`- Súly: ${p.weight?wTxt(p,p.weight):'nincs megadva'}`,
-    'Megtörtént mérföldkövek:',...or(done.slice(-15).map(i=>`- ${i.done.date}: ${i.m.t}`)),'Esedékes teendők:',...(due.length?due.slice(0,8):['- nincs']),'Súlymérések:',...or(w),'Parazita elleni kezelések:',...or(pa)]
+    stockAi(p),'Megtörtént mérföldkövek:',...or(done.slice(-15).map(i=>`- ${i.done.date}: ${i.m.t}`)),'Esedékes teendők:',...(due.length?due.slice(0,8):['- nincs']),'Súlymérések:',...or(w),'Parazita elleni kezelések:',...or(pa)]
     .filter(x=>x!==null).map(s=>aiClean(s,200)).filter(Boolean).slice(0,60);
   const notes=[...done.filter(i=>i.done.note).slice(-3).map(i=>`${i.done.date} ${i.m.t}: ${i.done.note}`),
     ...S.events.filter(e=>e.petId===p.id&&e.kind==='own').sort((a,c)=>a.date<c.date?-1:1).slice(-5).map(e=>`${e.date} saját esemény: ${e.title}${e.note?' – '+e.note:''}`),

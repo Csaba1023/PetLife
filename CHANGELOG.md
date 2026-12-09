@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### A Tanácsadó látja a tápkészletet (2026. dec. 9.)
+- **12-09 – v98:** ha az állatnál fut a készletfigyelés, a Tanácsadó egy sorban megkapja: a zsák neve és kiszerelése, a napi adag, a kibontás napja és hogy az app becslése szerint kb. hány napra elég. Ár nem kerül át, csak az aktuálisan kiválasztott állat adata. Felhasználói javaslat.
+
 ### Tápkészlet és költségek összekötve (2026. dec. 7.)
 - **12-07 – v97:** Új zsáknál nem kötelező ár: megadva a Költségekbe is bekerül („Táp és eleség”), a készlet-kártyán napi költség, az előző zsákoknál ár és napi költség. Fordítva: táp kategóriájú új kiadásnál „Új zsákot bontottam” jelölő – kiszereléssel és napi adaggal elindítja a készletfigyelést. Egy zsák = egy kiadás (hivatkozással), szerkesztéskor szinkronban; a készletfigyelés törlésekor a kiadás megmarad. Felhasználói javaslat.
 
