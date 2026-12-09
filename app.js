@@ -2841,6 +2841,9 @@ const REM_MAX=20,REM_LOG=50,REM_EV={once:'Egyszer',d:'naponta',w:'hetente',m:'ha
 const COST_CAT={food:'Táp és eleség',vet:'Állatorvos',med:'Gyógyszer és kiegészítő',gear:'Felszerelés',groom:'Ápolás',board:'Panzió és utazás',ins:'Biztosítás',other:'Egyéb'};
 const COST_MAX=5000000;
 const WALK_MAX=600,WALK_Q=[15,30,45,60];
+/* v99: azonosítók formátuma (a fixState is használja, ezért itt elöl) */
+const ID_RE={chip:/^\d{15}$/,pass:/^[A-Z]{2}[A-Z0-9]{6,12}$/,book:/^[A-Za-z0-9][A-Za-z0-9\-\/]{0,19}$/};
+const idNorm=(k,v)=>{let t=String(v??'').normalize('NFC').replace(/\s+/g,'');if(k==='pass')t=t.toUpperCase();return t.slice(0,40)};
 function fixState(st){
   if(!isObj(st))return blank();
   const pets=Array.isArray(st.pets)?st.pets.filter(isObj):[],map=Object.create(null);
@@ -2853,6 +2856,7 @@ function fixState(st){
      /* v92: morph-kombináció csak a listából */ if(p.morphs!=null){const m=morphFix(p.species,p.breed,p.morphs);if(m.length)p.morphs=m;else delete p.morphs}
      if(p.tankId!=null&&!idOk(p.tankId))delete p.tankId;if(p.males!=null&&!(Number.isInteger(p.males)&&p.males>=0&&p.males<=999))delete p.males;
      if(p.home!=null&&!dateOk(p.home))delete p.home;
+     /* v99: azonosítók csak érvényes formában */ if(p.ids!=null){const o={};if(p.ids&&typeof p.ids==='object')Object.keys(ID_RE).forEach(k=>{const v=idNorm(k,p.ids[k]);if(v&&ID_RE[k].test(v))o[k]=v});if(Object.keys(o).length)p.ids=o;else delete p.ids}
      if(p.stock!=null&&!ok(p.stock))delete p.stock;if(p.stockHist!=null)p.stockHist=Array.isArray(p.stockHist)?p.stockHist.filter(h=>ok(h)&&dateOk(h.end)).slice(0,5):[];
      /* v97: zsák ára és a hozzá tartozó kiadás azonosítója */ [p.stock,...(p.stockHist||[])].forEach(o=>{if(!o)return;if(o.ft!=null){const v=+o.ft;if(Number.isInteger(v)&&v>=1&&v<=COST_MAX)o.ft=v;else delete o.ft}if(o.costId!=null&&!idOk(o.costId))delete o.costId})}}
   const ids=new Set(pets.map(p=>p.id)),re=k=>map[k]||k;pets.forEach(p=>{if(p.tankId!=null)p.tankId=re(String(p.tankId))});
@@ -3149,7 +3153,7 @@ function onAuth(ev,sess){
     else if(ev==='SIGNED_IN'&&linkKind==='email'&&!cloud.greeted){cloud.greeted=true;toast('E-mail-cím megerősítve, beléptél')}
   }else{
     const left=cloud.leaving;cloud.uid=null;cloud.email='';cloud.ok=false;cloud.leaving=false;cloud.state='out';cloud.err='';cloud.dirty.clear();cloud.bad.clear();cloud.fails=0;clearTimeout(cloud.timer);
-    if(left){try{if(aiRate.unl){aiRate.unl=false;aiRateSave()}}catch(e){}planClear();const th=S.settings.theme,gone=cloud.deleted;cloud.deleted=false;S=blank();S.settings.theme=th;saveLocal();tab='home';closeSheet();render({top:true});toast(gone?'A fiókodat és az adataidat töröltük':'Kiléptél');return}
+    if(left){try{if(aiRate.unl){aiRate.unl=false;aiRateSave()}}catch(e){}planClear();vqDropAll();const th=S.settings.theme,gone=cloud.deleted;cloud.deleted=false;S=blank();S.settings.theme=th;saveLocal();tab='home';closeSheet();render({top:true});toast(gone?'A fiókodat és az adataidat töröltük':'Kiléptél');return}
     soft();
   }
 }
@@ -3501,15 +3505,50 @@ const vpName=(p,k)=>k==='terra'&&terraKind(p)==='viz'?'Vízhőmérséklet':VP_SE
 const vpSecs=p=>htFor(p).filter(k=>k in VP_SEC&&(k!=='terra'&&k!=='water'||recs(p,k).length>0));
 /* BIZTONSÁG – A réteg: a kérdés szövegéből a vezérlő-, láthatatlan és irányváltó karakterek kimaradnak, csak betű, szám, szóköz, sortörés és alapvető írásjel marad, legfeljebb 300 karakter; megjelenítés esc()-pel */
 const qClean=s=>String(s??'').normalize('NFC').replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F­​-‏‪-‮⁠-⁩﻿]/g,'').replace(/[^\p{L}\p{N} \n.,;:!?'"()\-–\/%+]/gu,'').replace(/ +/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,300);
+/* ---------- v99 (dec. 9., Csaba): egészségkártya – azonosítók + alap állatorvosi kérdőív ----------
+   Azonosítók (nem kötelező): a profilon (p.ids), a fiókmentésbe is bekerülnek; a Tanácsadóhoz NEM jutnak el (az aiPayload nem küldi).
+   Kérdőív: a válaszok CSAK EZEN AZ ESZKÖZÖN (localStorage 'petvia.vq', állatonként), a fiókmentésbe, a felhőbe és a Tanácsadóhoz nem kerülnek.
+   Törlődnek: az állat törlésekor, az „Adatok törlése” gombra, kijelentkezéskor és a „Válaszok törlése” gombbal. Csak listaérték + qClean-nel szűrt rövid szöveg. */
+const ID_LAB={chip:'Mikrochipszám',pass:'Útlevélszám',book:'Oltási könyv száma'};
+const ID_HINT={chip:'15 számjegy',pass:'országkód + 6–12 betű vagy szám, pl. HU…',book:'legfeljebb 20 betű, szám vagy kötőjel'};
+const VQ_LS='petvia.vq',VQ_TXT=150;
+const VQ_FROM=[['tenyeszto','tenyésztő'],['menhely','menhely, állatvédő'],['bolt','kereskedés'],['magan','magánszemély'],['sajat','saját szaporulat'],['nemtudom','nem tudom']];
+const VQ_SYM=[['etv_le','csökkent étvágy'],['etv_fel','megnőtt étvágy'],['ivas','megváltozott ivás'],['hany','hányás'],['hasm','hasmenés'],['nincs_sz','nincs széklet'],['fogy','fogyás'],['hiz','hízás'],['kohog','köhögés, tüsszögés'],['legz','nehézlégzés'],['bagy','bágyadtság'],['sant','sántítás'],['bor','bőr-, szőr-, toll- vagy pikkelyelváltozás'],['szem','szem- vagy orrfolyás'],['visel','viselkedésváltozás']];
+const vqFix=o=>{if(!o||typeof o!=='object'||Array.isArray(o))return null;const r={};if(VQ_FROM.some(x=>x[0]===o.from))r.from=o.from;if(dateOk(o.since)&&o.since<=iso(today()))r.since=o.since;
+  ['supp','hist'].forEach(k=>{const v=qClean(o[k]).replace(/\n+/g,' ').slice(0,VQ_TXT);if(v)r[k]=v});if(Array.isArray(o.sym)){const y=VQ_SYM.map(x=>x[0]).filter(k=>o.sym.includes(k));if(y.length)r.sym=y}
+  return Object.keys(r).length?r:null};
+const vqAll=()=>{try{const o=JSON.parse(localStorage.getItem(VQ_LS)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}};
+const vqGet=id=>vqFix(vqAll()[id])||{};
+function vqSet(id,o){const a=vqAll(),live=new Set(S.pets.map(x=>x.id)),out={};Object.keys(a).forEach(k=>{if(live.has(k)&&k!==id){const v=vqFix(a[k]);if(v)out[k]=v}});const v=vqFix(o);if(v&&live.has(id))out[id]=v;
+  try{Object.keys(out).length?localStorage.setItem(VQ_LS,JSON.stringify(out)):localStorage.removeItem(VQ_LS)}catch(e){}}
+const vqDrop=id=>vqSet(id,null);
+const vqDropAll=()=>{try{localStorage.removeItem(VQ_LS)}catch(e){}};
+const vqFood=p=>{const s=p.stock;return s&&stockInfo(p)?`${clean(s.name||'',40)||stockWord(p)}, napi ${s.d} g (a készletfigyelőből)`:''};
+const vqSince=p=>dateOk(p.home)?p.home:'';
+function vqForm(p){const v=vqGet(p.id),on=Object.keys(v).length>0,since=v.since||vqSince(p),fd=vqFood(p);
+  return`<details class="acc" id="vqBox"${on?' open':''}><summary>Állatorvosi kérdőív (nem kötelező)</summary>
+  <p class="sub">Ha kinyitod, a kérdőív is bekerül az összesítőbe. Az app adataiból automatikusan rákerül a faj, fajta, kor, ivar, súly${lenSp(p)?', hossz':''}${fd?', az étrend':''}; a többit itt pótolhatod.</p>
+  <label class="f"><span>Honnan van?</span><select id="vqFrom"><option value="">nincs megadva</option>${VQ_FROM.map(([k,t])=>`<option value="${k}"${v.from===k?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="f"><span>Mióta van nálad?</span><input type="date" id="vqSince" value="${since}" max="${iso(today())}"></label>
+  ${fd?`<p class="sub">Étrend: ${esc(fd)}</p>`:''}
+  <label class="f"><span>Kiegészítők (vitamin, kalcium stb.)</span><input id="vqSupp" maxlength="${VQ_TXT}" value="${esc(v.supp||'')}"></label>
+  <label class="f"><span>Korábbi betegség, műtét</span><input id="vqHist" maxlength="${VQ_TXT}" value="${esc(v.hist||'')}"></label>
+  <div class="f"><span>Mit tapasztaltál mostanában?</span>${VQ_SYM.map(([k,t])=>`<label class="ck"><input type="checkbox" class="vqSym" value="${k}"${(v.sym||[]).includes(k)?' checked':''} style="min-height:0"><span>${t}</span></label>`).join('')}</div>
+  <p class="sub">A válaszokat az app csak ezen a telefonon őrzi meg a következő vizitig: a fiókmentésbe és a Tanácsadóhoz nem kerülnek. Telefoncserénél, az app vagy a böngészőadatok törlésekor elvesznek.</p>
+  <button class="btn text small" data-act="vqDel">Válaszok törlése</button></details>`}
+function idForm(p){const o=p.ids||{};
+  return`<div class="f"><span>Azonosítók (nem kötelező, a profilban megmaradnak)</span>${Object.keys(ID_RE).map(k=>`<label class="f"><span>${ID_LAB[k]} <small>(${ID_HINT[k]})</small></span><input id="vpId_${k}" maxlength="40" inputmode="${k==='chip'?'numeric':'text'}" autocomplete="off" value="${esc(o[k]||'')}"></label>`).join('')}
+  <label class="ck"><input type="checkbox" id="vpIds" ${Object.keys(o).length?'checked':''} style="min-height:0"><span>Az azonosítók kerüljenek az összesítőre</span></label></div>`}
 const vpBtn=p=>p?`<p style="margin:10px 0 0"><button class="btn ghost small" data-act="vpOpen">Állatorvosi összesítő (PDF)</button></p>`:'';
 function vpSheet(){const p=pet();if(!p)return;
   if(!premOK('vetPdf'))return openSheet('<h2>Állatorvosi összesítő</h2><p>Ez a Petavira prémium funkciója.</p><button class="btn ghost" data-act="close">Bezárás</button>');
   openSheet(`<h2>Állatorvosi összesítő</h2><p class="sub">${esc(petName(p))} adataiból A4-es összesítő készül. A megnyíló nyomtatási ablakban PDF-ként mentheted vagy megoszthatod. A neved és az e-mail-címed nem kerül bele.</p>
   <div class="f"><span>Időszak</span>${radio('vpPer',VP_PER,'6')}</div>
   <div class="f"><span>Mi kerüljön bele?</span>${vpSecs(p).map(k=>`<label class="ck"><input type="checkbox" class="vpSec" value="${k}" checked style="min-height:0"><span>${vpName(p,k)}</span></label>`).join('')}</div>
+  ${idForm(p)}${vqForm(p)}
   <label class="f"><span>Kérdéseim az állatorvoshoz (nem kötelező)</span><textarea id="vpQ" rows="3" maxlength="300" placeholder="pl. Normális, hogy sokat vakarózik?"></textarea></label>
   <p class="sub">A kérdéseidet az app nem menti el, csak az összesítőbe kerülnek.</p>${sheetEnd('vpGo','Összesítő készítése')}`)}
-function vpHtml(p,per,secs,q){
+function vpHtml(p,per,secs,q,x={}){
   const t=today(),from=+per?iso(addM(t,-per)):'',inP=d=>!from||d>=from,fd=s=>fmtDate(D(s)),g=grp(p),st=stageOf(p),lw=recs(p,'w')[0];
   const tbl=(head,rows)=>rows.length?`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="pe">Ebben az időszakban nincs rögzített adat.</p>';
   const bad=s=>s?` <span class="bad">(${s})</span>`:'',sec={};
@@ -3531,11 +3570,17 @@ function vpHtml(p,per,secs,q){
   const sex={him:'hím',nosteny:'nőstény'}[p.sex],size=sizeOf(p),kv=[['Név',esc(petName(p))],['Faj',esc(speciesLabel(p))],['Fajta',esc(breedLabel(p))],['Méret',size&&SIZE_HU[size]],['Ivar',sex],
     ['Ivartalanított',(g==='emlos'||g==='egyeb')&&{igen:'igen',nem:'nem'}[p.neutered]],['Születési dátum',fmtDate(D(p.birth))+(p.est?' (becsült)':'')],['Életkor',fmtAge(p)+(p.est?' (becsült)':'')],
     ['Életszakasz',st&&stHU(p,st)],['Állomány',g==='hal'&&p.count&&`${p.count} db${p.tankL?', '+fmtKg(p.tankL)+' literes akvárium':''}`],
-    ['Utolsó súly',!noWeight(p)&&(lw?`${wTxt(p,lw.kg)} (${fd(lw.date)})`:p.weight?`${wTxt(p,p.weight)} (a profilban megadott)`:'')]].filter(r=>r[1]);
+    ['Utolsó súly',!noWeight(p)&&(lw?`${wTxt(p,lw.kg)} (${fd(lw.date)})`:p.weight?`${wTxt(p,p.weight)} (a profilban megadott)`:'')],
+    ...(x.ids?Object.keys(ID_RE).filter(k=>x.ids[k]).map(k=>[ID_LAB[k],esc(x.ids[k])]):[])].filter(r=>r[1]);
+  const vq=x.vq,lc=lenSp(p)&&recs(p,'w').find(e=>e.cm>0),vqRows=vq?[['Honnan van',(VQ_FROM.find(f=>f[0]===vq.from)||[])[1]],['Mióta van a gazdinál',vq.since&&fd(vq.since)],
+    [lenLab(p),lc&&`${cmTxt(lc.cm)} (${fd(lc.date)})`],['Étrend',esc(vqFood(p))],['Kiegészítők',esc(vq.supp||'')],['Korábbi betegség, műtét',esc(vq.hist||'')],
+    ['Tapasztalt tünetek',(vq.sym||[]).map(k=>(VQ_SYM.find(f=>f[0]===k)||[])[1]).filter(Boolean).join(', ')||'nincs bejelölve']].filter(r=>r[1]):null;
   const perTxt=+per?`az utolsó ${per} hónap (${fmtDate(D(from))} – ${fmtDate(t)})`:'az összes rögzített adat';
   return`<div class="ph"><img src="img/paw-144.webp" alt="" width="40" height="40"><div><h1>Állatorvosi összesítő</h1><div class="pm">Petavira · készült: ${fmtDate(t)} · időszak: ${perTxt}</div></div></div>
+  <p class="pe">Tájékoztató összesítő, nem helyettesíti az oltási könyvet és a kisállatútlevelet.</p>
   <h2>Az állat adatai</h2><table class="kv"><tbody>${kv.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>
   ${secs.map(k=>`<section><h2>${vpName(p,k)}</h2>${sec[k]()}</section>`).join('')}
+  ${vqRows?`<section><h2>Állatorvosi kérdőív</h2><table class="kv"><tbody>${vqRows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p class="pe">A kérdőívet a gazdi töltötte ki.</p></section>`:''}
   ${q?`<section><h2>Kérdéseim az állatorvoshoz</h2><div class="pq">${esc(q)}</div></section>`:''}
   <p class="pf">Az adatokat a gazdi rögzítette. A Petavira nem helyettesíti az állatorvosi vizsgálatot.</p>`}
 let vpT=0,vpT0='';
@@ -5289,7 +5334,7 @@ const ACT={
   profOpen(el){if(!S.pets.some(p=>p.id===el.dataset.id))return;profId=el.dataset.id;tab='profile';closeSheet();render({top:true})},
   profAi(el){if(S.pets.some(p=>p.id===el.dataset.id))S.settings.activePetId=el.dataset.id;chatNote='';careSt=null;save();tab='ai';render({top:true})},
   petDelAsk(el){const p=S.pets.find(x=>x.id===el.dataset.id);confirmSheet('Biztosan törlöd?',`${esc(petName(p))} profilja, eseményei és beszélgetései véglegesen törlődnek.`,'Igen, törlöm','petDel',p.id)},
-  petDel(el){const id=el.dataset.id;S.pets=S.pets.filter(p=>p.id!==id);S.events=S.events.filter(e=>e.petId!==id);delete S.chat[id];delete S.ai[id];if(S.settings.activePetId===id)S.settings.activePetId=null;save('chat','photo_'+id);closeSheet();tab='home';render({top:true});toast('Állat törölve')},
+  petDel(el){const id=el.dataset.id;S.pets=S.pets.filter(p=>p.id!==id);vqDrop(id);S.events=S.events.filter(e=>e.petId!==id);delete S.chat[id];delete S.ai[id];if(S.settings.activePetId===id)S.settings.activePetId=null;save('chat','photo_'+id);closeSheet();tab='home';render({top:true});toast('Állat törölve')},
   wzGroup(el){readWizard();const v=el.dataset.v;if(W.group!==v){wzPop='g';wzQ='';W.group=v;W.species=v==='egyeb'?'egyeb':'';W.breed='mix';W.size='';W.weight=''}W.err='';drawWizard()},
   wzSpecies(el){readWizard();if(W.species!==el.dataset.v){wzPop='s';wzQ='';W.species=el.dataset.v;W.breed='mix';W.morphs=[];W.size='';W.weight=''}W.err='';drawWizard()},
   wzNext:wizardNext,wzBack(){readWizard();W.err='';W.step--;drawWizard()},wzNoPhoto(){readWizard();W.photo='';drawWizard()},
@@ -5361,7 +5406,13 @@ const ACT={
   remDelAsk(el){confirmSheet('Biztosan törlöd?','Az emlékeztető és a naplója törlődik.','Igen, törlöm','remDel',el.dataset.id)},
   remDel(el){const id=el.dataset.id;S.events=S.events.filter(e=>e.id!==id&&!(e.kind==='remlog'&&e.rem===id));save();closeSheet();render();toast('Emlékeztető törölve')},
   vpGo(){const p=pet();if(!p||!premOK('vetPdf'))return;const per=($('#sheet input[name="vpPer"]:checked')||{}).value||'6',on=new Set([...document.querySelectorAll('#sheet .vpSec:checked')].map(e=>e.value)),q=qClean($('#vpQ').value);
-    closeSheet();vpPrint(vpHtml(p,per,vpSecs(p).filter(k=>on.has(k)),q),p)},
+    /* v99: azonosítók – csak érvényes formában mentődnek; hibásnál nincs összesítő */ const ids={};
+    for(const k of Object.keys(ID_RE)){const el=$('#vpId_'+k),v=idNorm(k,el?el.value:'');if(!v)continue;if(!ID_RE[k].test(v))return showErr('#hErr',`${ID_LAB[k]}: ${ID_HINT[k]}.`);ids[k]=v}
+    const had=JSON.stringify(p.ids||{});if(Object.keys(ids).length)p.ids=ids;else delete p.ids;if(JSON.stringify(p.ids||{})!==had)save();
+    const box=$('#vqBox'),vq=box&&box.open?vqFix({from:$('#vqFrom').value,since:$('#vqSince').value,supp:$('#vqSupp').value,hist:$('#vqHist').value,sym:[...document.querySelectorAll('#sheet .vqSym:checked')].map(e=>e.value)})||{}:null;
+    if(vq)vqSet(p.id,vq);const showIds=($('#vpIds')||{}).checked&&p.ids?p.ids:null;
+    closeSheet();vpPrint(vpHtml(p,per,vpSecs(p).filter(k=>on.has(k)),q,{ids:showIds,vq}),p)},
+  vqDel(){const p=pet();if(!p)return;vqDrop(p.id);['#vqFrom','#vqSupp','#vqHist'].forEach(s=>{const e=$(s);if(e)e.value=''});const e=$('#vqSince');if(e)e.value=vqSince(p);document.querySelectorAll('#sheet .vqSym').forEach(c=>c.checked=false);toast('A kérdőív válaszai törölve erről a telefonról')},
   wNew(){wSheet()},symNew(){symSheet()},parNew(el){parSheet(el.dataset.t)},
   terraNew(){terraSheet()},
   terraSave(){const p=pet(),d=$('#hDate').value,tod=(document.querySelector('[name=trTod]:checked')||{}).value==='n'?'n':'d',e={id:newId(),petId:p.id,kind:'terra',date:d,tod};let n=0;
@@ -5393,7 +5444,7 @@ const ACT={
   chatClear(){confirmSheet('Törlöd a beszélgetést?','Az eddigi kérdések és válaszok törlődnek ennél az állatnál.','Igen, törlöm','chatClearDo')},
   chatClearDo(){delete S.chat[pet().id];chatNote='';save('chat');closeSheet();render()},
   wipeAsk(){confirmSheet('Minden adatot törölsz?',`Minden állat, esemény és beszélgetés törlődik ${cloud.ok?'erről az eszközről és a fiókodhoz mentett másolatból is':'erről az eszközről'}. Ezt nem lehet visszavonni.`,'Igen, mindent törlök','wipe')},
-  wipe(){planClear();const ids=S.pets.map(p=>'photo_'+p.id),theme=S.settings.theme,owner=S.owner,sync=S.sync;S=blank();S.settings.theme=theme;S.owner=owner;S.sync=sync;save('chat',...ids);closeSheet();tab='home';render({top:true});toast('Minden adat törölve')}
+  wipe(){planClear();vqDropAll();const ids=S.pets.map(p=>'photo_'+p.id),theme=S.settings.theme,owner=S.owner,sync=S.sync;S=blank();S.settings.theme=theme;S.owner=owner;S.sync=sync;save('chat',...ids);closeSheet();tab='home';render({top:true});toast('Minden adat törölve')}
 };
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet'&&!W)return closeSheet();
