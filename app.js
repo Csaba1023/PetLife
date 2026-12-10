@@ -173,7 +173,7 @@ const BREEDS={
   axolotl:['Vad színezetű','Leucisztikus (rózsaszín)','Albínó','Arany albínó','Melanoid'],
   levelibeka:['Korallujjú levelibéka','Vörösszemű levelibéka'],
   unka:['Kínai tűzhasú unka','Vöröshasú unka'],
-  edesvizi:['Guppi','Neonhal','Aranyhal','Páncélosharcsa','Borsos páncélosharcsa','Panda páncélosharcsa','Sterba páncélosharcsa','Törpe páncélosharcsa','Díszsügér','Szivárványhal','Platti','Molli','Xifó (kardfarkú hal)','Vörös neonhal','Zebradánió','Szumátrai díszmárna','Fekete neonhal','Izzófényű pontylazac','Rézlazac','Vörösorrú pontylazac','Citromlazac','Vörös fantomlazac','Fekete fantomlazac','Vörösszemű pontylazac','Fekete tetra','Cseresznyemárna','Rózsás díszmárna','Gyöngydánió','Vitorláshal','Diszkoszhal','Gurámi','Mézgurámi','Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','Algaevő harcsa (ancistrus)','Otocinclus','Algaevő márna (SAE)','Razbóra','Törpe razbóra','Szúnyograzbóra','Hengeli razbóra','Törpesügér','Kakadu törpesügér','Agassizi törpesügér','Bolíviai pillangósügér','Kribensis','Kongólazac','Lángvörös pontylazac','Gyémántlazac','Rózsás lazac','Ötöves díszmárna','Kolibrihal','Endler guppi','Vitorlás fogasponty','Kuli-kuli','Üvegharcsa','Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér','Malawi-sügér','Koi'],
+  edesvizi:['Guppi','Neonhal','Aranyhal','Páncélosharcsa','Borsos páncélosharcsa','Panda páncélosharcsa','Sterba páncélosharcsa','Törpe páncélosharcsa','Díszsügér','Szivárványhal','Platti','Molli','Xifó (kardfarkú hal)','Vörös neonhal','Zebradánió','Szumátrai díszmárna','Fekete neonhal','Izzófényű pontylazac','Rézlazac','Vörösorrú pontylazac','Citromlazac','Vörös fantomlazac','Fekete fantomlazac','Vörösszemű pontylazac','Fekete tetra','Cseresznyemárna','Rózsás díszmárna','Gyöngydánió','Vitorláshal','Diszkoszhal','Gurámi','Mézgurámi','Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','Algaevő harcsa (ancistrus)','Otocinclus','Algaevő márna (SAE)','Razbóra','Törpe razbóra','Szúnyograzbóra','Hengeli razbóra','Törpesügér','Kakadu törpesügér','Agassizi törpesügér','Bolíviai pillangósügér','Kribensis','Kongólazac','Lángvörös pontylazac','Gyémántlazac','Rózsás lazac','Ötöves díszmárna','Kolibrihal','Endler guppi','Vitorlás fogasponty','Kuli-kuli','Üvegharcsa','Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér','Malawi-sügér','Arany sügér (Malawi)','Demasoni (Malawi)','Zebra sügér (Malawi)','Koi'],
   tengeri:['Bohóchal','Palettás doktorhal','Sárga doktorhal','Mandarinhal','Királygramma','Zöld korallsügér'],
   madarpok:['Chilei rózsaszín madárpók','Mexikói vöröstérdű madárpók','Göndörszőrű madárpók','Fehértérdű madárpók','Brazil fekete madárpók'],
   botsaska:['Indiai botsáska','Ausztrál óriás botsáska'],
@@ -2181,6 +2181,10 @@ const FISH={
  'Algaevő harcsa (ancistrus)':{n:'Algaevő harcsa (Ancistrus)',cm:'12,5 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes (egy példánynak vagy párnak)',t:[21,26],ph:[5.5,7.5],gh:[1,15],soc:'Viszonylag békés, de a fajtársaival és a hasonló alakú halakkal territoriális.',feed:'Süllyedő száraz eleség, zöldség, előfőzött burgonya, fagyasztott eleség.',note:'Sok búvóhely és oxigéndús víz kell neki.',src:['sfAnc']},
  'Razbóra':{n:'Razbóra – az ékfoltos razbóra (Trigonostigma heteromorpha) adatai',cm:'4,5 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes',t:[21,28],ph:[5,7.5],gh:[1,12],soc:'Nagyon békés rajhal: legalább 8–10 példányt tarts.',feed:'Jó száraz eleség, mellé élő vagy fagyasztott.',note:'Gyenge fény, növények és gyökerek valók neki.',src:['sfRasb']},
  'Törpesügér':{n:'Törpesügér – a pillangó törpesügér (Mikrogeophagus ramirezi) adatai',cm:'4 cm',tank:'legalább 60 × 30 cm alapterületű, kb. 54 literes (egy párnak)',t:[27,30],ph:[4,7],gh:[1,10],soc:'Párban tartsd. Társnak békés, meleget tűrő rajhalak valók (pl. vörös neonhal); más sügér és agresszív hal mellé ne tedd.',feed:'Élő és fagyasztott eleség, kis szemű süllyedő száraz eleség.',note:'Kifogástalan vízminőséget igényel: új, be nem érett akváriumba soha ne tedd. Kis, 10–15%-os rendszeres vízcserék valók neki. Homok, barlangok és gyenge áramlás kell.',src:['sfRam']},
+ /* v100: három Malawi-tavi sziklalakó (mbuna) faj – Seriously Fish */
+ 'Arany sügér (Malawi)':{n:'Arany sügér (Melanochromis auratus)',cm:'11 cm',tank:'legalább 120 × 45 cm alapterületű, kb. 205 literes',t:[24,28],ph:[7.6,8.8],gh:[10,25],soc:'Az egyik legagresszívabb, leginkább területvédő mbuna, kezdőknek nem ajánlott. Egy hímre legalább három nőstény jusson; a hímek nem tűrik egymást. Békés halak (pl. Aulonocara, utaka) mellé nem való, és más Melanochromis-fajjal kereszteződhet. Eltérő mintázatú, robusztus mbunákkal tartható.',feed:'Főleg növényi eleség (spirulinás lemezes, forrázott spenót), mellé élő vagy fagyasztott eleség.',note:'Kemény, lúgos víz, sok sziklabarlang, homok kell neki.',src:['sfAuratus']},
+ 'Demasoni (Malawi)':{n:'Demasoni (Chindongo demasoni)',cm:'7,5 cm',tank:'legalább 120 × 45 cm alapterületű, kb. 205 literes',t:[24,28],ph:[7.6,8.8],gh:[10,25],soc:'Kis termete ellenére az egyik legagresszívabb mbuna, kezdőknek nem ajánlott: a saját fajtársait és a nála többszörte nagyobb halakat is megtámadja. Sűrűn telepítve – sok fajtárssal vagy más, eltérő mintázatú mbunákkal – kevesebb a területi harc. Békés halak (pl. Aulonocara, utaka) mellé nem való.',feed:'Főleg növényi eleség (spirulinás lemezes, forrázott spenót, nori), mellé élő vagy fagyasztott eleség; marhaszívet vagy más vörös húst soha ne adj.',note:'Kemény, lúgos víz, sok sziklabarlang kell neki. Tenyésztéshez 6–8 fiatal hallal érdemes kezdeni, egy hímre több nőstény jusson.',src:['sfDemasoni']},
+ 'Zebra sügér (Malawi)':{n:'Zebra sügér (Maylandia zebra)',cm:'15 cm',tank:'legalább 120 × 38 cm alapterületű, kb. 205 literes',t:[22,28],ph:[7.6,8.6],gh:[10,25],soc:'Az agresszívabb mbunák közé tartozik, általános közösségi akváriumba nem való. Malawi-sügérekkel többnyire tartható, de békés fajok (pl. Aulonocara) mellé nem. Egy hímre kb. három nőstény jusson; 200 liter alatt csak egy hímet tarts.',feed:'Főleg növényi eleség (spirulinás lemezes, forrázott spenót, nori, más zöld); hetente 1–2-szer szúnyoglárva vagy sórák is adható. Marhaszívet, húst ne adj. Hajlamos az elhízásra: ne etesd túl.',note:'Kemény, lúgos víz, sok sziklabarlang kell neki. Nem azonos a közép-amerikai zebrasávos sügérrel.',src:['sfMZebra']},
  'Malawi-sügér':{n:'Malawi-sügér – két sziklalakó faj (sárga mbuna, vörös zebrasügér) adatai',cm:'10 cm, illetve 13,5 cm',tank:'legalább 90 × 45 × 38 cm-es (kb. 154 literes), illetve 120 × 38 cm alapterületű',t:[24,28],ph:[7.6,8.8],gh:[10,25],soc:'A sziklalakó (mbuna) fajokat az agresszió és a territóriumok csökkentésére sűrűn telepítik; egy hímre több nőstény jusson. Békés halak mellé nem valók.',feed:'Főleg növényi eleség (spirulinás lemezes, forrázott spenót, nori); marhaszívet vagy más húst ne adj. Hajlamos az elhízásra.',note:'Barlangos sziklaépítmény, homok, stabil pH és hőmérséklet kell neki.',src:['sfLab','sfZebra']},
  Koi:{n:'Koi (kerti tóba való)',pond:1,cm:'akár 90 cm',tank:'felnőttnek kb. 38 liter a testhossz minden 2,5 centiméterére (egy 60 cm-es halnak kb. 950 liter); a tó legalább 0,9–1,8 m mély legyen',t:[18,24],ph:[7,8.6],soc:'Társas: legalább öt koit tarts együtt.',feed:'Koinak készült eleség. A vízhőmérséklet szerint etesd: 13 °C alatt néhány naponta, 13–21 °C között naponta egyszer, 21 °C fölött naponta kétszer.',note:'A szűrő legalább kétóránként forgassa át a tó vizét. Télen tófűtő vagy jégmentesítő kell; a tavat védd a ragadozóktól. Az új halat 4–6 hétig tartsd karanténban.',src:['pmKoi']},
  'Bohóchal':{n:'Bohóchal (Amphiprion ocellaris)',cm:'9–11 cm',tank:'egy felnőttnek legalább kb. 110 liter',t:[23,27],soc:'Territoriális: átlagos akváriumban egy összeszokott párt tarts, más bohóchalfajjal ne keverd. Mind hímnek születik; a pár nagyobb tagja lesz a nőstény.',feed:'Mindenevő: lemezes, pellet és fagyasztott eleség (Mysis, krill), naponta 2–3-szor keveset.',note:'Tengeri rózsa nem kell neki. A fogságban tenyésztett példány szívósabb. Rézalapú szerekre nagyon érzékeny.',src:['pmClown','maClown']},
@@ -2269,7 +2273,7 @@ const INVD={
 const invG=k=>INVD[k]&&INVD[k].g;
 const INV_BIG=k=>invG(k)==='rak'&&k!=='Mexikói törperák (CPO)';
 /* nagyobb, ragadozó vagy mindenevő halak: a garnélát (a felnőttet is) megehetik; a törperákot lenyelhetik */
-const FT_EATINV=['Aranyhal','Koi','Díszsügér','Vitorláshal','Diszkoszhal','Malawi-sügér','Gurámi','Törpesügér','harcoshal','Szumátrai díszmárna',/* v90 */'Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','Kakadu törpesügér','Agassizi törpesügér','Bolíviai pillangósügér','Kribensis',/* v95 */'Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér'];
+const FT_EATINV=['Aranyhal','Koi','Díszsügér','Vitorláshal','Diszkoszhal','Malawi-sügér',/* v100 */ 'Arany sügér (Malawi)','Demasoni (Malawi)','Zebra sügér (Malawi)','Gurámi','Törpesügér','harcoshal','Szumátrai díszmárna',/* v90 */'Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','Kakadu törpesügér','Agassizi törpesügér','Bolíviai pillangósügér','Kribensis',/* v95 */'Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér'];
 function invPair(a,b){const r=[],ga=invG(a),gb=invG(b);
   if(INV_BIG(a)&&b)r.push('a nagy rák megfoghatja: a rákot külön akváriumban tartsd');
   else if(INV_BIG(b))r.push('a nagy rák megfoghatja');
@@ -2288,7 +2292,7 @@ const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legal�
   /* v90 */ 'Mézgurámi':{l:54,n:4,nt:'inkább 6'},'Gyöngygurámi':{l:81},'Paradicsomhal':{l:72,n:3,nt:'egy hímre legalább 2 nőstény'},'Csókos gurámi (nagyra nő)':{l:304},'Kakadu törpesügér':{l:54,n:2,nt:'egy párnak; csoportnak nagyobb akvárium kell'},'Agassizi törpesügér':{l:54,n:2,nt:'egy párnak; csoportnak nagyobb akvárium kell'},'Bolíviai pillangósügér':{l:182},'Kribensis':{l:71,n:2,nt:'párban'},'Otocinclus':{l:41,n:6},'Algaevő márna (SAE)':{l:304,n:6,nt:'kisebb csapatban a gyengébbeket bántják'},'Törpe razbóra':{l:41,n:8},'Szúnyograzbóra':{l:41,n:8},'Hengeli razbóra':{l:54,n:8},
   /* v95 */ 'Kongólazac':{l:108},'Lángvörös pontylazac':{l:54,n:8},'Gyémántlazac':{l:68,n:6,nt:'inkább 8; kisebb csapatban csipkedheti más halak úszóit'},'Rózsás lazac':{l:81,n:8,nt:'inkább 10 vagy több'},'Ötöves díszmárna':{l:72,n:8},'Kolibrihal':{l:54,n:10},'Endler guppi':{l:41,n:3,nt:'egy hímre több nőstény'},'Vitorlás fogasponty':{l:104,n:3,nt:'egy hímre 2 nőstény'},'Kuli-kuli':{l:54,n:5,nt:'inkább 6'},'Üvegharcsa':{l:81,n:6},'Tűzfejű tarkasügér':{l:108,n:2,nt:'egy párnak'},'Zebrasávos sügér (agresszív)':{l:81,n:2,nt:'egy párnak, külön akváriumban'},'Szivárványsügér':{l:103},
   'Vitorláshal':{l:200},'Diszkoszhal':{l:255,n:5},'Gurámi':{l:54,lt:'legalább kb. 54 literes (a törpegurámi egy párjának)'},'Algaevő harcsa (ancistrus)':{l:54},'Razbóra':{l:54,n:8},'Törpesügér':{l:54,n:2,nt:'párban tartsd'},
-  'Malawi-sügér':{l:154},Koi:{pond:1,n:5},'Bohóchal':{l:110},'Zöld korallsügér':{n:6,nt:'egyedül stresszes'},
+  'Malawi-sügér':{l:154},/* v100 */ 'Arany sügér (Malawi)':{l:205},'Demasoni (Malawi)':{l:205},'Zebra sügér (Malawi)':{l:205},Koi:{pond:1,n:5},'Bohóchal':{l:110},'Zöld korallsügér':{n:6,nt:'egyedül stresszes'},
   harcoshal:{l:10,li:19}};
 /* v85: gerinctelenek akváriummérete/létszáma külön táblában (a FISHX csak halfajlapra mutat) */
 const INVX={'Neocaridina (red cherry és színváltozatai)':{l:38,n:10,nt:'hogy biztosan legyen hím és nőstény'},'Amanogarnéla':{l:38},'Floridai kék rák':{l:113},'Mexikói törperák (CPO)':{l:38}};
@@ -2297,7 +2301,7 @@ const FT={cold:['Aranyhal','Koi'],coldOk:['Aranyhal','Zebradánió','Koi','Parad
   /* v88: a forrás szerint megfélemlíti őket (Seriously Fish: M. sanctaefilomenae) */ scare:{'Vörösszemű pontylazac':['Gurámi','harcoshal','Törpesügér']},
   /* v88: félénk, apró faj – nagyobb (≥ 6 cm) halak mellé nem való (Seriously Fish: D. margaritatus) */ timid:['Gyöngydánió',/* v90: a forrás szerint félénk, nagyobb társ elveszi előle az eleséget */'Mézgurámi','Otocinclus','Törpe razbóra','Szúnyograzbóra'],
   /* v90: törpesügérek; a „strict” fajok más sügér mellé nem valók, az Apistogramma-fajok egymás mellé nem (Seriously Fish) */ dwarf:['Törpesügér','Kakadu törpesügér','Agassizi törpesügér','Bolíviai pillangósügér','Kribensis'],strictC:{'Törpesügér':'törpesügér','Bolíviai pillangósügér':'bolíviai pillangósügér'},apisto:['Kakadu törpesügér','Agassizi törpesügér'],
-  /* v90: hasonló testalkatú halakkal területvédő (Seriously Fish: M. opercularis, H. temminckii) */ shape:['Paradicsomhal','Csókos gurámi (nagyra nő)'],anab:['Gurámi','Mézgurámi','Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','harcoshal'],cichl:['Vitorláshal','Diszkoszhal','Malawi-sügér',/* v95 */'Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér'],
+  /* v90: hasonló testalkatú halakkal területvédő (Seriously Fish: M. opercularis, H. temminckii) */ shape:['Paradicsomhal','Csókos gurámi (nagyra nő)'],anab:['Gurámi','Mézgurámi','Gyöngygurámi','Paradicsomhal','Csókos gurámi (nagyra nő)','harcoshal'],cichl:['Vitorláshal','Diszkoszhal','Malawi-sügér',/* v100 */ 'Arany sügér (Malawi)','Demasoni (Malawi)','Zebra sügér (Malawi)',/* v95 */'Tűzfejű tarkasügér','Zebrasávos sügér (agresszív)','Szivárványsügér'],
   /* v95: kereszteződő fajpárok (Seriously Fish: P. wingei, P. velifera) */ hyb:[['Endler guppi','Guppi'],['Vitorlás fogasponty','Molli']],
   /* v95: a sokkal kisebb halakat megeheti (Seriously Fish: T. meeki) – „sokkal kisebb” = a testhossz harmadánál kisebb */ bigeat:['Tűzfejű tarkasügér'],
   /* v95: agresszív, fajakváriumba való; csak nagy, robusztus közép-amerikai sügér mellé (Seriously Fish: A. nigrofasciata) */ aggr:'Zebrasávos sügér (agresszív)',robustCA:['Tűzfejű tarkasügér'],doktor:['Palettás doktorhal','Sárga doktorhal']};
@@ -2329,8 +2333,9 @@ function fishPair(a,b){if(a===b)return[];const r=[];
   if(FT.timid.includes(b)&&!FT.timid.includes(a)&&fcm(a)>=6)r.push('félénk, apró hal: nagyobb társ mellé nem való');
   if((FT.eats[a]||[]).includes(b))r.push('megeheti');
   if((FT.eats[b]||[]).includes(a))r.push('megeheti őt');
-  if(a==='Malawi-sügér'&&b!=='Malawi-sügér')r.push('a Malawi-sügér békés halak mellé nem való');
-  else if(b==='Malawi-sügér'&&a!=='Malawi-sügér')r.push('agresszív: békés halak mellé nem való');
+  /* v100: a Malawi-tavi fajok egymással tarthatók (a fajlap szerint), mással nem */ {const MW=['Malawi-sügér','Arany sügér (Malawi)','Demasoni (Malawi)','Zebra sügér (Malawi)'];
+  if(MW.includes(a)&&!MW.includes(b))r.push('a Malawi-sügér békés halak mellé nem való');
+  else if(MW.includes(b)&&!MW.includes(a))r.push('agresszív: békés halak mellé nem való');}
   {const C=[...FT.cichl,...FT.dwarf];
   if(FT.strictC[a]&&C.includes(b))r.push('más sügér: a '+FT.strictC[a]+' mellé nem való');
   if(FT.strictC[b]&&C.includes(a))r.push('a '+FT.strictC[b]+' más sügér mellé nem való');}
@@ -2363,7 +2368,7 @@ function fishNoList(k){const all=[...Object.keys(FISH).filter(x=>!FISH[x].gen),'
 /* méret- és létszámfigyelmeztetés egy halcsoportra (a felvételi űrlap értékeiből is) */
 /* v70: hímek száma ott, ahol a forrás szerint számít (f: legalább hány nőstény jusson egy hímre) */
 const SEXK={harcoshal:{},Guppi:{f:2,t:'Guppinál egy hímre 2–3 nőstény jusson'},Platti:{f:2,t:'Plattinál egy hímre több nőstény jusson'},Molli:{f:3,t:'Mollinál egy hímre három nőstény jusson'},
-  'Malawi-sügér':{f:2,t:'Malawi-sügérnél egy hímre több nőstény jusson'},'Gurámi':{m:'A gurámihímek territoriálisak: két hímet csak nagyon nagy akváriumban tarts.'},
+  'Malawi-sügér':{f:2,t:'Malawi-sügérnél egy hímre több nőstény jusson'},/* v100 */ 'Arany sügér (Malawi)':{f:3,t:'Arany sügérnél egy hímre legalább három nőstény jusson'},'Demasoni (Malawi)':{f:2,t:'Demasoninál egy hímre több nőstény jusson'},'Zebra sügér (Malawi)':{f:3,t:'Zebra sügérnél egy hímre kb. három nőstény jusson'},'Gurámi':{m:'A gurámihímek territoriálisak: két hímet csak nagyon nagy akváriumban tarts.'},
   Mandarinhal:{m:'A mandarinhal-hímek hevesen verekednek: egy példányt vagy egy hím–nőstény párt tarts.'},'Xifó (kardfarkú hal)':{m:'Szűk helyen a xifóhímek sokat marakodnak a rangsorért: bőséges hely kell nekik.'}};
 const intOr=(v,d=null)=>{const n=typeof v==='number'?v:parseInt(String(v==null?'':v).trim(),10);return Number.isInteger(n)&&n>=0?n:d};
 function fishWarns(k,count,tankL,males){const X=FISHX[k]||INVX[k]||{},S2=SEXK[k],w=[],n=fname(k),c=intOr(count),m=intOr(males),L=typeof tankL==='number'?tankL:numHU(String(tankL||''));
@@ -2517,6 +2522,7 @@ Object.assign(SRC,{
  invFwsCub:['U.S. Fish and Wildlife Service: Procambarus cubensis – Ecological Risk Screening Summary','https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Procambarus-cubensis-crayfish.pdf'],
  invTsfCpo:['The Shrimp Farm: Dwarf Orange Crayfish (CPO) care','https://www.theshrimpfarm.com/posts/mexican-dwarf-crayfish/'],
  invTsfRam:['The Shrimp Farm: Ramshorn Snail Care Guide','https://www.theshrimpfarm.com/posts/ramshorn-snail-care/'],
+ /* v100 */ chewyBeardieSize:['Chewy: How Big Can a Bearded Dragon Get?','https://www.chewy.com/education/reptile-and-amphibian/bearded-dragon/how-big-can-a-bearded-dragon-get'],
  invChewyNer:['Chewy: Nerite Snail Care Guide','https://www.chewy.com/education/fish/general/nerite-snail-care-guide'],
  invAqueonSn:['Aqueon: Types of Aquarium Snails','https://aqueon.com/articles/types-of-aquarium-snails'],
  invChewyAss:['Chewy: Keeping Assassin Snails','https://www.chewy.com/education/fish/general/keeping-assassin-snails'],
@@ -2547,7 +2553,7 @@ Object.assign(GSRC,{
  sfRasb:['Seriously Fish: Trigonostigma heteromorpha (ékfoltos razbóra)',SF+'trigonostigma-heteromorpha'],sfAngel:['Seriously Fish: Pterophyllum scalare (vitorláshal)',SF+'pterophyllum-scalare/'],sfAnc:['Seriously Fish: Ancistrus (algaevő harcsa)',SF+'ancistrus-cf-cirrhosus/'],
  sfBoes:['Seriously Fish: Melanotaenia boesemani (Boeseman-szivárványhal)',SF+'melanotaenia-boesemani'],sfPraecox:['Seriously Fish: Melanotaenia praecox (törpe szivárványhal)',SF+'melanotaenia-praecox'],sfRam:['Seriously Fish: Mikrogeophagus ramirezi (pillangó törpesügér)',SF+'mikrogeophagus-ramirezi'],
  sfGourB:['Seriously Fish: Trichopodus trichopterus (kék gurámi)',SF+'trichopodus-trichopterus'],sfGourD:['Seriously Fish: Trichogaster lalius (törpegurámi)',SF+'trichogaster-lalius/'],sfDiscus:['Seriously Fish: Symphysodon aequifasciatus (diszkoszhal)',SF+'symphysodon-aequifasciatus/'],
- sfLab:['Seriously Fish: Labidochromis caeruleus (sárga mbuna)',SF+'labidochromis-caeruleus/'],sfZebra:['Seriously Fish: Pseudotropheus estherae (vörös zebrasügér)',SF+'pseudotropheus-estherae/'],
+ sfLab:['Seriously Fish: Labidochromis caeruleus (sárga mbuna)',SF+'labidochromis-caeruleus/'],/* v100 */ sfAuratus:['Seriously Fish: Melanochromis auratus (arany sügér)',SF+'melanochromis-auratus/'],sfDemasoni:['Seriously Fish: Chindongo demasoni (demasoni)',SF+'chindongo-demasoni/'],sfMZebra:['Seriously Fish: Maylandia zebra (zebra sügér)',SF+'maylandia-zebra/'],sfZebra:['Seriously Fish: Pseudotropheus estherae (vörös zebrasügér)',SF+'pseudotropheus-estherae/'],
  pmBetta:['PetMD: Betta Fish Care Sheet',PM+'betta-fish-care-sheet'],pmGold:['PetMD: Goldfish Care Sheet',PM+'goldfish-care-sheet'],pmKoi:['PetMD: Koi Fish Care Sheet',PM+'koi-fish-care-sheet'],pmGuppy:['PetMD: Guppy Fish Care Sheet',PM+'guppy-fish-care-sheet'],
  pmMolly:['PetMD: Molly Fish Care Sheet',PM+'molly-fish-care-sheet'],pmBarb:['PetMD: Barb Fish Care Sheet',PM+'barb-fish-care-sheet'],pmClown:['PetMD: Clownfish Care Sheet',PM+'clownfish-care-sheet'],
  rspcaFishE:['RSPCA: Choosing an Aquarium for Pet Fish',RS+'environment'],rspcaFishD:['RSPCA: What To Feed Your Fish',RS+'diet'],rspcaFishH:['RSPCA: Pet Fish Health',RS+'health'],
@@ -3276,7 +3282,11 @@ function vProfile(){const p=S.pets.find(x=>x.id===profId);if(!p){tab='pets';retu
   return`<button class="btn text back" data-act="tab" data-tab="pets">‹ Állataim</button>${heroHtml(p)}
   ${cur&&cur.id===p.id?'<p class="sub" style="margin-top:12px">Most őt nézed. A Főoldalon, az Életúton, a Gondozásban és az Egészségben is az ő adatait látod.</p>':`<p style="margin-top:14px"><button class="btn" data-act="petUse" data-id="${p.id}">Ezt az állatot nézem</button></p>`}
   ${isFishPet(p)?`<p><button class="btn ghost" data-act="fishAdd" data-id="${p.id}">Halfaj hozzáadása ehhez az akváriumhoz</button></p>`:''}
-  ${morphNote(p)}<p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
+  ${adultNote(p)}${morphNote(p)}<p><button class="btn ghost" data-act="profAi" data-id="${p.id}">Kérdezd a Tanácsadót</button></p>`}
+/* v100 (tesztelői javaslat, #44): felnőttkori méret tájékoztatásként – figyelmeztetés nélkül (a források és az egyedek szórnak). Forrás: SRC.chewyBeardieSize */
+const ADULT_SIZE={agama:{t:'kb. 45–60 cm (orrtól a farok végéig), 300–550 g',src:'chewyBeardieSize'}};
+function adultNote(p){const a=ADULT_SIZE[p.species];if(!a)return'';
+  return`<div class="card" style="margin:14px 0" id="adultNote"><b>Felnőttkori méret (tájékoztató)</b><p style="margin:6px 0 0">A felnőtt szakállas agáma általában ${a.t}. A hím többnyire nagyobb. Egyedenként eltérhet.</p><p class="sub" style="margin:8px 0 0">Forrás: <a href="${esc(SRC[a.src][1])}" target="_blank" rel="noopener noreferrer">${esc(SRC[a.src][0])}</a></p></div>`}
 /* v92: morphhoz kötött tudnivaló (szakállas agáma) – forrás: MorphMarket közösségi összesítő (tenyésztők), lásd SRC.mmIssues */
 const MORPH_NOTE={agama:{Silkback:'A silkback bőre pikkelyek nélkül sérülékenyebb. A bőr krémezése, olajozása tenyésztők között vitatott: túlzásba víve többet árthat, mint használ. Bőrprobléma esetén egzotikus állatorvoshoz fordulj.',Translucent:'Egyes translucent vonalakban remegés, görcsroham és más idegrendszeri tünet fordult elő, főleg szoros beltenyésztés mellett. Vásárláskor kérdezz rá a származásra.'}};
 function morphNote(p){const N=MORPH_NOTE[p.species];if(!N)return'';const all=[p.breed,...(p.morphs||[])].filter(m=>N[m]);if(!all.length)return'';
@@ -3516,7 +3526,81 @@ const VQ_FROM=[['tenyeszto','tenyésztő'],['menhely','menhely, állatvédő'],[
 const VQ_SYM=[['etv_le','csökkent étvágy'],['etv_fel','megnőtt étvágy'],['ivas','megváltozott ivás'],['hany','hányás'],['hasm','hasmenés'],['nincs_sz','nincs széklet'],['fogy','fogyás'],['hiz','hízás'],['kohog','köhögés, tüsszögés'],['legz','nehézlégzés'],['bagy','bágyadtság'],['sant','sántítás'],['bor','bőr-, szőr-, toll- vagy pikkelyelváltozás'],['szem','szem- vagy orrfolyás'],['visel','viselkedésváltozás']];
 const vqFix=o=>{if(!o||typeof o!=='object'||Array.isArray(o))return null;const r={};if(VQ_FROM.some(x=>x[0]===o.from))r.from=o.from;if(dateOk(o.since)&&o.since<=iso(today()))r.since=o.since;
   ['supp','hist'].forEach(k=>{const v=qClean(o[k]).replace(/\n+/g,' ').slice(0,VQ_TXT);if(v)r[k]=v});if(Array.isArray(o.sym)){const y=VQ_SYM.map(x=>x[0]).filter(k=>o.sym.includes(k));if(y.length)r.sym=y}
+  {const m=vqFixM(o.m);if(m)r.m=m} /* v100: fajcsoport-modul */
   return Object.keys(r).length?r:null};
+/* v100 (tesztelői javaslat, #40): fajcsoport-modulok az állatorvosi kérdőívhez – a tartási körülmények.
+   Hüllőknél egy tesztelő hüllő-egészségügyi sablonja alapján, saját megfogalmazásban. A kérdőív kérdez, nem értékel.
+   Csak listaérték, ellenőrzött tartományú szám vagy múltbeli dátum – szabad szöveg nincs. Ugyanúgy CSAK ezen az eszközön ('petvia.vq' .m mező). */
+const VQ_YN=[['igen','igen'],['nem','nem'],['nt','nem tudom']];
+const VQ_F={
+  tH:['A terrárium hossza','n',[5,500,'cm']],tSz:['A terrárium szélessége','n',[5,500,'cm']],tM:['A terrárium magassága','n',[5,500,'cm']],
+  heat:['Fűtés','s',[['lampa','hőlámpa, sütkérező izzó'],['lap','fűtőlap, fűtőszőnyeg'],['kabel','fűtőkábel'],['keramia','kerámia hősugárzó'],['tobb','többféle'],['nincs','nincs fűtés']]],
+  tHot:['Meleg pont, napozóhely','n',[10,60,'°C']],tCool:['Hűvös oldal nappal','n',[5,45,'°C']],tDay:['Hőmérséklet nappal','n',[5,45,'°C']],tNight:['Hőmérséklet éjjel','n',[5,45,'°C']],
+  thermo:['Van hőmérő a terráriumban?','y'],hum:['Páratartalom','n',[0,100,'%']],hygro:['Van páramérő?','y'],
+  uvb:['UVB-fényforrás','s',[['cso','T5 vagy T8 fénycső'],['mvb','higanygőzlámpa (UVB-t is adó)'],['kompakt','kompakt UVB-izzó'],['nincs','nincs'],['nt','nem tudom']]],
+  uvbD:['Az UVB-fényforrás utolsó cseréje','d'],light:['Világítás naponta','n',[0,24,'óra']],
+  sub:['Aljzat','s',[['papir','papír, papírtörlő'],['csempe','csempe, kőlap'],['szonyeg','terráriumszőnyeg'],['homok','homok, homokkeverék'],['talaj','föld, talajkeverék'],['koko','kókuszrost'],['kereg','fakéreg, mulcs'],['egyeb','egyéb']]],
+  multi:['Több állat él egy terráriumban?','y'],outside:['Tölt időt a terráriumon kívül?','y'],
+  origin:['Származás','s',[['tenyesztett','fogságban tenyésztett'],['befogott','vadon befogott'],['nt','nem tudom']]],
+  feed:['Etetés','s',[['napi','naponta'],['2nap','2–3 naponta'],['het','hetente 1–2-szer'],['ritk','ritkábban']]],
+  calc:['Kap kalcium- vagy vitaminport?','y'],gut:['A rovarokat etetés előtt feltöltöd (gut loading)?','y'],
+  bath:['Fürdetés, áztatás','s',[['nem','nem szokott'],['gyak','hetente többször'],['het','hetente'],['ritk','ritkábban']]],
+  shedD:['Utolsó vedlés','d'],shedOk:['Volt vedlési probléma?','y'],egg:['Rakott már tojást?','y'],parTest:['Volt bélparazita-vizsgálat?','y'],
+  stool:['Székletürítés','s',[['napi','naponta'],['tobbnap','néhány naponta'],['het','hetente vagy ritkábban'],['nt','nem tudom']]],
+  wL:['A víz mennyisége','n',[1,10000,'liter']],filt:['Van szűrő?','y'],wHeat:['Van vízmelegítő?','y'],wT:['A víz hőmérséklete','n',[0,40,'°C']],
+  wChg:['Vízcsere','s',[['het','hetente részleges'],['2het','2 hetente részleges'],['ritk','ritkábban'],['teljes','teljes vízcsere']]],wTest:['Méred a vízminőséget?','y'],
+  aqD:['Mióta üzemel az akvárium?','d'],newFish:['Került új állat az akváriumba az elmúlt hónapban?','y'],
+  fdFish:['Fő eleség','s',[['lemez','lemezes'],['granul','granulátum'],['fagy','fagyasztott'],['elo','élő eleség'],['vegyes','vegyes']]],
+  drink:['Itatás','s',[['itato','itatótál'],['paras','párásítás'],['mindketto','mindkettő'],['nincs','egyik sem']]],
+  home:['Tartás','s',[['lakas','lakásban'],['kert','lakásban és kertben'],['kint','főleg kint']]],move:['Mozgás, séta, játék naponta','n',[0,1440,'perc']],
+  fdPet:['Fő eleség','s',[['szaraz','száraz táp'],['nedves','nedves táp'],['vegyes','vegyes'],['hazi','házi koszt'],['nyers','nyers etetés (BARF)']]],
+  others:['Van más állat a háztartásban?','y'],abroad:['Járt külföldön az elmúlt évben?','y'],
+  cH:['A ketrec, kifutó hossza','n',[10,1000,'cm']],cSz:['A ketrec, kifutó szélessége','n',[10,1000,'cm']],cM:['A ketrec, kalitka magassága','n',[10,500,'cm']],
+  free:['Szabad mozgás a ketrecen kívül naponta','n',[0,24,'óra']],fly:['Szabad repülés naponta','n',[0,24,'óra']],
+  bed:['Alom','s',[['forgacs','faforgács'],['papir','papíralom'],['kender','kender, len'],['szena','széna, szalma'],['textil','textil'],['egyeb','egyéb']]],
+  hay:['Mindig van előtte széna?','y'],mate:['Van társa?','y'],chew:['Van rágnivalója, fogkoptatója?','y'],
+  fdSmall:['Fő eleség','s',[['tap','táp, pellet'],['mag','magkeverék'],['friss','friss zöld, zöldség'],['vegyes','vegyes']]],
+  fdBird:['Fő eleség','s',[['mag','magkeverék'],['pellet','pellet'],['vegyes','vegyes'],['friss','sok friss zöld, gyümölcs']]],
+  uvl:['Kap UV-fényt (napfény vagy madárlámpa)?','y'],grit:['Van szépiacsont, ásványi kő?','y']};
+const VQ_TERRA=['tH','tSz','tM'];
+const VQ_MOD={
+  kmg:{n:'Tartás és életmód',f:['home','move','fdPet','others','abroad']},
+  kis:{n:'Tartás és életmód',f:['cH','cSz','bed','free','fdSmall','hay','chew','mate']},
+  madar:{n:'Tartás és életmód',f:['cH','cSz','cM','fly','fdBird','uvl','grit','mate']},
+  hullo:{n:'Tartási körülmények (terrárium)',f:[...VQ_TERRA,'heat','tHot','tCool','tNight','thermo','hum','hygro','uvb','uvbD','light','sub','multi','outside','origin','feed','calc','gut','bath','shedD','shedOk','egg','parTest','stool']},
+  hulloV:{n:'Tartási körülmények (terrárium, víz)',f:[...VQ_TERRA,'heat','tHot','tNight','thermo','uvb','uvbD','light','wL','filt','wHeat','wT','wChg','wTest','multi','origin','feed','calc','egg','parTest','stool']},
+  ket:{n:'Tartási körülmények (terrárium)',f:[...VQ_TERRA,'heat','tDay','tNight','thermo','hum','hygro','uvb','light','sub','drink','multi','origin','feed','calc','gut']},
+  ketV:{n:'Tartási körülmények (víz)',f:['wL','filt','wT','wChg','wTest','light','multi','origin','feed']},
+  hal:{n:'Az akvárium',f:['wL','aqD','filt','wHeat','wT','wChg','wTest','light','fdFish','feed','newFish']},
+  ger:{n:'Tartási körülmények (terrárium)',f:[...VQ_TERRA,'tDay','tNight','thermo','hum','hygro','sub','drink','feed','shedD','shedOk','origin']}};
+const VQ_HAY=new Set(['nyul','tengerimalac','csincsilla','degu']);
+function vqMod(p){const g=grp(p),k=kitOf(p);
+  if(g==='emlos')return['kutya','macska','goreny'].includes(p.species)?'kmg':'kis';
+  if(g==='madar')return'madar';if(g==='hal')return'hal';if(g==='gerinctelen')return'ger';
+  if(g==='hullo')return k==='viziteknos'?'hulloV':'hullo';if(g==='keteltu')return k==='vizi'?'ketV':'ket';return null}
+/* a modul mezői az adott állatra (hím vagy ivartalan állatnál tojásrakás nincs; széna csak a szénaevőknél) */
+const vqKeys=p=>{const m=VQ_MOD[vqMod(p)];return m?m.f.filter(k=>!(k==='egg'&&p.sex==='him')&&!(k==='hay'&&!VQ_HAY.has(p.species))):[]};
+/* egy válasz ellenőrzése: csak a mezőnek megfelelő listaérték, tartományon belüli szám vagy nem jövőbeli dátum */
+function vqVal(k,v){const F=VQ_F[k];if(!F||v==null||v==='')return null;
+  if(F[1]==='s')return F[2].some(o=>o[0]===v)?v:null;if(F[1]==='y')return VQ_YN.some(o=>o[0]===v)?v:null;
+  if(F[1]==='d')return dateOk(v)&&v<=iso(today())?v:null;
+  if(F[1]==='n'){const n=typeof v==='number'?v:numHU(String(v).slice(0,12));if(!Number.isFinite(n))return null;const r=Math.round(n*10)/10;return r>=F[2][0]&&r<=F[2][1]?r:null}return null}
+function vqFixM(o){if(!o||typeof o!=='object'||Array.isArray(o))return null;const r={};Object.keys(VQ_F).forEach(k=>{if(Object.prototype.hasOwnProperty.call(o,k)){const v=vqVal(k,o[k]);if(v!=null)r[k]=v}});return Object.keys(r).length?r:null}
+/* előtöltés az app már rögzített adataiból (terráriumnapló, víznapló, akváriumméret) – csak üres mezőbe */
+function vqPre(p){const o={},T=recs(p,'terra'),d=T.find(e=>(e.tod||'d')==='d'),n=T.find(e=>e.tod==='n'),W=recs(p,'water').find(e=>e.temp!=null);
+  if(d){if(d.hot!=null)o.tHot=d.hot;if(d.cool!=null){o.tCool=d.cool;o.tDay=d.cool}if(d.hum!=null)o.hum=d.hum;if(d.water!=null)o.wT=d.water}
+  if(n){const v=n.cool!=null?n.cool:n.hot;if(v!=null)o.tNight=v}if(W&&o.wT==null)o.wT=W.temp;
+  const L=typeof p.tankL==='number'?p.tankL:numHU(String(p.tankL||''));if(Number.isFinite(L)&&L>0)o.wL=L;return vqFixM(o)||{}}
+const vqNum=v=>String(v).replace('.',',');
+function vqTxt(k,v){const F=VQ_F[k];if(!F)return'';if(F[1]==='s')return(F[2].find(o=>o[0]===v)||[])[1]||'';if(F[1]==='y')return(VQ_YN.find(o=>o[0]===v)||[])[1]||'';
+  if(F[1]==='d')return fmtDate(D(v));if(F[1]==='n')return`${vqNum(v)} ${F[2][2]}`;return''}
+function vqModForm(p,m){const id=vqMod(p),keys=vqKeys(p);if(!keys.length)return'';const pre=vqPre(p),val=k=>m[k]!=null?m[k]:pre[k],anyPre=keys.some(k=>m[k]==null&&pre[k]!=null);
+  const fld=k=>{const F=VQ_F[k],v=val(k),lab=F[1]==='n'?`${F[0]} (${F[2][2]})`:F[0];
+    if(F[1]==='n')return`<label class="f"><span>${lab}</span><input id="vqm_${k}" class="vqM" data-k="${k}" inputmode="decimal" maxlength="8" value="${v!=null?esc(vqNum(v)):''}"></label>`;
+    if(F[1]==='d')return`<label class="f"><span>${lab}</span><input type="date" id="vqm_${k}" class="vqM" data-k="${k}" max="${iso(today())}" value="${v!=null?esc(v):''}"></label>`;
+    const O=F[1]==='y'?VQ_YN:F[2];return`<label class="f"><span>${lab}</span><select id="vqm_${k}" class="vqM" data-k="${k}"><option value="">nincs megadva</option>${O.map(([a,b])=>`<option value="${a}"${v===a?' selected':''}>${b}</option>`).join('')}</select></label>`};
+  return`<div class="f" id="vqMod" data-mod="${id}"><span><b>${VQ_MOD[id].n}</b></span>${anyPre?'<p class="sub">Ahol az appban már van mérésed vagy adatod, azt előre beírtuk; átírhatod.</p>':''}${keys.map(fld).join('')}</div>`}
+const vqModRead=()=>{const o={};document.querySelectorAll('#sheet .vqM').forEach(e=>{if(e.value!=='')o[e.dataset.k]=e.value});return o};
 const vqAll=()=>{try{const o=JSON.parse(localStorage.getItem(VQ_LS)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}};
 const vqGet=id=>vqFix(vqAll()[id])||{};
 function vqSet(id,o){const a=vqAll(),live=new Set(S.pets.map(x=>x.id)),out={};Object.keys(a).forEach(k=>{if(live.has(k)&&k!==id){const v=vqFix(a[k]);if(v)out[k]=v}});const v=vqFix(o);if(v&&live.has(id))out[id]=v;
@@ -3533,6 +3617,7 @@ function vqForm(p){const v=vqGet(p.id),on=Object.keys(v).length>0,since=v.since|
   ${fd?`<p class="sub">Étrend: ${esc(fd)}</p>`:''}
   <label class="f"><span>Kiegészítők (vitamin, kalcium stb.)</span><input id="vqSupp" maxlength="${VQ_TXT}" value="${esc(v.supp||'')}"></label>
   <label class="f"><span>Korábbi betegség, műtét</span><input id="vqHist" maxlength="${VQ_TXT}" value="${esc(v.hist||'')}"></label>
+  ${vqModForm(p,v.m||{})}
   <div class="f"><span>Mit tapasztaltál mostanában?</span>${VQ_SYM.map(([k,t])=>`<label class="ck"><input type="checkbox" class="vqSym" value="${k}"${(v.sym||[]).includes(k)?' checked':''} style="min-height:0"><span>${t}</span></label>`).join('')}</div>
   <p class="sub">A válaszokat az app csak ezen a telefonon őrzi meg a következő vizitig: a fiókmentésbe és a Tanácsadóhoz nem kerülnek. Telefoncserénél, az app vagy a böngészőadatok törlésekor elvesznek.</p>
   <button class="btn text small" data-act="vqDel">Válaszok törlése</button></details>`}
@@ -3575,11 +3660,13 @@ function vpHtml(p,per,secs,q,x={}){
   const vq=x.vq,lc=lenSp(p)&&recs(p,'w').find(e=>e.cm>0),vqRows=vq?[['Honnan van',(VQ_FROM.find(f=>f[0]===vq.from)||[])[1]],['Mióta van a gazdinál',vq.since&&fd(vq.since)],
     [lenLab(p),lc&&`${cmTxt(lc.cm)} (${fd(lc.date)})`],['Étrend',esc(vqFood(p))],['Kiegészítők',esc(vq.supp||'')],['Korábbi betegség, műtét',esc(vq.hist||'')],
     ['Tapasztalt tünetek',(vq.sym||[]).map(k=>(VQ_SYM.find(f=>f[0]===k)||[])[1]).filter(Boolean).join(', ')||'nincs bejelölve']].filter(r=>r[1]):null;
+  const vqMRows=vq&&vq.m?vqKeys(p).filter(k=>vq.m[k]!=null).map(k=>[esc(VQ_F[k][0]),esc(vqTxt(k,vq.m[k]))]).filter(r=>r[1]):null,vqMR=vqMRows&&vqMRows.length?vqMRows:null;
   const perTxt=+per?`az utolsó ${per} hónap (${fmtDate(D(from))} – ${fmtDate(t)})`:'az összes rögzített adat';
   return`<div class="ph"><img src="img/paw-144.webp" alt="" width="40" height="40"><div><h1>Állatorvosi összesítő</h1><div class="pm">Petavira · készült: ${fmtDate(t)} · időszak: ${perTxt}</div></div></div>
   <p class="pe">Tájékoztató összesítő, nem helyettesíti az oltási könyvet és a kisállatútlevelet.</p>
   <h2>Az állat adatai</h2><table class="kv"><tbody>${kv.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>
   ${secs.map(k=>`<section><h2>${vpName(p,k)}</h2>${sec[k]()}</section>`).join('')}
+  ${vqMR?`<section><h2>${VQ_MOD[vqMod(p)].n}</h2><table class="kv"><tbody>${vqMR.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p class="pe">A gazdi adatai (tájékoztató, a kérdőív nem értékel).</p></section>`:''}
   ${vqRows?`<section><h2>Állatorvosi kérdőív</h2><table class="kv"><tbody>${vqRows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><p class="pe">A kérdőívet a gazdi töltötte ki.</p></section>`:''}
   ${q?`<section><h2>Kérdéseim az állatorvoshoz</h2><div class="pq">${esc(q)}</div></section>`:''}
   <p class="pf">Az adatokat a gazdi rögzítette. A Petavira nem helyettesíti az állatorvosi vizsgálatot.</p>`}
@@ -4892,6 +4979,7 @@ const BREED_Q_MIN=13,BREED_Q_MAX=30;
 const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* v90 (tesztelői javaslat): keresőszavak – más néven ismert fajok/színváltozatok; csak a lista szűrésére, nem mentődik */
 const BREED_KW={'Páncélosharcsa':'bronz kékpajzsos aeneus','Gurámi':'kék gurámi törpegurámi kobalt gurámi arany gurámi foltos gurámi trichopterus','Törpesügér':'pillangó törpesügér ramirezi','Algaevő márna (SAE)':'sae siami algaevő','Otocinclus':'oto törpe algaevő harcsa','Gyöngydánió':'galaxy razbóra','Csókos gurámi (nagyra nő)':'csókoló gurámi',
+  /* v100 */ 'Arany sügér (Malawi)':'auratus melanochromis mbuna malawi aranysügér','Demasoni (Malawi)':'demasoni chindongo pseudotropheus mbuna malawi','Zebra sügér (Malawi)':'maylandia metriaclima zebra mbuna malawi zebrasügér',
   /* v95 */ 'Rózsás lazac':'rozsdalazac rózsalazac rosaceus bentosi rosy tetra','Kolibrihal':'white cloud albonubes felhőhegyi','Kongólazac':'kongó tetra interruptus','Lángvörös pontylazac':'flammeus','Gyémántlazac':'diamond tetra pittieri','Ötöves díszmárna':'pentazona hexazona','Endler guppi':'endler wingei','Vitorlás fogasponty':'velifera vitorlás molli molly','Kuli-kuli':'kuhli csík pangio','Üvegharcsa':'kryptopterus üveg harcsa','Tűzfejű tarkasügér':'meeki firemouth','Zebrasávos sügér (agresszív)':'konvikt convict nigrofasciata','Szivárványsügér':'rainbow cichlid multispinosa'};
 function breedHits(list,q){const f=fold(q.trim());return f?list.filter(b=>fold(b+' '+(BREED_KW[b]||'')).includes(f)):list}
 function breedShown(list,q,cur){const h=breedHits(list,q);return cur&&cur!=='mix'&&list.includes(cur)&&!h.includes(cur)?[cur,...h]:h}
@@ -5409,10 +5497,10 @@ const ACT={
     /* v99: azonosítók – csak érvényes formában mentődnek; hibásnál nincs összesítő */ const ids={};
     for(const k of Object.keys(ID_RE)){const el=$('#vpId_'+k),v=idNorm(k,el?el.value:'');if(!v)continue;if(!ID_RE[k].test(v))return showErr('#hErr',`${ID_LAB[k]}: ${ID_HINT[k]}.`);ids[k]=v}
     const had=JSON.stringify(p.ids||{});if(Object.keys(ids).length)p.ids=ids;else delete p.ids;if(JSON.stringify(p.ids||{})!==had)save();
-    const box=$('#vqBox'),vq=box&&box.open?vqFix({from:$('#vqFrom').value,since:$('#vqSince').value,supp:$('#vqSupp').value,hist:$('#vqHist').value,sym:[...document.querySelectorAll('#sheet .vqSym:checked')].map(e=>e.value)})||{}:null;
+    const box=$('#vqBox'),vq=box&&box.open?vqFix({from:$('#vqFrom').value,since:$('#vqSince').value,supp:$('#vqSupp').value,hist:$('#vqHist').value,sym:[...document.querySelectorAll('#sheet .vqSym:checked')].map(e=>e.value),m:vqModRead()})||{}:null;
     if(vq)vqSet(p.id,vq);const showIds=($('#vpIds')||{}).checked&&p.ids?p.ids:null;
     closeSheet();vpPrint(vpHtml(p,per,vpSecs(p).filter(k=>on.has(k)),q,{ids:showIds,vq}),p)},
-  vqDel(){const p=pet();if(!p)return;vqDrop(p.id);['#vqFrom','#vqSupp','#vqHist'].forEach(s=>{const e=$(s);if(e)e.value=''});const e=$('#vqSince');if(e)e.value=vqSince(p);document.querySelectorAll('#sheet .vqSym').forEach(c=>c.checked=false);toast('A kérdőív válaszai törölve erről a telefonról')},
+  vqDel(){const p=pet();if(!p)return;vqDrop(p.id);['#vqFrom','#vqSupp','#vqHist'].forEach(s=>{const e=$(s);if(e)e.value=''});const e=$('#vqSince');if(e)e.value=vqSince(p);document.querySelectorAll('#sheet .vqSym').forEach(c=>c.checked=false);document.querySelectorAll('#sheet .vqM').forEach(c=>c.value='');toast('A kérdőív válaszai törölve erről a telefonról')},
   wNew(){wSheet()},symNew(){symSheet()},parNew(el){parSheet(el.dataset.t)},
   terraNew(){terraSheet()},
   terraSave(){const p=pet(),d=$('#hDate').value,tod=(document.querySelector('[name=trTod]:checked')||{}).value==='n'?'n':'d',e={id:newId(),petId:p.id,kind:'terra',date:d,tod};let n=0;
