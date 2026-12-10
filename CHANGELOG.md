@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Kérdőív fajcsoportonként, agáma felnőttméret, Malawi-sügérek (2026. dec. 10.)
+- **12-10 – v100:** az állatorvosi kérdőív fajcsoportonként kiegészül a tartási körülményekkel (kutya, macska, görény; nyúl és rágcsálók; madarak; hüllők – terrárium, hő, UVB, aljzat, vedlés, tojás, származás –; vízi teknős; kétéltűek; akvárium; terráriumi gerinctelenek). Csak listaérték, szám vagy dátum; a terrárium- és víznaplóból előtöltve; a válaszok továbbra is csak az eszközön maradnak. A szakállas agáma profilján tájékoztató a felnőttkori méretről (forrás: Chewy), figyelmeztetés nélkül. Három új Malawi-tavi sügér fajlappal: arany sügér, demasoni, zebra sügér (Seriously Fish). Tesztelői javaslat.
+
 ### Egészségkártya és állatorvosi kérdőív (2026. dec. 9.)
 - **12-09 – v99:** az Állatorvosi összesítő (PDF) nem kötelező azonosítókat kap (mikrochipszám, útlevélszám, oltási könyv száma – formátum-ellenőrzéssel, a profilban megmaradnak, választható, hogy rákerüljenek-e), és egy alap állatorvosi kérdőívet minden fajnak (honnan és mióta van, étrend, kiegészítők, korábbi betegség, tüneti ellenőrzőlista; az app adataiból előtöltve). A kérdőív válaszai csak az eszközön maradnak (fiókmentésbe, felhőbe, Tanácsadóhoz nem kerülnek). Felirat: tájékoztató összesítő, nem helyettesíti az oltási könyvet és a kisállatútlevelet. Tesztelői javaslat.
 
