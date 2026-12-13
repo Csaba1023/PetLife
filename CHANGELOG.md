@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Adatkezelési tájékoztató frissítése (2026. dec. 13.)
+- **12-13 – v102:** az adatkezelési tájékoztató kiegészül: a nem kötelező azonosítók (mikrochip-, útlevél-, oltásikönyv-szám) a fiókmentésben; az Android-app ellenőrzése (Google Play Integrity) mint adatkezelés és adatfeldolgozó; nem kérünk helyadatot, kamerát, mikrofont; a Google Térkép-keresés; új „A tájékoztató változásai” pont, hatály: 2026. dec. 13.
+
 ### Szakállas agáma: pontosabb hőmérséklet, vitamin, UVB, aljzat (2026. dec. 13.)
 - **12-13 – v101:** a szakállas agáma célértékei az RSPCA szerint: sütkérezőhely 38–42 °C (eddig a felület 40–46 °C), hűvös oldal 22–26 °C (eddig 22–29 °C); ha nem napozik, ellenőrizni, nem túl meleg-e. Az élő eleség kalcium- és multivitaminporral (a gyártó utasítása szerint, állatorvossal egyeztetve). UVB: nagy teljesítményű fénycső, nem kompakt izzó, a terrárium hosszának legfeljebb a feléig; a termékajánlóból kikerültek az agámánál a kompakt UV-lámpás tételek, az aljzatokhoz bekerült az Arcadia EarthMix Arid. Tesztelői javaslat.
 
