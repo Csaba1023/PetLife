@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Szakállas agáma: pontosabb hőmérséklet, vitamin, UVB, aljzat (2026. dec. 13.)
+- **12-13 – v101:** a szakállas agáma célértékei az RSPCA szerint: sütkérezőhely 38–42 °C (eddig a felület 40–46 °C), hűvös oldal 22–26 °C (eddig 22–29 °C); ha nem napozik, ellenőrizni, nem túl meleg-e. Az élő eleség kalcium- és multivitaminporral (a gyártó utasítása szerint, állatorvossal egyeztetve). UVB: nagy teljesítményű fénycső, nem kompakt izzó, a terrárium hosszának legfeljebb a feléig; a termékajánlóból kikerültek az agámánál a kompakt UV-lámpás tételek, az aljzatokhoz bekerült az Arcadia EarthMix Arid. Tesztelői javaslat.
+
 ### Kérdőív fajcsoportonként, agáma felnőttméret, Malawi-sügérek (2026. dec. 10.)
 - **12-10 – v100:** az állatorvosi kérdőív fajcsoportonként kiegészül a tartási körülményekkel (kutya, macska, görény; nyúl és rágcsálók; madarak; hüllők – terrárium, hő, UVB, aljzat, vedlés, tojás, származás –; vízi teknős; kétéltűek; akvárium; terráriumi gerinctelenek). Csak listaérték, szám vagy dátum; a terrárium- és víznaplóból előtöltve; a válaszok továbbra is csak az eszközön maradnak. A szakállas agáma profilján tájékoztató a felnőttkori méretről (forrás: Chewy), figyelmeztetés nélkül. Három új Malawi-tavi sügér fajlappal: arany sügér, demasoni, zebra sügér (Seriously Fish). Tesztelői javaslat.
 
