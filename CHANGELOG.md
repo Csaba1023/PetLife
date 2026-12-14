@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Szakállas agáma: források (2026. dec. 14.)
+- **12-14 – v104:** az agámánál a ReptiFiles és a Merck kikerül a forrásokból (tesztelői javaslat); a szöveg az RSPCA-hoz igazítva: UV-index a sütkérezőhelyen kb. 3–5; fiatal kétszer, növendék és felnőtt naponta egyszer etetve, felnőttnél kb. 40% élő eleség és 60% zöld; az ürüléket azonnal, a terráriumot havonta tisztítsd.
+
 ### Saját azonosítókód, külön T5 és T8 UVB-cső (2026. dec. 14.)
 - **12-14 – v103:** új, nem kötelező „Saját azonosítókód” mező az azonosítók között (betű, szám, / és -, legfeljebb 20 karakter, pl. tenyésztői jelölés); a fiókmentésbe kerül, a Tanácsadóhoz nem. Az állatorvosi kérdőív UVB-kérdésében a T5 (nagy teljesítményű) és a T8 fénycső külön választható (a régi összevont érték üresre áll). Agáma: a sütkérezőhely 38–42 °C-a a felület hőmérséklete, infrahőmérővel mérve; az UVB-útmutatóban a T8 és a T5 HO különbsége. Adatkezelési tájékoztató: saját azonosítókód, Supabase Pte. Ltd.; hatály: 2026. dec. 14. Tesztelői javaslat alapján.
 
