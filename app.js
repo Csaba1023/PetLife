@@ -1150,9 +1150,9 @@ Object.assign(HOME,{
   ['Aljzat','Jó vízelvezetésű, földszerű aljzat való neki, legalább 10 cm vastagon, hogy áshasson. Fél éves kor alatt és karanténban papírtörlőt használj.','Exo Terra, Zoo Med'],
   ['Víz és tisztaság','Sekély tálban mindig legyen friss víz; a tálat hetente fertőtlenítsd. Az ürüléket naponta szedd ki.']],
  agama:[['Terrárium','Egy felnőtt agámának legalább 120 × 60 × 60 cm-es terrárium kell; a nagyobb jobb.','Exo Terra, Trixie'],
-  ['Hőmérséklet','A sütkérezőhelyen 38–42 °C, a hűvös oldalon 22–26 °C legyen; éjszaka ne hűljön 20 °C alá. Ha az agáma nem napozik, és a hűvös oldalon marad, nézd meg, nem túl meleg-e a sütkérezőhely. A háta legalább 25–30 cm-re legyen a sütkérező (hő)lámpától. '+LZ_THERMO,'Exo Terra, Zoo Med'],
+  ['Hőmérséklet','A sütkérezőhelyen 38–42 °C (a sütkérező felület hőmérséklete; infrahőmérővel mérd), a hűvös oldalon 22–26 °C legyen; éjszaka ne hűljön 20 °C alá. Ha az agáma nem napozik, és a hűvös oldalon marad, nézd meg, nem túl meleg-e a sütkérezőhely. A háta legalább 25–30 cm-re legyen a sütkérező (hő)lámpától. '+LZ_THERMO,'Exo Terra, Zoo Med'],
   ['Páratartalom','Száraz levegőt igényel: 30–40%, legfeljebb 60%. A tartósan magasabb pára megbetegíti.'],
-  ['UVB-fény','Erős, nagy teljesítményű (10–12%-os) UVB-fénycső kell, nem kompakt izzó; a hossza a terráriumnak legfeljebb a fele legyen, és napi 12 órát világítson; a sütkérezőhelyen az UV-index kb. 3–6 legyen, az árnyékban nulla. Hogy ez milyen távolságból jön ki, az a cső típusától, a reflektortól és attól függ, hogy rácson át világít-e (a rács az UVB egy részét elnyeli): a gyártó távolságtáblázatából indulj ki, és UV-index-mérővel ellenőrizd a sütkérezőhelyen. '+LZ_UVB_CHG,'Arcadia, Zoo Med, Exo Terra'],
+  ['UVB-fény','Erős, nagy teljesítményű (10–12%-os) UVB-fénycső kell, nem kompakt izzó; a hossza a terráriumnak legfeljebb a fele legyen, és napi 12 órát világítson; a sütkérezőhelyen az UV-index kb. 3–6 legyen, az árnyékban nulla. Hogy ez milyen távolságból jön ki, az a cső típusától, a reflektortól és attól függ, hogy rácson át világít-e (a rács az UVB egy részét elnyeli): a gyártó távolságtáblázatából indulj ki, és UV-index-mérővel ellenőrizd a sütkérezőhelyen. A T8-as cső azonos százaléknál is jóval gyengébb, mint a nagy teljesítményű T5-ös (T5 HO): agámához T5 HO csövet válassz. '+LZ_UVB_CHG,'Arcadia, Zoo Med, Exo Terra'],
   ['Aljzat','Finom homok vagy homokos föld való neki, legalább 10 cm vastagon, vagy érdes kőlap ásódobozzal. '+LZ_BADSUB,'Exo Terra, Zoo Med'],
   ['Víz és tisztaság','Nagy, sekély tálban mindig legyen friss víz a hűvös oldalon. Az ürüléket naponta szedd ki, az aljzatot 4–6 havonta cseréld.']],
  vitorlasgekko:[['Terrárium','Fán élő gekkó: magas terrárium kell neki, egy felnőttnek legalább 45 × 45 × 60 cm-es.','Exo Terra, Trixie'],
@@ -2850,7 +2850,8 @@ const COST_CAT={food:'Táp és eleség',vet:'Állatorvos',med:'Gyógyszer és ki
 const COST_MAX=5000000;
 const WALK_MAX=600,WALK_Q=[15,30,45,60];
 /* v99: azonosítók formátuma (a fixState is használja, ezért itt elöl) */
-const ID_RE={chip:/^\d{15}$/,pass:/^[A-Z]{2}[A-Z0-9]{6,12}$/,book:/^[A-Za-z0-9][A-Za-z0-9\-\/]{0,19}$/};
+/* v103 (tesztelői javaslat): own = saját azonosítókód (pl. ZG260512/07), betű, szám, / és - */
+const ID_RE={own:/^[A-Za-z0-9][A-Za-z0-9\-\/]{0,19}$/,chip:/^\d{15}$/,pass:/^[A-Z]{2}[A-Z0-9]{6,12}$/,book:/^[A-Za-z0-9][A-Za-z0-9\-\/]{0,19}$/};
 const idNorm=(k,v)=>{let t=String(v??'').normalize('NFC').replace(/\s+/g,'');if(k==='pass')t=t.toUpperCase();return t.slice(0,40)};
 function fixState(st){
   if(!isObj(st))return blank();
@@ -3521,8 +3522,8 @@ const qClean=s=>String(s??'').normalize('NFC').replace(/[\u0000-\u0009\u000B-\u0
    Azonosítók (nem kötelező): a profilon (p.ids), a fiókmentésbe is bekerülnek; a Tanácsadóhoz NEM jutnak el (az aiPayload nem küldi).
    Kérdőív: a válaszok CSAK EZEN AZ ESZKÖZÖN (localStorage 'petvia.vq', állatonként), a fiókmentésbe, a felhőbe és a Tanácsadóhoz nem kerülnek.
    Törlődnek: az állat törlésekor, az „Adatok törlése” gombra, kijelentkezéskor és a „Válaszok törlése” gombbal. Csak listaérték + qClean-nel szűrt rövid szöveg. */
-const ID_LAB={chip:'Mikrochipszám',pass:'Útlevélszám',book:'Oltási könyv száma'};
-const ID_HINT={chip:'15 számjegy',pass:'országkód + 6–12 betű vagy szám, pl. HU…',book:'legfeljebb 20 betű, szám vagy kötőjel'};
+const ID_LAB={own:'Saját azonosítókód',chip:'Mikrochipszám',pass:'Útlevélszám',book:'Oltási könyv száma'};
+const ID_HINT={own:'pl. ZG260512/07; legfeljebb 20 betű, szám, / vagy -',chip:'15 számjegy',pass:'országkód + 6–12 betű vagy szám, pl. HU…',book:'legfeljebb 20 betű, szám vagy kötőjel'};
 const VQ_LS='petvia.vq',VQ_TXT=150;
 const VQ_FROM=[['tenyeszto','tenyésztő'],['menhely','menhely, állatvédő'],['bolt','kereskedés'],['magan','magánszemély'],['sajat','saját szaporulat'],['nemtudom','nem tudom']];
 const VQ_SYM=[['etv_le','csökkent étvágy'],['etv_fel','megnőtt étvágy'],['ivas','megváltozott ivás'],['hany','hányás'],['hasm','hasmenés'],['nincs_sz','nincs széklet'],['fogy','fogyás'],['hiz','hízás'],['kohog','köhögés, tüsszögés'],['legz','nehézlégzés'],['bagy','bágyadtság'],['sant','sántítás'],['bor','bőr-, szőr-, toll- vagy pikkelyelváltozás'],['szem','szem- vagy orrfolyás'],['visel','viselkedésváltozás']];
@@ -3539,7 +3540,7 @@ const VQ_F={
   heat:['Fűtés','s',[['lampa','hőlámpa, sütkérező izzó'],['lap','fűtőlap, fűtőszőnyeg'],['kabel','fűtőkábel'],['keramia','kerámia hősugárzó'],['tobb','többféle'],['nincs','nincs fűtés']]],
   tHot:['Meleg pont, napozóhely','n',[10,60,'°C']],tCool:['Hűvös oldal nappal','n',[5,45,'°C']],tDay:['Hőmérséklet nappal','n',[5,45,'°C']],tNight:['Hőmérséklet éjjel','n',[5,45,'°C']],
   thermo:['Van hőmérő a terráriumban?','y'],hum:['Páratartalom','n',[0,100,'%']],hygro:['Van páramérő?','y'],
-  uvb:['UVB-fényforrás','s',[['cso','T5 vagy T8 fénycső'],['mvb','higanygőzlámpa (UVB-t is adó)'],['kompakt','kompakt UVB-izzó'],['nincs','nincs'],['nt','nem tudom']]],
+  uvb:['UVB-fényforrás','s',[['t5','T5 (nagy teljesítményű) fénycső'],['t8','T8 fénycső (gyengébb UVB)'],['mvb','higanygőzlámpa (UVB-t is adó)'],['kompakt','kompakt UVB-izzó'],['nincs','nincs'],['nt','nem tudom']]],
   uvbD:['Az UVB-fényforrás utolsó cseréje','d'],light:['Világítás naponta','n',[0,24,'óra']],
   sub:['Aljzat','s',[['papir','papír, papírtörlő'],['csempe','csempe, kőlap'],['szonyeg','terráriumszőnyeg'],['homok','homok, homokkeverék'],['talaj','föld, talajkeverék'],['koko','kókuszrost'],['kereg','fakéreg, mulcs'],['egyeb','egyéb']]],
   multi:['Több állat él egy terráriumban?','y'],outside:['Tölt időt a terráriumon kívül?','y'],
@@ -4665,7 +4666,7 @@ function vMore(){
   ${installedApp()?'':`<h2>Telepítés</h2>${installHtml()}`}</details>
   <h2 id="fbH">Visszajelzés</h2>${fbHtml()}
   <h2>Adatvédelem</h2><p class="sub">Mit tárol a Petavira, hol, meddig, és milyen jogaid vannak.</p><button class="btn ghost" data-act="tab" data-tab="privacy">Adatkezelési tájékoztató</button>${ASZF_ON?'<button class="btn ghost" style="margin-top:10px" data-act="aszfOpen">Felhasználási feltételek (ÁSZF)</button>':''}<button class="btn ghost" style="margin-top:10px" data-act="exportData">Adataim letöltése</button><p class="sub weblnk" style="margin-top:10px">Weben is: <a href="adatvedelem.html" target="_blank" rel="noopener">adatkezelési tájékoztató</a> · <a href="fioktorles.html" target="_blank" rel="noopener">fióktörlés</a></p>
-  <h2>Impresszum</h2><div class="card imp"><p><b>Üzemeltető:</b> ${PRIV.name} (magánszemély)</p><p><b>Kapcsolat:</b> <a href="mailto:${PRIV.mail}">${PRIV.mail}</a></p><p><b>Tárhely:</b> Cloudflare, Inc. (USA); adatbázis és fiókkezelés: Supabase, Inc. (EU, Írország)</p><p><b>Adatvédelmi felügyelet:</b> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</p></div>
+  <h2>Impresszum</h2><div class="card imp"><p><b>Üzemeltető:</b> ${PRIV.name} (magánszemély)</p><p><b>Kapcsolat:</b> <a href="mailto:${PRIV.mail}">${PRIV.mail}</a></p><p><b>Tárhely:</b> Cloudflare, Inc. (USA); adatbázis és fiókkezelés: Supabase Pte. Ltd. (EU, Írország)</p><p><b>Adatvédelmi felügyelet:</b> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</p></div>
   <h2>Adatok</h2><p class="sub">${store}</p>${badHtml()}<button class="btn danger" data-act="wipeAsk">Adatok törlése</button>
   <p class="note">A mérföldkövek és a szakaszhatárok tájékoztató jellegűek. Kutyánál a veszettség elleni oltást a 164/2008. (XII. 20.) FVM rendelet, a mikrochipet a 41/2010. (II. 26.) Korm. rendelet írja elő. ${DISC}</p>`}
 function accountHtml(){
