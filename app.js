@@ -980,7 +980,7 @@ function tripMore(p,k){
   ${AIR.map(a=>{const[v,cl]=airVerdict(a,k);return`<details class="acc air"><summary>${a[0]} <span class="tag av-${cl}">${v}</span></summary><p>${a[4]}</p>${src(a[1])}</details>`}).join('')}
   <h2>Ha nem viheted magaddal</h2><p class="sub" style="margin:-4px 0 10px">Írd be a településed, és a Google Térkép megmutatja a közeli ${q===`állatpanzió`?'állatpanziókat':'kisállat-panziókat'}. A Petavira nem ajánl és nem tárol panziókat: nézd meg személyesen, és kérdezz rá az oltási feltételekre.</p>
   <label class="f"><span>Település</span><input id="cityIn" value="${esc(c)}" maxlength="60" placeholder="pl. Szeged vagy Budapest XI. kerület" autocomplete="address-level2"></label>
-  <div id="mapBtns"><a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>Panzió keresése a térképen</a></div>
+  <div id="mapBtns"><a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>Panzió keresése a térképen</a>${p&&PLACES[p.species]?`<h2>Kutyabarát helyek útközben</h2><p class="sub" style="margin:-4px 0 10px">${PLACES_NOTE}</p>${placesBtns(p,c)}`:''}</div>
   <h2>Útra kész lista</h2><p class="sub" style="margin:-4px 0 6px" id="tripCnt">${n} / ${list.length} kész</p>
   <div class="card" id="tripList">${list.map((t,i)=>`<label class="ck"><input type="checkbox" data-act="tripChk" data-i="${i}"${done[i]?' checked':''}><span>${t}</span></label>`).join('')}
   <button class="btn text" style="margin-top:6px" data-act="tripReset">Lista ürítése</button></div>`}
@@ -2845,7 +2845,7 @@ const EV_NUM=['ft','min','kg','cm','pct','temp','ph','nh3','no2','no3','gh','kh'
 const numFix=(o,ks)=>ks.forEach(k=>{const v=o[k];if(v==null||v==='')return;if(typeof v==='number'?!Number.isFinite(v):!(typeof v==='string'&&NUM_OK.test(v)))delete o[k];else if(typeof v==='string')o[k]=Number(v.replace(',','.'))});
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 /* okt. 29.: a betöltéskor (fixState) használt állandók ITT, a fixState előtt – később definiálva az induláskori betöltés hibára futott (TDZ), és az app üresen indult */
-const REM_MAX=20,REM_LOG=50,REM_EV={once:'Egyszer',d:'naponta',w:'hetente',m:'havonta'},REM_N={d:10,w:3,m:6};
+const REM_MAX=20,REM_LOG=50,REM_EV={once:'Egyszer',d:'naponta',w:'hetente',m:'havonta'},REM_N={d:10,w:4,m:6};   /* v105 (tesztelői ötlet): 4 hetente is választható */
 const COST_CAT={food:'Táp és eleség',vet:'Állatorvos',med:'Gyógyszer és kiegészítő',gear:'Felszerelés',groom:'Ápolás',board:'Panzió és utazás',ins:'Biztosítás',other:'Egyéb'};
 const COST_MAX=5000000;
 const WALK_MAX=600,WALK_Q=[15,30,45,60];
@@ -3700,7 +3700,7 @@ const remStep=(r,d)=>r.ev==='d'?new Date(d.getFullYear(),d.getMonth(),d.getDate(
 function remNext(r){const l=remLogs(r)[0];let d=l?remStep(r,D(l.date)):D(r.date);if(!d)return null;if(l&&D(l.date)<D(r.date)&&r.ev!=='once')d=D(r.date);return r.until&&iso(d)>r.until?null:d}
 const remEvTxt=r=>r.ev==='once'?'Egyszeri':remN(r)>1?`${remN(r)} ${{d:'naponta',w:'hetente',m:'havonta'}[r.ev]}`:{d:'Naponta',w:'Hetente',m:'Havonta'}[r.ev];
 /* okt. 28. (Csaba kérésére): a gyakoriság egyetlen legördülő listából, természetes megfogalmazással */
-const REM_FREQ=[['once','Csak egyszer'],['d:1','Minden nap'],...[2,3,4,5,6,7,10].map(n=>['d:'+n,n+' naponta']),['w:1','Minden héten'],...[2,3].map(n=>['w:'+n,n+' hetente']),['m:1','Minden hónapban'],...[2,3,4,6].map(n=>['m:'+n,n+' havonta'])];
+const REM_FREQ=[['once','Csak egyszer'],['d:1','Minden nap'],...[2,3,4,5,6,7,10].map(n=>['d:'+n,n+' naponta']),['w:1','Minden héten'],...[2,3,4].map(n=>['w:'+n,n+' hetente']),['m:1','Minden hónapban'],...[2,3,4,6].map(n=>['m:'+n,n+' havonta'])];
 const remKey=r=>r.ev==='once'?'once':r.ev+':'+remN(r);
 /* egy korábban mentett, listán kívüli gyakoriság (pl. 9 naponta) is megmarad szerkesztéskor */
 const remFreqOpts=r=>{const k=r&&remKey(r);return k&&!REM_FREQ.some(x=>x[0]===k)?[...REM_FREQ,[k,remEvTxt(r)]]:REM_FREQ};
@@ -3872,6 +3872,11 @@ async function runAi(key,body,store){
   catch(e){if(!e||e.code!=='cancelled')aiErr={key:k,t:aiErrText(e,{key})}}
   aiRun=null;save('chat');render()}
 const symAsk=e=>{symOpen=e.id;const p=pet();aiConsent(()=>runAi('sym:'+e.id,aiPayload(p,'sym',{sym:noteClean(e.text),symDate:e.date,symSev:e.sev||''}),(t,sig,sk)=>{e.ai=t;e.aiSig=sig||'';delete e.aiRep;if(sk)e.aiSkip=sk;else delete e.aiSkip}))};
+/* v105 (tesztelői javaslat, #52): „Tudtad?” érdekesség fajonként, csak igazolt forrással.
+   A szöveg statikus (nem felhasználói adat), mégis esc()-pel írjuk ki. A Tanácsadó szerveroldalon (advisor Z15) ugyanezt kapja. */
+const TUDTAD={kanari:{t:'A kanári a Kanári-szigetekről kapta a nevét, ahol vadon is él. A szigetek neve a latin Canaria (insula) szóból ered, amelyet az ókori Idősebb Plinius a szigeten élő sok, nagy termetű kutyával magyarázott (latinul canis = kutya). Ez a magyarázat nem biztos: a név egy ott élt nép nevéből is eredhet.',
+  src:[['Etymonline: canary (szófejtés)','https://www.etymonline.com/word/Canary']]}};
+const tudtadCard=p=>{const x=TUDTAD[p.species];return x?`<div class="card guide" id="tudtad"><b>Tudtad?</b><p>${esc(x.t)}</p><details class="acc" style="margin:6px 0 0;padding:0;border:0;background:none"><summary style="min-height:44px">Forrás</summary><ul class="srcs">${x.src.map(([n,u])=>`<li><a ${ext(u)}>${esc(n)}</a></li>`).join('')}</ul></details></div>`:''};
 let cTab='guide',lesOpen='';
 function vCare(p){
   const k=gkey(p),C=CARE[k],cur=stageOf(p);
@@ -3884,7 +3889,7 @@ function vCare(p){
   let b='';
   /* v94 (Csaba döntése, dec. 4.): a „Kinek való?” kártya itt már nem kell (az állat megvan), és csak az aktuális életszakasz útmutatója látszik, szakaszváltó nélkül */
   if(ct==='guide'){const st=cur&&C.g[cur]?cur:null,list=(st&&C.g[st])||C.g.all||[];
-    b=`${fishCard(p)}${st?`<h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${moreCards(list,card)}
+    b=`${fishCard(p)}${tudtadCard(p)}${st?`<h2>Útmutató ${stHU(p,st).toLowerCase()} korra</h2>`:'<h2>Útmutató</h2>'}${moreCards(list,card)}
     ${C.i?`<h2>Ötletek a mindennapokra</h2>${moreTips(C.i,x=>`<li>${x}</li>`)}`:''}`}
   if(ct==='home')b=`<h2>Mire van szüksége otthon?</h2>${moreCards(HOME[k],card)}
     ${HOME[k].some(c=>c[2])?`<p class="sub" style="margin-top:10px">${PNOTE}</p>`:''}<h2>Személyre szabott ajánlás</h2>${aiBox(p,'home','Mi kell neki pontosan? Ajánlás kérése')}`;
@@ -3909,11 +3914,16 @@ function vProd(p){
   <div class="seg2" role="group" aria-label="Kategória">${Object.entries(C).map(([k,n])=>`<button data-act="pCat" data-v="${k}" aria-pressed="${pCat===k}">${n}</button>`).join('')}</div>${tierChips()}<div style="height:10px"></div>
   ${l.length?prodList(p,l):`<p class="sub">${(pCat==='tap'&&!PROD[p.species]&&PEMPTY[kitOf(p)])||(PNONE[p.species]||{})[pCat]||'Ebben a kategóriában nincs beépített ajánlás.'}</p>`}<p class="sub" style="margin-top:10px">${PNOTE}</p>
   ${l.length?`<h2>Személyre szabott ajánlás</h2>${aiBox(p,'prod_'+pCat,'AI-ajánlás kérése ebben a kategóriában')}`:''}${infoNote('prod',p)}`}
+/* v105 (tesztelői javaslat, #53): állatbarát helyek a Google Térképen – saját listánk nincs, a helyeket nem ellenőrizzük.
+   A keresőszó rögzített (data-q), a település a meglévő cityIn mezőből jön, a mapUrl encodeURIComponent-tel kódol. */
+const PLACES={kutya:[['kutyabarát kávézó','Kutyabarát kávézó'],['kutyabarát étterem','Kutyabarát étterem'],['kutyafuttató','Kutyafuttató'],['kutyabarát szállás','Kutyabarát szállás']]};
+const PLACES_NOTE='A Petavira nem ellenőrzi és nem ajánlja ezeket a helyeket. Indulás előtt kérdezd meg, beengedik-e a kutyát, és milyen feltételekkel.';
+const placesBtns=(p,c)=>{const l=p&&PLACES[p.species];return l?`<div class="places" id="placeBtns">${l.map(([q,t])=>`<a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>${t}</a>`).join('<div style="height:10px"></div>')}</div>`:''};
 function vVets(){
   const p=pet(),ex=!!p&&['hullo','keteltu','hal','madar','gerinctelen'].includes(grp(p)),c=S.settings.city||'',a=(q,l,cls)=>`<a class="btn ${cls}" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>${l}</a>`;
   return`${BACK}<h1>Állatorvosok</h1><p class="sub" style="margin-top:6px">Írd be a településed, és a Google Térkép megmutatja a közeli rendelőket. A Petavira nem ajánl és nem tárol állatorvosokat.${ex?' Ennél a fajnál egzotikus állatokhoz értő állatorvost keresünk.':''}</p>${vpBtn(p)}
   <label class="f"><span>Település</span><input id="cityIn" value="${esc(c)}" maxlength="60" placeholder="pl. Szeged vagy Budapest XI. kerület" autocomplete="address-level2"></label>
-  <div id="mapBtns">${a(ex?'egzotikus állatorvos':'állatorvos',ex?'Egzotikus állatorvos keresése a térképen':'Állatorvos keresése a térképen','')}<div style="height:10px"></div>${a('állatorvosi ügyelet','Ügyelet keresése a térképen','ghost')}</div>
+  <div id="mapBtns">${a(ex?'egzotikus állatorvos':'állatorvos',ex?'Egzotikus állatorvos keresése a térképen':'Állatorvos keresése a térképen','')}<div style="height:10px"></div>${a('állatorvosi ügyelet','Ügyelet keresése a térképen','ghost')}${p&&PLACES[p.species]?`<h2>Állatbarát helyek</h2><p class="sub" style="margin:-4px 0 10px">${PLACES_NOTE}</p>${placesBtns(p,c)}`:''}</div>
   <p class="sub" style="margin-top:12px">A térkép új lapon nyílik meg, a település megadása után.</p>`}
 /* ---------- „Még nincs állatom": örökbefogadás ----------
    Csak létező szervezet. A cím a szervezet saját oldala, ahol a gazdit kereső állatait mutatja be
@@ -5242,6 +5252,8 @@ function aiPayload(p,task,x={}){
 function aiGuide(p){
   const out=[],st=stageOf(p),txt=s=>{let t=String(s??''),o;do{o=t;t=t.replace(/<[^>]*>/g,'')}while(t!==o);return t.replace(/\s+/g,' ').trim()};   /* CodeQL #1: ismételt tagtörlés, amíg változik (csak sima szöveg megy a szerverre, HTML-ként sehol nem jelenik meg) */
   const add=(pre,s)=>{s=txt(s);if(!s)return;let t=pre+s;while(t.length>400){let i=t.lastIndexOf('. ',398);if(i<100)i=398;out.push(t.slice(0,i+1).trim());t=t.slice(i+1).trim()}out.push(t)};
+  /* v105 (#52): a „Tudtad?” érdekesség a Tanácsadónak is (az <app_utmutato> sorai között, a lista elején, hogy a 40-es korlát ne vágja le) */
+  const TD=TUDTAD[p.species];if(TD)add('Érdekesség a fajról (forrás: Etymonline): ',TD.t);
   const F=FOOD[gkey(p)];
   if(F){(F.base||[]).forEach(x=>add('Étrend: ',x));
     const fq=(F.freq&&st&&F.freq[st])||F.freqAll;if(fq)add(`Etetési gyakoriság${F.freq&&st?` (${stHU(p,st).toLowerCase()} korban)`:''}: `,fq);

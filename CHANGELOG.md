@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Tudtad?, állatbarát helyek, 4 hetes emlékeztető (2026. dec. 18.)
+- **12-18 – v105:** a kanári Tartás oldalán „Tudtad?” kártya a név eredetéről (Kanári-szigetek, latin Canaria; a kutyás magyarázat bizonytalanságával együtt; forrás: Etymonline). Kutyánál „Állatbarát helyek” Térkép-gombok (kutyabarát kávézó, étterem, szállás, kutyafuttató) az Állatorvosok és az Utazás oldalon; saját lista nincs, a helyeket nem ellenőrizzük. A saját emlékeztetőknél „4 hetente” gyakoriság. Tesztelői javaslat.
+
 ### Szakállas agáma: források (2026. dec. 14.)
 - **12-14 – v104:** az agámánál a ReptiFiles és a Merck kikerül a forrásokból (tesztelői javaslat); a szöveg az RSPCA-hoz igazítva: UV-index a sütkérezőhelyen kb. 3–5; fiatal kétszer, növendék és felnőtt naponta egyszer etetve, felnőttnél kb. 40% élő eleség és 60% zöld; az ürüléket azonnal, a terráriumot havonta tisztítsd.
 
