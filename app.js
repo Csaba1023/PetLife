@@ -2287,7 +2287,7 @@ function invPair(a,b){const r=[],ga=invG(a),gb=invG(b);
   if(b==='Csigaevő csiga'&&ga==='csiga'&&a!=='Csigaevő csiga')r.push('megeszi őt');
   return r}
 const invCard=p=>{const k=fkey(p),f=INVD[k]||{},G=wGoals(p),row=(n,v)=>v?`<li><div style="flex:1"><b>${n}</b><span class="when">${v}</span></div></li>`:'',rg=(x,u)=>G[x]?wGoal(x,G[x])+(u?' '+u:''):'';
-  return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${esc(k)}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row('Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Jó tudni',f.note)}</ul>`}${f.gen?'':fishGood(k)}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(k)}</div>`};
+  return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${esc(k)}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row('Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Növények',esc(fplantT(k)))}${row('Jó tudni',f.note)}</ul>`}${f.gen?'':fishGood(k)}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(k)}</div>`};
 const FISHX={Guppi:{l:41},Neonhal:{l:54,n:8},Aranyhal:{l:75,lt:'fiatalnak legalább kb. 75 literes'},'Páncélosharcsa':{l:72,n:4},'Borsos páncélosharcsa':{l:70},'Panda páncélosharcsa':{l:41,n:6},'Sterba páncélosharcsa':{l:41,n:6},'Törpe páncélosharcsa':{l:41,n:6,nt:'inkább 10 vagy több'},'Szivárványhal':{l:54,lt:'legalább kb. 54 literes (a törpe szivárványhalnak; a Boeseman-félének 120 cm hosszú)',n:6},
   Platti:{l:54},Molli:{l:81,n:4},'Xifó (kardfarkú hal)':{l:108},'Vörös neonhal':{l:54,n:8},'Zebradánió':{l:81,n:8},'Szumátrai díszmárna':{l:72,n:8,nt:'kevesebb hal mellett agresszív, és megcsipkedi más halak úszóit'},
   /* v88 */ 'Fekete neonhal':{l:72,n:8},'Izzófényű pontylazac':{l:68,n:6,nt:'inkább 10 vagy több'},'Rézlazac':{l:68,n:6,nt:'inkább 10 vagy több'},'Vörösorrú pontylazac':{n:10},'Citromlazac':{l:72,n:8},'Vörös fantomlazac':{l:72,n:8},'Fekete fantomlazac':{l:72,n:8},'Vörösszemű pontylazac':{l:103,n:6,nt:'kisebb csapatban csipkedheti más halak úszóit'},'Fekete tetra':{l:68,n:12,nt:'kisebb csapatban csipkedheti más halak úszóit'},'Cseresznyemárna':{l:54,n:6},'Rózsás díszmárna':{l:90,n:8},'Gyöngydánió':{l:41,n:20,nt:'minél több, ideálisan 20 vagy több'},
@@ -2307,6 +2307,21 @@ const FT={cold:['Aranyhal','Koi'],coldOk:['Aranyhal','Zebradánió','Koi','Parad
   /* v95: kereszteződő fajpárok (Seriously Fish: P. wingei, P. velifera) */ hyb:[['Endler guppi','Guppi'],['Vitorlás fogasponty','Molli']],
   /* v95: a sokkal kisebb halakat megeheti (Seriously Fish: T. meeki) – „sokkal kisebb” = a testhossz harmadánál kisebb */ bigeat:['Tűzfejű tarkasügér'],
   /* v95: agresszív, fajakváriumba való; csak nagy, robusztus közép-amerikai sügér mellé (Seriously Fish: A. nigrofasciata) */ aggr:'Zebrasávos sügér (agresszív)',robustCA:['Tűzfejű tarkasügér'],doktor:['Palettás doktorhal','Sárga doktorhal']};
+/* v106 (tesztelői kérdés, #57): halak és növények. Csak ott van bejegyzés, ahol a fajlap forrása kimondja; máshol nem állítunk semmit.
+   k: 'eat' = megeszi/csipkedi, 'dig' = kitúrja, 'ok' = növényes akvárium ajánlott. Források (lekérve 2026-12-19): PetMD Goldfish és Koi Care Sheet,
+   Seriously Fish: H. temminckii, A. nigrofasciata, P. interruptus, P. sphenops, P. velifera, H. multispinosa. A vízijácintot (EU-s invazív faj) szándékosan nem nevezzük meg. */
+const FPLANT={
+  'Aranyhal':{k:'eat',t:'Megeszi az akvárium növényeit. Strapabíró növények valók mellé (pl. anubiász, jávai páfrány, tócsagaz), jól rögzítve az aljzatban.'},
+  'Koi':{k:'eat',t:'Megeheti a tóba ültetett növényeket. Nem mérgező, nem invazív vízinövényt válassz (pl. tündérrózsa).'},
+  'Csókos gurámi (nagyra nő)':{k:'eat',t:'Csipkedi a növények leveleit, ezért gondosan berendezett növényes akváriumba nem való. Kemény levelű növények (anubiász, jávai páfrány) és úszónövények valók mellé.'},
+  'Zebrasávos sügér (agresszív)':{k:'dig',t:'Szenvedélyesen túr az aljzatban, ezért kitúrhatja a növényeket.'},
+  'Kongólazac':{k:'ok',t:'Jól beültetett akváriumban mutatja a legszebb színeit; anubiász és úszónövények illenek hozzá.'},
+  'Molli':{k:'ok',t:'Növényes akvárium ajánlott; a sűrű növényzet a nőstényeket is védi a hímek zaklatásától.'},
+  'Vitorlás fogasponty':{k:'ok',t:'Sűrűn beültetett akvárium ajánlott, úszónövénnyel és szabad úszótérrel.'},
+  'Szivárványsügér':{k:'ok',t:'Szereti a növényes részeket, ahol elbújhat.'}};
+const fplantT=k=>FPLANT[k]&&FPLANT[k].t||'';
+/* a közös akváriumban élő társak közül a növényevők és a túrók figyelmeztetése (a saját fajé a fajlap „Növények” sorában van) */
+const plantWarns=mates=>[...new Set((mates||[]).map(q=>fkey(q)).filter(x=>x&&FPLANT[x]&&FPLANT[x].k!=='ok'))].map(x=>`${az(fname(x))} ${fname(x).toLowerCase()} ${FPLANT[x].k==='eat'?'megeheti a növényeket':'kitúrhatja a növényeket'}: ${FPLANT[x].k==='eat'?'strapabíró, kemény levelű növényt válassz, vagy más halat':'a növényeket jól rögzítsd, vagy köveken, gyökéren neveld'}.`);
 const fkey=p=>p.species==='harcoshal'?'harcoshal':INVS.has(p.species)?((BREEDS[p.species]||[]).includes(p.breed)?p.breed:INVGEN[p.species]):stock(p)&&p.breed&&p.breed!=='mix'&&FISH[p.breed]&&!FISH[p.breed].gen?p.breed:null;
 const fname=k=>k==='harcoshal'?'Harcoshal':k;
 /* v88: kifejlett méret cm-ben (a fajlap első száma; ha nincs, NaN) */
@@ -2393,7 +2408,7 @@ function aqCompat(k,mates){const w=[];if(!k)return w;
     const r=fishPair(k,kq);if(!r.length)return;
     w.push(r[0]==='édesvízi hal'||r[0]==='tengeri hal'?`${lab}: ${r[0]}, nem tartható együtt (más a víz).`:`${lab}: ${r.join('; ')}.`)});
   return w}
-const fishWarnHtml=(k,count,tankL,id,wz,males,mates)=>{const a=fishWarns(k,count,tankL,males),b=aqCompat(k,mates||[]),li=x=>`<li>${esc(x)}</li>`;
+const fishWarnHtml=(k,count,tankL,id,wz,males,mates)=>{const a=[...fishWarns(k,count,tankL,males),...plantWarns(mates)],b=aqCompat(k,mates||[]),li=x=>`<li>${esc(x)}</li>`;
   return a.length||b.length?`<div class="note fw" id="${id}" role="status" style="margin-top:10px"><b>Figyelem</b>${a.length?`<ul style="margin:6px 0 0;padding-left:18px">${a.map(li).join('')}</ul>`:''}${b.length?`<p style="margin:8px 0 0"><b>Ugyanebben az akváriumban, nem ajánlott társ:</b></p><ul class="aqc" style="margin:4px 0 0;padding-left:18px">${b.map(li).join('')}</ul>`:''}<p style="margin:6px 0 0">Tájékoztató jellegű${wz?', a felvételt nem akadályozza':''}.</p></div>`:`<div id="${id}" hidden></div>`};
 const aqWarn=(p,id)=>{const k=fkey(p);return k?fishWarnHtml(k,p.count,p.tankL,id,0,p.males,tankMates(p)):''};
 /* felvétel: a választható akváriumok (a szerkesztett csoport nélkül) */
@@ -2409,7 +2424,7 @@ function wzFish(w){const k=fkey(w),T=aqTanks(w.id),sex=k&&SEXK[k];
 const fishCard=p=>{if(INVS.has(p.species))return invCard(p);if(p.species==='harcoshal')return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}${fishGood('harcoshal')}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList('harcoshal')}</div>`;const f=fishOf(p);
   if(!f)return stock(p)?`<div class="card guide" id="fishCard"><b>Vegyes állomány</b><p>Vegyes állománynál minden halfaj igényét külön nézd meg: a szükséges akváriumméret, a hőmérséklet és a vízértékek tartománya fajonként eltér. Olyan fajokat tarts együtt, amelyeknek az igényei átfedik egymást. Ha a profilban megadod a fő halfajt, itt a fajlapját látod, és a vízértékek naplója ahhoz igazodik.</p></div>`:'';
   const G=wGoals(p),row=(k,v)=>v?`<li><div style="flex:1"><b>${k}</b><span class="when">${v}</span></div></li>`:'',rg=(k,u)=>G[k]?wGoal(k,G[k])+(u?' '+u:''):'';
-  return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${f.n}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row(f.pond?'Kerti tó':'Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('Sűrűség',rg('sg'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Jó tudni',f.note)}</ul>${fkey(p)?`${fishGood(fkey(p))}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(fkey(p))}`:''}`}</div>`};
+  return`<div class="card" id="fishCard" style="margin-top:14px">${aqWarn(p,'careAq')}<b>Fajlap: ${f.n}</b>${f.gen?`<p style="margin-bottom:0">${f.gen}</p>`:`<ul class="list" style="margin-top:8px">${row('Kifejlett méret',f.cm)}${row(f.pond?'Kerti tó':'Akvárium',f.tank)}${row('Hőmérséklet',rg('temp','°C'))}${row('Sűrűség',rg('sg'))}${row('pH',rg('ph'))}${row('Keménység',rg('gh','°dH'))}${row('Viselkedés és társak',f.soc)}${row('Eleség',f.feed)}${row('Növények',esc(fplantT(fkey(p))))}${row('Jó tudni',f.note)}</ul>${fkey(p)?`${fishGood(fkey(p))}<b style="display:block;margin-top:10px">Kivel nem tartható?</b>${fishNoList(fkey(p))}`:''}`}</div>`};
 const fishFeed=p=>{const f=fishOf(p);return f&&f.feed?`<h2>${esc(p.breed)}</h2><p id="fishFeed">${f.feed}</p>`:''};
 function wcHtml(p){const l=recs(p,'wchg'),last=l[0],next=wcNext(p),late=!!(next&&next<today());
   return`<h2>Részleges vízcsere</h2><div class="card" id="wcCard">${last?`<p style="margin:0"><b>Utolsó vízcsere:</b> ${fmtDate(D(last.date))}${last.pct?`, ${esc(last.pct)}%`:''}</p><p class="${late?'err':'sub'}" id="wcNext">Következő: ${fmtDate(next)}${late?', már lejárt':''}</p>`:'<p class="sub" style="margin:0">Még nincs rögzített vízcsere. Rögzítsd az utolsót, és az app emlékeztet a következőre.</p>'}
@@ -5269,7 +5284,7 @@ function aiGuide(p){
   /* a tartási útmutatóból a környezet kártyái (a Terrárium/Otthon fülről) */
   (HOME[gkey(p)]||[]).filter(c=>/^(Terrárium|Akvárium|Tartály|Hőmérséklet|Vízhőmérséklet|Páratartalom|Páratartalom és permetezés|Víz|Vízminőség|Aljzat)$/.test(c[0])).forEach(c=>add(c[0]+': ',c[1]));
   const fx=fishOf(p);
-  if(fx)[['Halfaj',fx.n],['Kifejlett méret',fx.cm],['Akvárium',fx.tank],['Viselkedés és társak',fx.soc],['Eleség',fx.feed],['Jó tudni',fx.note],['Általános',fx.gen]].forEach(([k,v])=>v&&add(k+': ',v));
+  if(fx)[['Halfaj',fx.n],['Kifejlett méret',fx.cm],['Akvárium',fx.tank],['Viselkedés és társak',fx.soc],['Eleség',fx.feed],['Növények',fplantT(fkey(p))],['Jó tudni',fx.note],['Általános',fx.gen]].forEach(([k,v])=>v&&add(k+': ',v));
   if(grp(p)==='hal'){const G=wGoals(p),l=Object.keys(G).filter(k=>WF[k]).map(k=>`${WF[k][2]} ${wGoal(k,G[k])}${WF[k][1]?' '+WF[k][1]:''}`);if(l.length)add('Vízértékek célja: ',l.join('; ')+'.')}
   return out.map(s=>aiClean(s,400)).filter(Boolean).slice(0,40)}
 /* ---------- hívás a szerveroldali függvényen át ----------
