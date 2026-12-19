@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Tápkészlet darabban (2026. dec. 19.)
+- **12-19 – v107:** a tápkészlet-figyelőnél („Zsák rögzítése”) a kiszerelés és a napi adag darabban (db) is megadható – rovareleséghez (pl. 50 db tücsök, napi 5 db). A kiírások, az értesítés, a költségnapló megjegyzése és a Tanácsadó is darabbal számol; a régi zsákok grammban maradnak. Tesztelői javaslat.
+
 ### Halak és növények (2026. dec. 19.)
 - **12-19 – v106:** a halfajlapon új „Növények” sor ott, ahol a forrás kimondja: az aranyhal és a koi megeszi, a csókos gurámi csipkedi, a zebrasávos sügér kitúrja a növényeket (strapabíró növény-javaslattal); a kongólazacnál, mollinál, vitorlás fogaspontynál és szivárványsügérnél növényes akvárium ajánlott. Közös akváriumban a növényevő vagy túró társra figyelmeztetés jelenik meg. A Tanácsadó is megkapja. Források: PetMD, Seriously Fish. Tesztelői kérdés.
 
