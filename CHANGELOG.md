@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Halak és növények (2026. dec. 19.)
+- **12-19 – v106:** a halfajlapon új „Növények” sor ott, ahol a forrás kimondja: az aranyhal és a koi megeszi, a csókos gurámi csipkedi, a zebrasávos sügér kitúrja a növényeket (strapabíró növény-javaslattal); a kongólazacnál, mollinál, vitorlás fogaspontynál és szivárványsügérnél növényes akvárium ajánlott. Közös akváriumban a növényevő vagy túró társra figyelmeztetés jelenik meg. A Tanácsadó is megkapja. Források: PetMD, Seriously Fish. Tesztelői kérdés.
+
 ### Tudtad?, állatbarát helyek, 4 hetes emlékeztető (2026. dec. 18.)
 - **12-18 – v105:** a kanári Tartás oldalán „Tudtad?” kártya a név eredetéről (Kanári-szigetek, latin Canaria; a kutyás magyarázat bizonytalanságával együtt; forrás: Etymonline); ugyanez a Tanácsadó útmutató-sorai közé is bekerül. Kutyánál „Állatbarát helyek” Térkép-gombok (kutyabarát kávézó, étterem, szállás, kutyafuttató) az Állatorvosok és az Utazás oldalon; saját lista nincs, a helyeket nem ellenőrizzük. A saját emlékeztetőknél „4 hetente” gyakoriság. Tesztelői javaslat.
 
