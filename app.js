@@ -980,7 +980,8 @@ function tripMore(p,k){
   ${AIR.map(a=>{const[v,cl]=airVerdict(a,k);return`<details class="acc air"><summary>${a[0]} <span class="tag av-${cl}">${v}</span></summary><p>${a[4]}</p>${src(a[1])}</details>`}).join('')}
   <h2>Ha nem viheted magaddal</h2><p class="sub" style="margin:-4px 0 10px">Írd be a településed, és a Google Térkép megmutatja a közeli ${q===`állatpanzió`?'állatpanziókat':'kisállat-panziókat'}. A Petavira nem ajánl és nem tárol panziókat: nézd meg személyesen, és kérdezz rá az oltási feltételekre.</p>
   <label class="f"><span>Település</span><input id="cityIn" value="${esc(c)}" maxlength="60" placeholder="pl. Szeged vagy Budapest XI. kerület" autocomplete="address-level2"></label>
-  <div id="mapBtns"><a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>Panzió keresése a térképen</a>${p&&PLACES[p.species]?`<h2>Kutyabarát helyek útközben</h2><p class="sub" style="margin:-4px 0 10px">${PLACES_NOTE}</p>${placesBtns(p,c)}`:''}</div>
+  <div id="mapBtns"><a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>Panzió keresése a térképen</a></div>
+  ${placesSec(p,PLACES[p.species]&&PLACES_TXT[p.species].t+' helyek útközben')}
   <h2>Útra kész lista</h2><p class="sub" style="margin:-4px 0 6px" id="tripCnt">${n} / ${list.length} kész</p>
   <div class="card" id="tripList">${list.map((t,i)=>`<label class="ck"><input type="checkbox" data-act="tripChk" data-i="${i}"${done[i]?' checked':''}><span>${t}</span></label>`).join('')}
   <button class="btn text" style="margin-top:6px" data-act="tripReset">Lista ürítése</button></div>`}
@@ -3328,7 +3329,8 @@ function vHome(p){
    :'<p class="sub">A következő 30 napban nincs esedékes teendő. A teljes tervet az Életút fülön látod.</p>'}
   ${watchHtml(p)}<h2>Tippek ${st?stHU(p,st).toLowerCase()+' korra':TIPS[p.species]?'a tartáshoz':'a kezdéshez'}</h2>
   <ul class="tips">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <button class="btn ghost" style="margin-top:6px" data-act="tab" data-tab="ai">Kérdezd a Tanácsadót</button>${infoNote('home',p)}`}
+  <button class="btn ghost" style="margin-top:6px" data-act="tab" data-tab="ai">Kérdezd a Tanácsadót</button>
+  ${PLACES[p.species]?`<div class="hub"><button id="homePlaces" data-act="tab" data-tab="places"><i>${ic('pin')}</i><span><b>Állatbarát helyek</b><small>${PLACES_TXT[p.species].s}</small></span></button></div>`:''}${infoNote('home',p)}`}
 function vPath(p){
   const b=D(p.birth),L=limitsFor(p),arr=buildItems(p);
   S.events.filter(e=>e.petId===p.id&&e.kind==='own').forEach(e=>arr.push({own:e,date:D(e.date)}));
@@ -3933,17 +3935,38 @@ function vProd(p){
   <div class="seg2" role="group" aria-label="Kategória">${Object.entries(C).map(([k,n])=>`<button data-act="pCat" data-v="${k}" aria-pressed="${pCat===k}">${n}</button>`).join('')}</div>${tierChips()}<div style="height:10px"></div>
   ${l.length?prodList(p,l):`<p class="sub">${(pCat==='tap'&&!PROD[p.species]&&PEMPTY[kitOf(p)])||(PNONE[p.species]||{})[pCat]||'Ebben a kategóriában nincs beépített ajánlás.'}</p>`}<p class="sub" style="margin-top:10px">${PNOTE}</p>
   ${l.length?`<h2>Személyre szabott ajánlás</h2>${aiBox(p,'prod_'+pCat,'AI-ajánlás kérése ebben a kategóriában')}`:''}${infoNote('prod',p)}`}
-/* v105 (tesztelői javaslat, #53): állatbarát helyek a Google Térképen – saját listánk nincs, a helyeket nem ellenőrizzük.
-   A keresőszó rögzített (data-q), a település a meglévő cityIn mezőből jön, a mapUrl encodeURIComponent-tel kódol. */
-const PLACES={kutya:[['kutyabarát kávézó','Kutyabarát kávézó'],['kutyabarát étterem','Kutyabarát étterem'],['kutyafuttató','Kutyafuttató'],['kutyabarát szállás','Kutyabarát szállás']]};
-const PLACES_NOTE='A Petavira nem ellenőrzi és nem ajánlja ezeket a helyeket. Indulás előtt kérdezd meg, beengedik-e a kutyát, és milyen feltételekkel.';
-const placesBtns=(p,c)=>{const l=p&&PLACES[p.species];return l?`<div class="places" id="placeBtns">${l.map(([q,t])=>`<a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>${t}</a>`).join('<div style="height:10px"></div>')}</div>`:''};
+/* v105 + v108 (tesztelői javaslat, #53): állatbarát helyek a Google Térképen – saját listánk nincs, a helyeket nem ellenőrizzük.
+   A keresőszó rögzített (data-q), a település a meglévő cityIn mezőből jön, a mapUrl encodeURIComponent-tel kódol.
+   v108: település nélkül (vagy az „Országszerte” kapcsolóval) az egész országban keres. A strandnál szándékos a többes szám:
+   egyes számban a Google Térkép országos keresésnél egyetlen helyre ugrik, nem listát ad (kipróbálva dec. 22.). */
+const PLACES={
+ kutya:[['kutyabarát kávézó','Kutyabarát kávézó'],['kutyabarát étterem','Kutyabarát étterem'],['kutyabarát szállás','Kutyabarát szállás'],['kutyafuttató','Kutyafuttató'],['kutyabarát üzlet','Kutyabarát üzlet'],['kutyabarát bevásárlóközpont','Kutyabarát bevásárló&shy;központ'],['kutyabarát strandok','Kutyabarát strand']],
+ macska:[['macskakávézó','Macskakávézó'],['macskabarát szállás','Macskabarát szállás']]};
+const PLACES_TXT={
+ kutya:{t:'Kutyabarát',s:'Kávézó, étterem, szállás, futtató, üzlet és strand a térképen',n:'Indulás előtt kérdezd meg, beengedik-e a kutyát, és milyen feltételekkel.'},
+ macska:{t:'Macskabarát',s:'Macskakávézó és macskabarát szállás a térképen',n:'Indulás előtt kérdezd meg, vihetsz-e macskát, és milyen feltételekkel. A macskakávézóban a ház macskái fogadnak: a sajátodat csak előzetes egyeztetés után vidd.'}};
+const PL_ALL='Magyarország';
+let plAll=false; /* „Országszerte” kapcsoló: csak a memóriában, nem mentődik */
+const plCity=()=>plAll||!S.settings.city?PL_ALL:S.settings.city;
+const plWhere=()=>plCity()===PL_ALL?'Keresés: egész Magyarország'+(S.settings.city?'':'. Ha beírod a településed, a közelben keresünk.'):'Keresés: '+S.settings.city;
+const placesSec=(p,h)=>{const l=p&&PLACES[p.species],x=l&&PLACES_TXT[p.species];return l?`${h?`<h2>${h}</h2>`:''}<p class="sub" style="margin:${h?'-4px':'0'} 0 10px">A Petavira nem ellenőrzi és nem ajánlja ezeket a helyeket, és a térkép olyat is mutathat, ahová nem vihetsz be állatot. ${x.n}</p>
+  <label class="ck" id="plAllBox"${S.settings.city?'':' hidden'}><input type="checkbox" id="plAll"${plAll?' checked':''} style="min-height:0"><span>Országszerte keressen</span></label>
+  <p class="sub" id="plWhere" style="margin:0 0 10px">${esc(plWhere())}</p>
+  <div class="places" id="placeBtns">${l.map(([q,t])=>`<a class="btn ghost" data-q="${q}" target="_blank" rel="noopener noreferrer" href="${esc(mapUrl(q,plCity()))}">${t}</a>`).join('')}</div>`:''};
+/* a település vagy a kapcsoló változásakor a linkek és a felirat frissítése újrarajzolás nélkül (a mezőben marad a fókusz) */
+function plSync(){if(!S.settings.city)plAll=false;const b=$('#plAllBox'),i=$('#plAll'),w=$('#plWhere');if(!w)return;
+  b.hidden=!S.settings.city;i.checked=plAll;w.textContent=plWhere();document.querySelectorAll('#placeBtns a').forEach(a=>{a.href=mapUrl(a.dataset.q,plCity())})}
+function vPlaces(p){
+  return`<button class="btn text back" data-act="tab" data-tab="home">‹ Főoldal</button><h1>Állatbarát helyek</h1><p class="sub" style="margin-top:6px">${PLACES_TXT[p.species].t} helyek keresése a Google Térképen.</p>
+  <label class="f"><span>Település (nem kötelező)</span><input id="cityIn" value="${esc(S.settings.city||'')}" maxlength="60" placeholder="pl. Szeged vagy Budapest XI. kerület" autocomplete="address-level2"></label>
+  ${placesSec(p)}<p class="sub" style="margin-top:12px">A térkép új lapon nyílik meg.</p>`}
 function vVets(){
   const p=pet(),ex=!!p&&['hullo','keteltu','hal','madar','gerinctelen'].includes(grp(p)),c=S.settings.city||'',a=(q,l,cls)=>`<a class="btn ${cls}" data-q="${q}" target="_blank" rel="noopener noreferrer" ${c?`href="${esc(mapUrl(q,c))}"`:'aria-disabled="true"'}>${l}</a>`;
   return`${BACK}<h1>Állatorvosok</h1><p class="sub" style="margin-top:6px">Írd be a településed, és a Google Térkép megmutatja a közeli rendelőket. A Petavira nem ajánl és nem tárol állatorvosokat.${ex?' Ennél a fajnál egzotikus állatokhoz értő állatorvost keresünk.':''}</p>${vpBtn(p)}
   <label class="f"><span>Település</span><input id="cityIn" value="${esc(c)}" maxlength="60" placeholder="pl. Szeged vagy Budapest XI. kerület" autocomplete="address-level2"></label>
-  <div id="mapBtns">${a(ex?'egzotikus állatorvos':'állatorvos',ex?'Egzotikus állatorvos keresése a térképen':'Állatorvos keresése a térképen','')}<div style="height:10px"></div>${a('állatorvosi ügyelet','Ügyelet keresése a térképen','ghost')}${p&&PLACES[p.species]?`<h2>Állatbarát helyek</h2><p class="sub" style="margin:-4px 0 10px">${PLACES_NOTE}</p>${placesBtns(p,c)}`:''}</div>
-  <p class="sub" style="margin-top:12px">A térkép új lapon nyílik meg, a település megadása után.</p>`}
+  <div id="mapBtns">${a(ex?'egzotikus állatorvos':'állatorvos',ex?'Egzotikus állatorvos keresése a térképen':'Állatorvos keresése a térképen','')}<div style="height:10px"></div>${a('állatorvosi ügyelet','Ügyelet keresése a térképen','ghost')}</div>
+  ${placesSec(p,'Állatbarát helyek')}
+  <p class="sub" style="margin-top:12px">A térkép új lapon nyílik meg. Az állatorvos kereséséhez add meg a települést.</p>`}
 /* ---------- „Még nincs állatom": örökbefogadás ----------
    Csak létező szervezet. A cím a szervezet saját oldala, ahol a gazdit kereső állatait mutatja be
    (ahol ilyen aloldalt nem találtunk, a főoldala). A linkek nem fizetett hirdetések.
@@ -4950,7 +4973,7 @@ function auErr(e){const c=String((e&&e.code)||''),m=String((e&&e.message)||'').t
   return`Most nem sikerült. Próbáld újra kicsit később.${c?` (hibakód: ${c.slice(0,40)})`:''}`}
 function renderTop(){const p=pet(),b=$('#petPill');b.hidden=!p;if(p)b.innerHTML=`${ava(p)}<b>${esc(petName(p))}</b><span aria-hidden="true">▾</span>`;
   document.documentElement.style.setProperty('--acc',GROUPS[p?grp(p):'egyeb'].c);$('#gear').setAttribute('aria-pressed',tab==='more');
-  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub',pets:'home',profile:'home'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
+  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub',pets:'home',profile:'home',places:'home'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
 let fxKey='',fxAt=0;
 function render(opt={}){
   const p=pet(),v=$('#view'),draft=$('#chatIn')?$('#chatIn').value:'';
@@ -4968,7 +4991,8 @@ function render(opt={}){
   else if(tab==='profile')v.innerHTML=vProfile();
   else if(!p)v.innerHTML=tab==='home'?vEmpty():vNeedPet();
   else if(tab==='hub')v.innerHTML=vHub(p);
-  else if(tab==='home')v.innerHTML=vHome(p);
+  else if(tab==='home'||(tab==='places'&&!PLACES[p.species]))v.innerHTML=vHome(p);
+  else if(tab==='places')v.innerHTML=vPlaces(p);
   else if(tab==='path')v.innerHTML=vPath(p);
   else if(tab==='health')v.innerHTML=vHealth(p);
   else if(tab==='food')v.innerHTML=vFood(p);
@@ -5579,6 +5603,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.name==='wcW'){const p=pet();if(p){p.wcW=+t.value;save();render()}}
   else if(t.name==='uvbM'){const p=pet();if(p){p.uvbM=+t.value;save();render()}}
   else if(t.id==='cityIn')save();
+  else if(t.id==='plAll'){plAll=t.checked;plSync()}
   else if(t.id==='stU'){/* v107: a napi adag mértékegysége a kiszereléshez igazodik */const db=t.value==='db',l=$('#stDL'),h=$('#stDbHint'),sg=$('#stSg'),d=$('#stD');if(l)l.textContent='Napi adag ('+(db?'darab':'gramm')+')';if(h)h.hidden=!db;if(sg)sg.hidden=db;if(d){d.placeholder=db?'pl. 5':'pl. 250';if(db&&d.dataset.sg&&d.value===d.dataset.sg)d.value=''}}
   else if(t.id==='coCat'){const b=$('#coStockBox');if(b){b.hidden=t.value!=='food';if(b.hidden){const c=$('#coStock');if(c)c.checked=false;$('#coStockF').hidden=true}}}
   else if(t.id==='coStock'){const f=$('#coStockF');if(f)f.hidden=!t.checked}
@@ -5592,7 +5617,7 @@ document.addEventListener('input',e=>{const t=e.target;
     else fillBreeds();return}
   if((t.name==='count'||t.name==='tankL'||t.name==='males')&&W&&$('#wzAq')){readWizard();const k=fkey(W);if(k)$('#wzAq').outerHTML=fishWarnHtml(k,W.count,W.tankL,'wzAq',1,W.males,wzMates(W));return}
   if(t.id==='chatIn'){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}
-  if(t.id==='cityIn'){const c=S.settings.city=t.value.trim();document.querySelectorAll('#mapBtns a').forEach(a=>{if(c){a.href=mapUrl(a.dataset.q,c);a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}})}});
+  if(t.id==='cityIn'){const c=S.settings.city=t.value.trim();document.querySelectorAll('#mapBtns a').forEach(a=>{if(c){a.href=mapUrl(a.dataset.q,c);a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}});plSync()}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();
   if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chatIn'&&matchMedia('(pointer:fine)').matches){e.preventDefault();if(!chatBusy)sendChat(e.target.value)}});

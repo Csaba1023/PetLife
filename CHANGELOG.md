@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Állatbarát helyek országszerte (2026. dec. 22.)
+- **12-22 – v108:** a kutyabarát kávézó, étterem, szállás és kutyafuttató mellé új Térkép-gombok: üzlet, bevásárlóközpont, strand; macskánál macskakávézó és macskabarát szállás. Település nélkül az egész országban keres, megadott településnél az „Országszerte keressen” kapcsolóval. Új „Állatbarát helyek” kártya a Főoldalon, saját képernyővel; a gombok az Állatorvosok és az Utazás oldalon is ott vannak. Saját helylista nincs, a helyeket nem ellenőrizzük (figyelmeztetés). Tesztelői javaslat.
+
 ### Tápkészlet darabban (2026. dec. 19.)
 - **12-19 – v107:** a tápkészlet-figyelőnél („Zsák rögzítése”) a kiszerelés és a napi adag darabban (db) is megadható – rovareleséghez (pl. 50 db tücsök, napi 5 db). A kiírások, az értesítés, a költségnapló megjegyzése és a Tanácsadó is darabbal számol; a régi zsákok grammban maradnak. Tesztelői javaslat.
 
