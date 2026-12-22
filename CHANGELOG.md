@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Megbízhatóbb szállás- és üzletkeresés (2026. dec. 22.)
+- **12-22 – v109:** kutyánál a szállás és az üzlet gombja a Google Térkép helyett a kutyabarathelyek.hu gyűjteményét nyitja meg, mert a Térkép sok olyan helyet is mutatott, ahová nem biztos, hogy bevihető a kutya. A bevásárlóközpont-gomb ugyanezért kikerült. Macskánál új figyelmeztetés: sok szállás csak kutyát fogad.
+
 ### Állatbarát helyek országszerte (2026. dec. 22.)
 - **12-22 – v108:** a kutyabarát kávézó, étterem, szállás és kutyafuttató mellé új Térkép-gombok: üzlet, bevásárlóközpont, strand; macskánál macskakávézó és macskabarát szállás. Település nélkül az egész országban keres, megadott településnél az „Országszerte keressen” kapcsolóval. Új „Állatbarát helyek” kártya a Főoldalon, saját képernyővel; a gombok az Állatorvosok és az Utazás oldalon is ott vannak. Saját helylista nincs, a helyeket nem ellenőrizzük (figyelmeztetés). Tesztelői javaslat.
 
