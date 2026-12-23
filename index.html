@@ -206,6 +206,9 @@ a.btn{text-decoration:none}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .back{margin-left:-8px}
 .fab{position:fixed;z-index:6;right:max(16px,calc(50% - 264px));bottom:calc(76px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 18px;border-radius:26px;border:0;background:var(--brand);color:var(--brand-ink);font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px -6px rgba(8,22,18,.55)}
+/* v110: „Új esemény” az Életút lapon – bal oldalt, a Kérdezz gombbal egy magasságban */
+.fab.ev{right:auto;left:max(16px,calc(50% - 264px));background:var(--card);color:var(--brand);border:1.5px solid var(--brand)}
+#fabEv:not([hidden]),#fabEv:not([hidden])+.fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))} /* ne érjen a Tanácsadó köréhez */
 .sheet.chatsheet{display:flex;flex-direction:column;height:88%;padding:14px 0 0;overflow:hidden}
 .chatsheet .composer{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .aitext{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -420,10 +423,11 @@ body>*:not(#print){display:none!important}
   <button class="tab" data-act="tab" data-tab="hub"><i><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/></svg></i>Gondozás</button>
   <button class="tab" data-act="tab" data-tab="health"><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Egészség</button>
 </div></nav>
+<button class="fab ev" id="fabEv" data-act="evNew" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Új esemény</button>
 <button class="fab" id="fab" data-act="ask" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Kérdezz</button>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="app.js?v=petlife-v109"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
+<script src="app.js?v=petlife-v110"></script><!-- D kör (K3): a verzió = sw.js V; a kettőt együtt léptesd (a projekt kliens-tesztje ellenőrzi; a tárolóba az M1-gyel kerül) -->
 </body>
 </html>

@@ -3350,7 +3350,7 @@ function vPath(p){
     const s=statusOf(x),m=x.m;
     if(x.done)return`<li class="it done"><div class="card"><b>${esc(m.t)}</b><span class="when">${fmtDate(x.date)}</span>${x.done.note?`<p>${esc(x.done.note)}</p>`:''}${tags(m)}<div class="acts"><span class="ok">✓ Megvolt</span><button class="btn text" data-act="untick" data-id="${x.done.id}">Visszavonás</button></div></div></li>`;
     return`<li class="it ${s}"><div class="card"><b>${esc(m.t)}</b><span class="when">${s==='missed'?'Ha megvolt, jelöld be.':whenText(x)}</span><p>${esc(m.d)}</p>${tags(m)}<div class="acts"><button class="btn small${s==='later'||s==='missed'?' ghost':''}" data-act="tick" data-key="${m.key}">Megvolt</button></div></div></li>`};
-  return`<div class="row" style="justify-content:space-between"><h1>Életút</h1><button class="btn small" data-act="evNew">Új esemény</button></div>
+  return`<h1>Életút</h1>
   <p class="sub" style="margin-top:6px">${esc(petName(p))} életének fontos pillanatai és a saját bejegyzéseid, időrendben.${p.est?' A születési dátum becsült, ezért az időpontok hozzávetőlegesek.':''}</p>
   <ul class="tl">${arr.map(row).join('')}</ul>
   <p class="note">A mérföldkövek tájékoztató jellegűek, a magyarországi előírások és az általános ajánlások alapján.</p>${infoNote('path',p,1)}`}
@@ -4979,7 +4979,7 @@ function auErr(e){const c=String((e&&e.code)||''),m=String((e&&e.message)||'').t
   return`Most nem sikerült. Próbáld újra kicsit később.${c?` (hibakód: ${c.slice(0,40)})`:''}`}
 function renderTop(){const p=pet(),b=$('#petPill');b.hidden=!p;if(p)b.innerHTML=`${ava(p)}<b>${esc(petName(p))}</b><span aria-hidden="true">▾</span>`;
   document.documentElement.style.setProperty('--acc',GROUPS[p?grp(p):'egyeb'].c);$('#gear').setAttribute('aria-pressed',tab==='more');
-  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub',pets:'home',profile:'home',places:'home'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
+  const cur={food:'hub',vets:'hub',care:'hub',prod:'hub',cost:'hub',walk:'hub',pets:'home',profile:'home',places:'home'}[tab]||tab;$('#fab').hidden=!p||tab==='ai';/* v110 (tesztelői javaslat): az „Új esemény” gomb görgetéskor is látszik, csak az Életút lapon */$('#fabEv').hidden=!p||tab!=='path';document.querySelectorAll('.tab').forEach(t=>t.dataset.tab===cur?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))}
 let fxKey='',fxAt=0;
 function render(opt={}){
   const p=pet(),v=$('#view'),draft=$('#chatIn')?$('#chatIn').value:'';
