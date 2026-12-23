@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Mindig látható „Új esemény” gomb (2026. dec. 23.)
+- **12-23 – v110:** az Életút lapon az „Új esemény” gomb görgetés közben is látszik, a „Kérdezz” gombbal egy magasságban. Tesztelői javaslat.
+
 ### Megbízhatóbb szállás- és üzletkeresés (2026. dec. 22.)
 - **12-22 – v109:** kutyánál a szállás és az üzlet gombja a Google Térkép helyett a kutyabarathelyek.hu gyűjteményét nyitja meg, mert a Térkép sok olyan helyet is mutatott, ahová nem biztos, hogy bevihető a kutya. A bevásárlóközpont-gomb ugyanezért kikerült. Macskánál új figyelmeztetés: sok szállás csak kutyát fogad.
 
