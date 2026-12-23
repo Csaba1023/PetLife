@@ -525,7 +525,7 @@ const FOOD={
   freqAll:'Naponta adj friss eleséget és vizet; a romlandó maradékot még aznap vedd ki.',sw:BIRD_SW,bad:BIRD_BAD,extra:BIRD_EXTRA}};
 /* becsült napi energiaigény: 70 × kg^0,75 (nyugalmi igény) × életszakasz-szorzó */
 function kcalRange(p){
-  const kg=+p.weight,st=stageOf(p);if(!kg||!st||(p.species!=='kutya'&&p.species!=='macska'))return null;
+  const kg=+p.weight,st=stageOf(p);if(!kg||!st||(p.species!=='kutya'&&p.species!=='macska')||wBad(p,kg))return null;
   const n=p.neutered==='igen',F=p.species==='kutya'
     ?{kolyok:ageM(p)<4?[2.7,3]:[2,2.5],novendek:[1.8,2],felnott:n?[1.4,1.6]:[1.6,1.8],idos:[1.2,1.4]}
     :{kolyok:[2,2.5],novendek:[1.6,2],felnott:n?[1,1.2]:[1.2,1.4],idos:[1.1,1.4]};
@@ -3499,7 +3499,7 @@ function vHealth(p){
     const diff=d===null?'':d?`, ${d>0?'+':'−'}${wTxt(p,Math.abs(d))} az előző méréshez képest`:', változatlan';
     const ls=lenSp(p)?l.filter(e=>e.cm>0):[],lab=lenSp(p)?lenLab(p):'',lc=ls.length>1?Math.round((ls[0].cm-ls[1].cm)*10)/10:null;
     const lenCard=ls.length?`<div class="card" id="lenCard" style="margin-top:14px"><b>${lab}</b><div class="num">${cmTxt(ls[0].cm)}</div><span class="when">${fmtDate(D(ls[0].date))}${lc===null?'':lc?`, ${lc>0?'+':'−'}${cmTxt(Math.abs(lc))} az előző méréshez képest`:', változatlan'}</span>${ls.length>1?chart([...ls].reverse().map(e=>({date:e.date,kg:e.cm})),p,{num:v=>String(Math.round(v*10)/10).replace('.',','),txt:cmTxt,lab:lab+'-görbe'}):''}</div>`:'';
-    b=`<div class="card" style="margin-top:14px">${last?`<div class="num">${wTxt(p,last.kg)}</div><span class="when">${fmtDate(D(last.date))}${diff}</span>${chart([...l].reverse(),p)}`:'<p class="sub" style="margin:0">Még nincs rögzített mérés.</p>'}</div>${lenCard}
+    b=`<div class="card" style="margin-top:14px">${last?`<div class="num">${wTxt(p,last.kg)}</div><span class="when">${fmtDate(D(last.date))}${diff}</span>${chart([...l].reverse(),p)}`:'<p class="sub" style="margin:0">Még nincs rögzített mérés.</p>'}${last&&wBad(p,last.kg)?`<p class="err" id="wBadMsg" style="margin:10px 0 0">Ez a súly nem lehet jó (legfeljebb ${wTxt(p,wLimits(p).bad)} adható meg). Töröld a mérést, és rögzítsd újra.</p>`:''}</div>${lenCard}
     <p style="margin-top:12px"><button class="btn" data-act="wNew">${lenSp(p)?'Mérés rögzítése':'Súly rögzítése'}</button></p>
     ${l.length?`<h2>Mérések</h2><ul class="list">${l.slice(0,12).map(e=>`<li><div style="flex:1"><b>${wTxt(p,e.kg)}${e.cm?` · ${cmTxt(e.cm)}`:''}</b><span class="when">${fmtDate(D(e.date))}</span></div>${delBtn(e.id)}</li>`).join('')}</ul>`:''}
     ${lenSp(p)?`<p class="sub" style="margin-top:14px" id="lenTip">A súlyt és a ${lab.toLowerCase()}t érdemes együtt követni: ha a súly gyorsan nő, a ${lab.toLowerCase()} viszont alig, elhízhat; ha a súlya csökken, kérj állatorvosi tanácsot. ${lenHow(p)}</p>`:''}
@@ -3764,6 +3764,62 @@ const WATCH_GAIN={kutya:1,macska:1};
 const DOG_KG={kicsi:[0,10],kozepes:[10,25],nagy:[25,45],orias:[45,null]};
 function dogWarn(p,kg,d){if(!p||p.species!=='kutya')return'';const z=sizeOf(p),r=DOG_KG[z];if(!r)return'';const st=stageAt(p,D(d)),young=st==='kolyok'||st==='novendek';
   return r[1]!=null&&kg>r[1]*1.5||!young&&r[0]&&kg<r[0]*.5?`Ez szokatlan súly egy ${SIZE_HU[z]} kutyánál (${SIZE_HINT[z].replace(/^\S+ /,'').replace(/[()]/g,'')}). Ellenőrizd a beírt számot. Ha biztosan jó, nyomd meg újra a mentést.`:''}
+/* v111 (Csaba kérése, dec. 23.): beírt értékek ellenőrzése, két szinten.
+   ask = szokatlan: rákérdezünk, ugyanazzal az értékkel a második mentés átmegy; bad = irreális: nem menthető.
+   WREF: a felnőtt súly szokásos tartománya kg-ban [alsó, felső], forrásból (lekérve 2026-12-23; részletek: a projekt v111-es forrásjegyzéke).
+   Rákérdezés: felső × 1,5 fölött, felnőttnél alsó × 0,5 alatt; tiltás: felső × 3 fölött. A szorzók technikai tűréshatárok, nem forrásadatok.
+   A harmadik és negyedik elem (ha van) a rákérdezés és a tiltás saját határa. null alsó érték = nincs alsó figyelmeztetés
+   (törpe változatok, kis hímek vagy hiányos adat miatt). */
+const WREF={
+  /* macska: nagyon könnyű testű nőstények átlaga 2,8 kg (Br J Nutr, S0007114511001802); a Maine Coon felső értéke 11,3 kg (Trupanion); a valaha mért legnehezebb macska 21,3 kg (Guinness) */
+  macska:[2.8,11.3,11.3,25],
+  /* nyúl: Teddy törpe 0,8 kg-tól; belga óriás kb. 10 kg-ig (WebMD), az egyedi rekord 22 kg körül */
+  nyul:[.8,10,10,25],
+  /* rágcsálók: Merck „Biological Data of Pet Rodents” és PMC7110626 1. táblázat (a tágabb érték); a patkány felső értéke VetTechPrep */
+  tengerimalac:[.7,1.6],horcsog:[null,.15],csincsilla:[.4,.8],eger:[.018,.063],patkany:[.2,.8],futoeger:[.045,.135],degu:[.17,.35],
+  /* görény: PMC7152062 11-10. táblázat; törpesün, erszényesmókus: Merck */
+  goreny:[.65,2],torpesun:[.3,.6],cukormokus:[.08,.16],
+  /* madarak: nimfa VCA; kanári és pintyek PMC7110521; hullámos: egyetlen átlagérték (30 g, ILAR J 38:3), ezért tágabb saját határral */
+  hullamos:[.03,.03,.06,.15],nimfa:[.08,.095],kanari:[.015,.025],pinty:[.007,.02],
+  /* hüllők, axolotl: LafeberVet (leopárdgekkó), Chewy és Petco (agáma, v96 forrásjegyzék), PangoVet és morereptiles.com (vitorlásgekkó), avianandexotic.com (királypiton),
+     vaherpsociety (ékszerteknős: legnagyobb mért súly), az app saját fajlapjai (szegélyes, sarkantyús), Shubenacadie Wildlife Park (axolotl); a kukoricasiklónál csak tenyésztői adat volt */
+  leopardgekko:[.045,.09],agama:[.25,.7],vitorlasgekko:[.035,.06],kiralypiton:[null,3.175],kukoricasiklo:[null,1.02],diszteknos:[null,3.2],szegelyesteknos:[null,3],sarkantyusteknos:[null,50],axolotl:[.06,.3]};
+/* ahol nincs megbízható súlyadat: csak tág technikai plafon (kg), rákérdezés nélkül */
+const wCap=p=>KG.has(p.species)?100:grp(p)==='emlos'&&GRAM.has(p.species)?.5:grp(p)==='hullo'?10:grp(p)==='keteltu'?2:grp(p)==='madar'?1:200;
+const DOG_BAD={kicsi:30,kozepes:75,nagy:135,orias:160}; /* a sáv felső határának háromszorosa; óriásnál a valaha mért legnehezebb kutya (155,6 kg, Guinness) fölé kerekítve */
+function wLimits(p){if(p.species==='kutya')return{bad:DOG_BAD[sizeOf(p)]||160};const r=WREF[p.species];return r?{lo:r[0]==null?null:r[0]*.5,ask:r[2]||r[1]*1.5,bad:r[3]||r[1]*3}:{bad:wCap(p)}}
+const wBad=(p,kg)=>kg>wLimits(p).bad;
+const chkName=p=>speciesLabel(p).replace(/\s*\(.*\)/,'').toLowerCase();
+const CHK_AGAIN='Ha biztosan jó, nyomd meg újra a mentést.';
+/* prev: a korábbi mérések (recs-sorrend, a legújabb elöl) */
+function weightCheck(p,kg,d,prev=[]){const L=wLimits(p),dog=p.species==='kutya',who=dog?`${SIZE_HU[sizeOf(p)]} kutyánál`:null,name=chkName(p);
+  if(kg>L.bad)return{bad:`Ez a súly nem lehet jó${dog?` egy ${who}`:p.species==='egyeb'?'':` (faj: ${name})`}. Legfeljebb ${wTxt(p,L.bad)} adható meg.${dog?' Ellenőrizd a számot és a kutya beállított méretét.':gramSp(p)?' Grammban írd be.':' Ellenőrizd a számot és a tizedesvesszőt.'}`};
+  const dw=dogWarn(p,kg,d);if(dw)return{ask:dw};
+  const st=stageAt(p,D(d)),grown=st==='felnott'||st==='idos';
+  if(L.ask&&kg>L.ask||grown&&L.lo&&kg<L.lo)return{ask:`Szokatlan súly: ${wTxt(p,kg)} (faj: ${name}). Ellenőrizd a beírt számot. ${CHK_AGAIN}`};
+  const e=prev.find(x=>x.date<d&&!wBad(p,x.kg));
+  if(e&&e.kg>0){const q=kg/e.kg,days=Math.round((D(d)-D(e.date))/DAY),s0=stageAt(p,D(e.date)),adult=grown&&(s0==='felnott'||s0==='idos');
+    if(q<=.5||adult&&q>=2||days<=31&&q>=3)return{ask:`Nagy eltérés az előző méréshez képest: ${wTxt(p,e.kg)} → ${wTxt(p,kg)}. Ellenőrizd a beírt számot. ${CHK_AGAIN}`}}
+  return null}
+/* életkor: az idős kor kezdete (LIMITS) a jellemző élettartam alsó értékének kb. 80%-a; ennek 2,5-szerese fölött rákérdezünk, 5-szöröse fölött nem menthető (legfeljebb 150 év).
+   Macska 40, kutya 32 év: a rekordok (Guinness: 38, illetve 29,5 év) fölé kerekítve. Szakaszhatár nélkül marad a 40 év; „Egyéb” állatnál 100 év. */
+const AGE_BAD={macska:480,kutya:384};
+function ageCheck(p,birth,t=today()){const o=(limitsFor(p)||[])[2]||0,bad=AGE_BAD[p.species]||(o?Math.min(1800,o*5):p.species==='egyeb'?1200:480),m=ageMAt({birth:iso(birth)},t),yr=x=>x>=24?`${Math.round(x/12)} év`:`${Math.round(x)} hónap`;
+  if(m>bad)return{bad:1,max:yr(bad)};
+  return o&&m>o*2.5?{ask:`Ez szokatlanul magas kor (${yr(m)}, faj: ${chkName(p)}). Ellenőrizd a beírt értéket. ${CHK_AGAIN}`}:null}
+/* testhossz: fajcsoportonkénti technikai plafon (cm), és rákérdezés, ha az előző méréstől nagyon eltér */
+const lenMax=p=>sp(p).t==='teknos'?100:sp(p).t==='kigyo'?LEN_MAX:p.species==='zoldleguan'?200:grp(p)==='keteltu'?50:120;
+function lenCheck(p,cm,d,prev=[]){const e=prev.find(x=>x.cm>0&&x.date<d);if(!e)return null;const q=cm/e.cm,days=Math.round((D(d)-D(e.date))/DAY);
+  return q<=.67||days<=90&&q>=2?{ask:`Nagy eltérés az előző méréshez képest: ${cmTxt(e.cm)} → ${cmTxt(cm)}. Ellenőrizd a beírt számot. ${CHK_AGAIN}`}:null}
+/* vízértékek: a fajhoz tartozó céltartománytól nagyon eltérő (vagy cél nélkül szélsőséges) értéknél rákérdezünk; a tűrések technikai értékek */
+const WASK={temp:[10,36],ph:[4,10],nh3:[null,10],no2:[null,10],no3:[null,250],gh:[null,40],kh:[null,25]},WTOL={temp:10,ph:2.5,sg:.01};
+function waterCheck(p,e){const G=wGoals(p),out=[];for(const f of wFields(p)){const v=e[f];if(v==null)continue;const g=G[f],t=WTOL[f],a=t&&g&&g[0]!=null?[g[0]-t,g[1]+t]:WASK[f];if(a&&(a[0]!=null&&v<a[0]||v>a[1]))out.push(`${WF[f][0]} ${aqNum(f,v)}${WF[f][1]?' '+WF[f][1]:''}`)}
+  return out.length?{ask:`Szokatlan érték: ${out.join(', ')}. Ellenőrizd a beírt számot. ${CHK_AGAIN}`}:null}
+/* napi adag (g): a testsúly 20%-a (kutya, macska), a többi emlősnél, madárnál és hüllőnél 50%-a fölött rákérdezünk; súlyadat nélkül a faj felső értékéből számolunk */
+function doseCheck(p,g){const dog=p.species==='kutya',w=(+p.weight>0&&!wBad(p,+p.weight)?+p.weight:0)||(dog?(DOG_KG[sizeOf(p)]||[])[1]||80:(WREF[p.species]||[])[1]);
+  return w&&g>w*1000*(dog||p.species==='macska'?.2:.5)?{ask:`Szokatlanul nagy napi adag: ${g} g (faj: ${chkName(p)}). Ellenőrizd a beírt számot. ${CHK_AGAIN}`}:null}
+/* igaz, ha meg kell állni: az első mentésnél kiírja a kérdést, ugyanazokkal az értékekkel másodszorra továbbenged */
+function askTwice(btnSel,errSel,c,key){if(!c)return false;if(c.bad){showErr(errSel,c.bad);return true}const b=$(btnSel);if(!b||b.dataset.ok===key)return false;b.dataset.ok=key;showErr(errSel,c.ask);return true}
 function watchFor(p,t=today()){const out=[],sp=p.species,tdS=iso(t);
   /* súlycsökkenés */
   if(WATCH_W[sp]){const l=recs(p,'w'),last=l[0];
@@ -3848,6 +3904,7 @@ function vFood(p){
   /* adatvezérelt adatlap: ami az adott fajnál hiányzik (táplista, szakasz szerinti gyakoriság), az a lapról is kimarad */
   const kc=kcalRange(p),k100=+p.kcal100||0,meals=F.meals&&st?F.meals[st]:0,fl=foods(p),freq=(F.freq&&st&&F.freq[st])||F.freqAll||'';let portion;
   if(F.base)portion=`<ul class="tips" style="margin-bottom:-12px">${F.base.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  else if(!kc&&+p.weight>0&&wBad(p,+p.weight))portion=`<p class="sub">A rögzített súly (${wTxt(p,+p.weight)}) nem lehet jó, ezért nem számolunk belőle napi adagot. Javítsd ki.</p><button class="btn small" data-act="wNew">Súly rögzítése</button>`;
   else if(!kc)portion=`<p class="sub">Add meg ${esc(petName(p))} súlyát, és megbecsülöm a napi energiaigényét.</p><button class="btn small" data-act="wNew">Súly rögzítése</button>`;
   else{const g=k100?kc.map(v=>Math.round(v/k100*100/5)*5):null;
     portion=`<div class="num">kb. ${kc[0]}–${kc[1]} kcal</div><span class="when">naponta, ${fmtKg(+p.weight)} kg testsúlyra</span>
@@ -5103,13 +5160,17 @@ function wizardNext(){
     if(w.mode==='date'){if(!w.birth)w.err='Add meg a születési dátumot, vagy válaszd a becsült kort.';else birth=D(w.birth)}
     else{const y=+w.ey||0,m=+w.em||0,k=+w.ew||0;if(y<0||m<0||k<0||!(y||m||k))w.err='Adj meg legalább egy értéket a becsült korhoz (év, hónap vagy hét).';else{birth=addM(t,-(y*12+m));birth.setDate(birth.getDate()-k*7)}}
     if(birth&&(isNaN(birth)||birth>t))w.err='A születési dátum nem lehet a jövőben.';
-    else if(birth&&birth<addM(t,-Math.max(480,((limitsFor(w)||[])[2]||0)*3)))w.err=w.mode==='est'?'Ennyi idős nem lehet. A „Hány éves?” mezőbe a korát írd (pl. 3), ne a születési évét.':'Ez a dátum túl régi. Ellenőrizd az évszámot.';
+    /* v111: a változatlan (régen mentett) érték nem akadályozza a profil mentését */
+    const old0=w.edit&&S.pets.find(x=>x.id===w.id),same=!!old0&&old0.species===w.species&&old0.breed===w.breed&&(old0.size||'')===(w.size||''),asks=[];
+    if(!w.err&&birth&&!(same&&old0.birth===iso(birth))){const c=ageCheck(w,birth,t);if(c&&c.bad)w.err=w.mode==='est'?`Ennyi idős nem lehet (legfeljebb ${c.max}). A „Hány éves?” mezőbe a korát írd (pl. 3), ne a születési évét.`:`Ez a dátum túl régi (a kor legfeljebb ${c.max} lehet). Ellenőrizd az évszámot.`;else if(c)asks.push(c.ask)}
     const fish=g==='hal',gr=gramSp(w);let kg=null,cnt=null,tank=null;
     if(fish){cnt=parseInt(w.count,10);tank=numHU(w.tankL);
       if(!w.err&&!(cnt>=1&&cnt<=999))w.err='Add meg, hány hal él az akváriumban (1 és 999 között).';else if(!w.err&&!(tank>0&&tank<=10000))w.err='Add meg az akvárium méretét literben, pl. 60.';
       else if(!w.err&&String(w.males??'').trim()!==''&&!(intOr(w.males)!=null&&intOr(w.males)<=cnt))w.err='A hímek száma 0 és a halak száma közötti egész szám legyen (vagy hagyd üresen).'}
-    else if(w.weight!==''&&!noWeight(w)){kg=numHU(w.weight);if(gr)kg/=1000;if(!(kg>0&&kg<200))w.err=gr?'A súlyt számmal add meg grammban, pl. 65.':'A súlyt számmal add meg kg-ban, pl. 12,5.'}
+    else if(w.weight!==''&&!noWeight(w)){kg=numHU(w.weight);if(gr)kg/=1000;if(!(kg>0&&(!gr||kg*1000>=.5)))w.err=w.err||(gr?'A súlyt számmal add meg grammban, pl. 65.':'A súlyt számmal add meg kg-ban, pl. 12,5.');
+      else if(!w.err&&birth&&!(same&&+old0.weight>0&&wNum(w,old0.weight)===wNum(w,kg))){const c=weightCheck({...w,birth:iso(birth)},kg,iso(t),old0?recs(old0,'w'):[]);if(c&&c.bad)w.err=c.bad;else if(c)asks.push(c.ask)}}
     if(!w.err&&!fish&&w.home&&(!DATE_OK.test(w.home)||w.home>iso(t)||(birth&&w.home<iso(birth))))w.err='A „Mikor került hozzád?” dátum nem lehet jövőbeli, és nem lehet korábbi a születésnél.';
+    if(!w.err&&asks.length){const key=[w.species,w.size,w.mode==='est'?[w.ey,w.em,w.ew]:w.birth,w.weight].join('|');if(w.okKey!==key){w.okKey=key;w.err=asks.map((a,i)=>i<asks.length-1?a.replace(CHK_AGAIN,'').trim():a).join(' ')}}
     if(!w.err){
       const old=w.edit&&S.pets.find(x=>x.id===w.id),bs=iso(birth);
       const p={id:old?old.id:newId(),name:clean(w.name),species:w.species,speciesName:w.species==='egyeb'?clean(w.speciesName):'',breed:(w.species==='egyeb'?clean(w.breed):w.breed)||'mix',size:w.size,count:cnt,tankL:tank,birth:bs,
@@ -5524,6 +5585,7 @@ const ACT={
     if(db?!(Number.isInteger(g)&&g>=1&&g<=10000):!(g>=10&&g<=100000))return showErr('#stErr',db?'A kiszerelés egész szám legyen, 1 és 10 000 db között.':'A kiszerelés 10 g és 100 kg között lehet.');if(!/^\d{1,4}$/.test(dRaw)||d<1||d>5000)return showErr('#stErr',db?'A napi adagot egész darabban add meg (1–5000).':'A napi adagot egész grammban add meg (1–5000).');
     if(d>g)return showErr('#stErr',db?'A napi adag nem lehet több, mint a kiszerelés.':'A napi adag nem lehet több, mint a zsák.');if(!DATE_OK.test(start)||D(start)>today())return showErr('#stErr','A kibontás napja mai vagy korábbi legyen.');
     const ftRaw=($('#stFt')||{value:''}).value.replace(/[\s.]/g,''),ft=ftRaw?+ftRaw:0;if(ftRaw&&(!/^\d{1,7}$/.test(ftRaw)||ft<1||ft>COST_MAX))return showErr('#stErr','Az árat egész forintban add meg (1 és 5 000 000 között), vagy hagyd üresen.');
+    if(!db&&!(edit&&p.stock&&!stDb(p.stock)&&p.stock.d===d)&&askTwice('#sheet [data-act="stockSave"]','#stErr',doseCheck(p,d),String(d)))return;
     const o={name,g,d,start,w:STOCK_W.includes(w)?w:7,...(db?{u:'db'}:{})};if(edit&&p.stock&&p.stock.costId)o.costId=p.stock.costId;
     stockClose(p,edit);if(ft&&!premOK('cost')&&!stockCost(p,o))o.ft=ft;else stockLinkCost(p,o,ft);
     p.stock=o;save();closeSheet();render();const i=stockInfo(p);toast(i?`Mentve. Kb. ${Math.max(0,i.left)} napra elég.`:'Mentve')},
@@ -5535,7 +5597,7 @@ const ACT={
     if(!old&&!premOK('cost'))return;const o={ft,cat,date,note};
     /* v97: új zsák a kiadásból (csak új, táp kategóriájú kiadásnál) */ const cb=$('#coStock');let st=null;
     if(!old&&cat==='food'&&cb&&cb.checked&&premOK('food')){const u=$('#coU').value==='g'?1:1000,g=Math.round(numHU($('#coG').value)*u),dRaw=$('#coD').value.trim(),d=+dRaw;
-      if(!(g>=10&&g<=100000))return showErr('#coErr','A kiszerelés 10 g és 100 kg között lehet.');if(!/^\d{1,4}$/.test(dRaw)||d<1||d>5000)return showErr('#coErr','A napi adagot egész grammban add meg (1–5000).');if(d>g)return showErr('#coErr','A napi adag nem lehet több, mint a zsák.');
+      if(!(g>=10&&g<=100000))return showErr('#coErr','A kiszerelés 10 g és 100 kg között lehet.');if(!/^\d{1,4}$/.test(dRaw)||d<1||d>5000)return showErr('#coErr','A napi adagot egész grammban add meg (1–5000).');if(d>g)return showErr('#coErr','A napi adag nem lehet több, mint a zsák.');if(askTwice('#sheet [data-act="costSave"]','#coErr',doseCheck(p,d),String(d)))return;
       st={name:clean(note,40)||'',g,d,start:date,w:p.stock&&STOCK_W.includes(+p.stock.w)?+p.stock.w:7}}
     if(old){Object.assign(old,o);[p.stock,...(p.stockHist||[])].forEach(x=>{if(x&&x.costId===old.id)x.ft=ft})}else{const id=newId();S.events.push({id,petId:p.id,kind:'cost',...o});if(st){stockClose(p,false);st.costId=id;st.ft=ft;if(!st.name)delete st.name;p.stock=st}}
     save();closeSheet();render();if(st){const i=stockInfo(p);toast(i?`Kiadás mentve. A készlet kb. ${Math.max(0,i.left)} napra elég.`:'Kiadás mentve')}else toast('Kiadás mentve')},
@@ -5572,9 +5634,9 @@ const ACT={
     if(!n)return showErr('#hErr','Írj be legalább egy mért értéket.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
     S.events=S.events.filter(x=>!(x.petId===p.id&&x.kind==='terra'&&x.date===d&&(x.tod||'d')===tod));S.events.push(e);save();closeSheet();render();toast('Mérés mentve')},
   uvbOn(){pet().uvbOn=true;save();render()},uvbOff(){pet().uvbOn=false;save();render()},
-  wSave(){const p=pet(),gr=gramSp(p),kg=numHU($('#wKg').value)/(gr?1000:1),d=$('#hDate').value;if(!(kg>0&&kg<200))return showErr('#hErr',gr?'A súlyt számmal add meg grammban, pl. 65.':'A súlyt számmal add meg kg-ban, pl. 12,5.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
-    let cm=null;{const el=$('#wCm'),raw=el&&lenSp(p)?el.value.trim():'';if(raw){const v=numHU(raw);if(!/^\d{1,3}([.,]\d)?$/.test(raw)||!(v>=LEN_MIN&&v<=LEN_MAX))return showErr('#hErr',`${az(lenLab(p))} ${lenLab(p).toLowerCase()}t 0,5 és 300 cm közötti számmal add meg, pl. 45.`);cm=Math.round(v*10)/10}}
-    {const w=dogWarn(p,kg,d),btn=$('#sheet [data-act="wSave"]');if(w&&btn&&btn.dataset.ok!==String(kg)){btn.dataset.ok=String(kg);return showErr('#hErr',w)}}
+  wSave(){const p=pet(),gr=gramSp(p),kg=numHU($('#wKg').value)/(gr?1000:1),d=$('#hDate').value;if(!(kg>0&&(!gr||kg*1000>=.5)))return showErr('#hErr',gr?'A súlyt számmal add meg grammban, pl. 65.':'A súlyt számmal add meg kg-ban, pl. 12,5.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
+    let cm=null;{const el=$('#wCm'),raw=el&&lenSp(p)?el.value.trim():'';if(raw){const v=numHU(raw);if(!/^\d{1,3}([.,]\d)?$/.test(raw)||!(v>=LEN_MIN&&v<=lenMax(p)))return showErr('#hErr',`${az(lenLab(p))} ${lenLab(p).toLowerCase()}t 0,5 és ${lenMax(p)} cm közötti számmal add meg, pl. 45.`);cm=Math.round(v*10)/10}}
+    {const l=recs(p,'w'),a=weightCheck(p,kg,d,l),b=cm?lenCheck(p,cm,d,l):null,c=a&&a.bad?a:a&&b?{ask:a.ask.replace(CHK_AGAIN,'')+b.ask}:a||b;if(askTwice('#sheet [data-act="wSave"]','#hErr',c,[kg,cm,d].join('|')))return}
     S.events=S.events.filter(e=>!(e.petId===p.id&&e.kind==='w'&&e.date===d));S.events.push({id:newId(),petId:p.id,kind:'w',date:d,kg,...(cm?{cm}:{})});syncWeight(p);save();closeSheet();render();toast(cm?'Mérés mentve':'Súly mentve')},
   symSave(el){const text=$('#syText').value.trim(),d=$('#hDate').value,ai=el.dataset.ai;if(!text)return showErr('#hErr','Írd le röviden, mit vettél észre.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
     const e={id:newId(),petId:pet().id,kind:'sym',date:d,text,sev:($('input[name=sySev]:checked')||{}).value||''};S.events.push(e);save();closeSheet();render();toast('Tünet mentve');if(ai)symAsk(e)},
@@ -5719,6 +5781,7 @@ Object.assign(ACT,{
     for(const f of wFields(p)){const raw=$('#wt_'+f).value.trim();if(!raw)continue;const v=numHU(raw),min=f==='sg'?1:0,k=f==='sg'?1000:f==='nh3'||f==='no2'?100:10;
       if(!/^\d{1,3}([.,]\d{1,3})?$/.test(raw)||!(v>=min&&v<=WF[f][3]))return showErr('#hErr',`${WF[f][0]}: ${min} és ${String(WF[f][3]).replace('.',',')} közötti számot adj meg (${WF[f][4]}).`);e[f]=Math.round(v*k)/k;n++}
     if(!n)return showErr('#hErr','Írj be legalább egy mért értéket.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
+    if(askTwice('#sheet [data-act="waterSave"]','#hErr',waterCheck(p,e),JSON.stringify(e)+d))return;
     const old=S.events.find(x=>x.petId===p.id&&x.kind==='water'&&x.date===d);if(old)Object.assign(old,e);else S.events.push(Object.assign({id:newId(),petId:p.id,kind:'water',date:d},e));save();closeSheet();render();toast('Mérés mentve')},
   wcSave(){const p=pet(),d=$('#hDate').value,raw=$('#wcPct').value.trim(),pct=raw?+raw:null;if(raw&&!(/^\d{1,3}$/.test(raw)&&pct>=1&&pct<=100))return showErr('#hErr','Az arányt 1 és 100 közötti egész számmal add meg, pl. 20.');if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');
     S.events=S.events.filter(x=>!(x.petId===p.id&&x.kind==='wchg'&&x.date===d));const e={id:newId(),petId:p.id,kind:'wchg',date:d};if(pct)e.pct=pct;S.events.push(e);save();closeSheet();render();toast('Vízcsere mentve')}});

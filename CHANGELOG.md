@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Beírt értékek ellenőrzése (2026. dec. 23.)
+- **12-23 – v111:** a szokatlan értékekre rákérdezünk, az irreálisakat nem engedjük menteni. Súly és életkor fajonként (felvételnél, a profilban és az Egészség lapon), továbbá testhossz, vízértékek és napi tápadag. Nagy eltérésnél az előző méréshez is viszonyítunk. A korábban mentett adatok megmaradnak; irreális súlyból nem számolunk napi adagot.
+
 ### Mindig látható „Új esemény” gomb (2026. dec. 23.)
 - **12-23 – v110:** az Életút lapon az „Új esemény” gomb görgetés közben is látszik, a „Kérdezz” gombbal egy magasságban. Tesztelői javaslat.
 
