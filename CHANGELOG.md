@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Tanácsadó: a kérdés újra szerkeszthető (2026. dec. 25.)
+- **12-25 – v112:** a saját kérdés alatt „Szerkesztés” gomb: a szöveget visszateszi a mezőbe, az újraküldés új kérdésnek számít, a korábbi beszélgetés nem változik. A kérdésmezőnél rövid tipp: egyszerre egy témát érdemes kérdezni. Adatkezelési tájékoztató: a térképes kereséseknél a menhelyek és az állatbarát helyek is szerepelnek, és a kutyabarathelyek.hu is meg van nevezve. Tesztelői javaslat.
+
 ### Beírt értékek ellenőrzése (2026. dec. 23.)
 - **12-23 – v111:** a szokatlan értékekre rákérdezünk, az irreálisakat nem engedjük menteni. Súly és életkor fajonként (felvételnél, a profilban és az Egészség lapon), továbbá testhossz, vízértékek és napi tápadag. Nagy eltérésnél az előző méréshez is viszonyítunk. A korábban mentett adatok megmaradnak; irreális súlyból nem számolunk napi adagot.
 
