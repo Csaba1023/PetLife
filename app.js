@@ -4744,6 +4744,13 @@ function annivHtml(p){const l=annivFor(p),seen=S.settings.annivSeen||{};const v=
 /* chat */
 let chatBusy=null,chatCtl=null,streamText='',chatNote='',sampleP=null,chatSheet=false,chatTopic='';
 const chatLog=p=>S.chat[p.id]||[];
+/* v112 (tesztelői javaslat, #64): a saját kérdés szövege visszatehető a mezőbe. Az elküldött (aláírt) üzenet és az előzmény nem változik;
+   az újraküldés a sendChat-en megy át, minden szűréssel és kerettel, új kérdésként. */
+const chatEditBtn=m=>chatBusy||!m.ts||planLapsed()?'':`<button class="uedit" data-act="chatEdit" data-ts="${esc(String(m.ts))}" aria-label="Szerkesztés: a kérdés visszatétele a mezőbe">Szerkesztés</button>`;
+function chatEdit(ts){const p=pet(),i=$('#chatIn');if(!p||!i||chatBusy)return;
+  const own=chatLog(p).filter(m=>m.r==='u'),m=own.find(x=>String(x.ts)===ts),cur=i.value.trim();if(!m)return;
+  if(cur&&!own.some(x=>x.t===cur)){toast('A mezőben már van szöveg. Előbb küldd el vagy töröld ki.');return}
+  i.value=m.t.slice(0,AI_Q);i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px';i.focus();i.setSelectionRange(i.value.length,i.value.length)}
 function chatLogHtml(p){
   const log=chatLog(p),st=stageOf(p);
   if(!log.length&&chatBusy!==p.id){
@@ -4753,14 +4760,13 @@ function chatLogHtml(p){
     if(aiGate())return`<p class="sub">A Tanácsadó ${esc(petName(p))} profilja alapján válaszol a kérdéseidre. A használatához lépj be a fiókodba.</p><p><button class="btn" data-act="auOpen" data-m="in">Belépés</button></p><p><button class="btn ghost" data-act="auOpen" data-m="up">Regisztráció</button></p><small class="disc">${DISC}</small>`;
     return`<p class="sub">Kérdezz bármit ${esc(petName(p))} táplálásáról, egészségéről, tartásáról vagy neveléséről. A válasz a profiljához és az életszakaszához igazodik.</p>
     <div class="sugs">${q.map(x=>`<button data-act="chatSug">${esc(x)}</button>`).join('')}</div>${chatNote?`<div class="msg e">${esc(chatNote)}</div>`:''}<small class="disc">${DISC}</small><p class="sub" style="margin-top:8px"><button class="btn ghost small" data-act="fbGo">Van észrevételed? Írd meg</button></p>`}
-  return(!aiGate()&&!aiAgreed()?consentCard(p):'')+log.map(m=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>`:m.r==='n'?`<div class="msg e">${esc(m.t)}</div>`:`<div class="msg a"><div class="bubble">${esc(m.t)}</div>${m.cut?'<small class="disc">A válasz félbeszakadt.</small>':''}${skipHtml(m.skip)}<small class="disc">${DISC}</small>${repHtml('c:'+m.ts,m)}</div>`).join('')
+  return(!aiGate()&&!aiAgreed()?consentCard(p):'')+log.map(m=>m.r==='u'?`<div class="msg u">${esc(m.t)}</div>${chatEditBtn(m)}`:m.r==='n'?`<div class="msg e">${esc(m.t)}</div>`:`<div class="msg a"><div class="bubble">${esc(m.t)}</div>${m.cut?'<small class="disc">A válasz félbeszakadt.</small>':''}${skipHtml(m.skip)}<small class="disc">${DISC}</small>${repHtml('c:'+m.ts,m)}</div>`).join('')
    +(chatBusy===p.id?`<div class="msg a"><div class="bubble" id="pending">${esc(streamText)||'Gondolkodom…'}</div></div>`:'')+(chatNote?`<div class="msg e">${esc(chatNote)}</div>`:'')}
 function vChat(p){const st=stageOf(p);return`<div class="chat-head"><div style="min-width:0"><h1>Tanácsadó</h1><p class="aimark">Mesterséges intelligencia válaszol, nem állatorvos</p><p class="sub" style="margin:2px 0 0">${esc(petName(p))}, ${fmtAge(p)}${st?', '+stHU(p,st).toLowerCase():''}</p></div>
   ${chatLog(p).length&&!chatBusy?'<button class="btn ghost small" data-act="chatClear">Törlés</button>':''}</div>
   <div id="msgs" aria-live="polite">${chatLogHtml(p)}</div>
-  ${planLapsed()?lapseHtml():`<div class="composer">${aiLeftHtml()}<p class="pwarn">Ne írj személyes adatot: nevet, címet, telefonszámot, és se a saját, se más ember egészségéről.</p><textarea id="chatIn" rows="1" maxlength="500" placeholder="Írd ide a kérdésed…" aria-label="Kérdés"></textarea>
-  <button class="send" data-act="${chatBusy?'chatStop':'chatSend'}" aria-label="${chatBusy?'Leállítás':'Küldés'}">${chatBusy?'■':'↑'}</button></div>`}`}
-const composer=()=>planLapsed()?lapseHtml():`<div class="composer">${aiLeftHtml()}<p class="pwarn">Ne írj személyes adatot: nevet, címet, telefonszámot, és se a saját, se más ember egészségéről.</p><textarea id="chatIn" rows="1" maxlength="500" placeholder="Írd ide a kérdésed…" aria-label="Kérdés"></textarea>
+  ${composer()}`}
+const composer=()=>planLapsed()?lapseHtml():`<div class="composer">${aiLeftHtml()}<p class="pwarn">Ne írj személyes adatot: nevet, címet, telefonszámot, és se a saját, se más ember egészségéről. <b>Egyszerre egy témát kérdezz, így részletesebb választ kapsz.</b></p><textarea id="chatIn" rows="1" maxlength="500" placeholder="Írd ide a kérdésed…" aria-label="Kérdés"></textarea>
   <button class="send" data-act="${chatBusy?'chatStop':'chatSend'}" aria-label="${chatBusy?'Leállítás':'Küldés'}">${chatBusy?'■':'↑'}</button></div>`;
 function drawChatSheet(clear){
   const p=pet(),old=$('#chatIn'),draft=old&&!clear?old.value:'',s=$('#sheet'),had=!!s.querySelector('.chatsheet');
@@ -4791,7 +4797,7 @@ function accountHtml(){
   return`<p class="sub">Belépve: <b>${esc(cloud.email)}</b></p><button class="btn ghost" data-act="outAsk">Kilépés</button><button class="btn text" style="margin-top:6px;color:var(--alert)" data-act="delAsk">Fiók törlése</button>`}
 /* ---------- adatvédelem: tájékoztató, adatletöltés, fióktörlés (GDPR-kör, 2026. október) ----------
    A szolgáltatókról szóló állítások forrásai a tájékoztató végén; a linkek letöltéssel ellenőrizve (2026. 10. 12.). */
-const PRIV={name:'Molnár Csaba',mail:'petavira@csabastudio.com',date:'2026. november 4.'};
+const PRIV={name:'Molnár Csaba',mail:'petavira@csabastudio.com',date:'2026. december 25.'};
 /* dec. 1. (v78): visszajelzés – a Google Play app-oldala (a zárt teszt alatt az értékelés csak a fejlesztőnek látszik) és e-mail.
    Csak rögzített címek; a tárgyba csak az app verziója kerül (a betöltött app.js ?v= paraméteréből), személyes adat nem. */
 const FB_PLAY='https://play.google.com/store/apps/details?id=com.csabastudio.petavira';
@@ -4838,7 +4844,8 @@ function privHtml(){return`<div class="priv">
 <p>Amikor megnyitod az appot, az IP-címed és a kérés technikai adatai a tárhelyszolgáltatóhoz (Cloudflare) kerülnek. A belépési, regisztrációs, jelszó-visszaállító és fióktörlő űrlapon a Cloudflare Turnstile robotszűrője is betöltődik, amely az ellenőrzéshez a böngésző és a kapcsolat technikai adatait vizsgálja. A robotszűrésnél a Cloudflare adatfeldolgozó; a jelzéseket a robotfelismerés fejlesztésére saját adatkezelőként is felhasználja. Jogalap: jogos érdek (működés, biztonság). A szerver (Supabase) naplói 1 napig maradnak meg. Hirdetést, követő sütit és látogatottságmérést nem használunk.</p>
 <h3>Sütik és helyi tárolás</h3>
 <p>Sütit nem használunk (a robotszűrő sem tesz le). A böngésződben csak a működéshez szükséges adatokat tároljuk: az app adatait (amíg nem törlöd), a belépést (kilépésig), a Tanácsadó napi keretét és az értesítések tervét, a 18 éves kor megerősítését, valamint az app fájljait az offline használathoz (a következő frissítésig).</p>
-<p>Ha az appból külső oldalt nyitsz meg (térkép, webshop, forrás), ott annak az oldalnak a szabályai érvényesek.</p>
+<p>Az állatorvos-, ügyelet-, panzió-, menhely- és állatbarát hely-keresésnél (pl. kutyabarát kávézó, macskakávézó) a beírt település neve a keresőszóval együtt a Google Térképhez kerül; az állatbarát helyeknél település nélkül az egész országban keresünk.</p>
+<p>Ha az appból külső oldalt nyitsz meg (térkép, kutyabarathelyek.hu, webshop, forrás), ott annak az oldalnak a szabályai érvényesek.</p>
 <h3>Szolgáltatók, akik az adatokat nekünk kezelik</h3>
 <ul><li><b>Supabase</b> (fiók, mentés, szerver): az adatbázis az EU-ban, Írországban van, a naplók EU-s adatközpontban. ${xa('https://supabase.com/privacy','Adatvédelem')}</li>
 <li><b>OpenAI</b> (Tanácsadó): USA. ${xa('https://developers.openai.com/api/docs/guides/your-data','Adatkezelés az API-ban')}</li>
@@ -5654,7 +5661,7 @@ const ACT={
     S.events.push({id:newId(),petId:pet().id,kind:'par',ptype:el.dataset.t,date:d,product:$('#paProd').value.trim(),next:n?iso(nx):''});save();closeSheet();render();toast('Kezelés mentve')},
   recDel(el){const e=S.events.find(x=>x.id===el.dataset.id);S.events=S.events.filter(x=>x!==e);if(e&&e.kind==='w')syncWeight(pet());save();render();toast('Bejegyzés törölve')},
   repOpen(el){repState={ref:el.dataset.ref,err:''};repRedraw(el.dataset.ref,true)},repClose(el){const r=repState.ref;repState={ref:'',err:''};repRedraw(r,true)},repSend(el){repSend(el.dataset.r)},
-  chatSend(){if($('#chatIn'))sendChat($('#chatIn').value)},chatSug(el){sendChat(el.textContent)},chatStop(){chatCtl&&chatCtl.abort()},
+  chatSend(){if($('#chatIn'))sendChat($('#chatIn').value)},chatSug(el){sendChat(el.textContent)},chatEdit(el){chatEdit(el.dataset.ts)},chatStop(){chatCtl&&chatCtl.abort()},
   chatClear(){confirmSheet('Törlöd a beszélgetést?','Az eddigi kérdések és válaszok törlődnek ennél az állatnál.','Igen, törlöm','chatClearDo')},
   chatClearDo(){delete S.chat[pet().id];chatNote='';save('chat');closeSheet();render()},
   wipeAsk(){confirmSheet('Minden adatot törölsz?',`Minden állat, esemény és beszélgetés törlődik ${cloud.ok?'erről az eszközről és a fiókodhoz mentett másolatból is':'erről az eszközről'}. Ezt nem lehet visszavonni.`,'Igen, mindent törlök','wipe')},
