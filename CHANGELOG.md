@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Költség az Életút-eseménynél, elrejthető összegek (2026. dec. 27.)
+- **12-27 – v113:** az Életút eseményeinél (új és korábbi) költség is megadható; magától bekerül a Költségekbe, és a két helyen ugyanaz az összeg látszik. A Költségekben az összegek elrejthetők (csak ezen az eszközön). Érthetőbb üzenet sikertelen belépésnél. Adatkezelési tájékoztató: az appon belüli rövid változat kiegészült az Android-app ellenőrzésével és a nem kötelező azonosítókkal; a mentett adatok pontosabb felsorolása. Részben tesztelői javaslat.
+
 ### Tanácsadó: a kérdés újra szerkeszthető (2026. dec. 25.)
 - **12-25 – v112:** a saját kérdés alatt „Szerkesztés” gomb: a szöveget visszateszi a mezőbe, az újraküldés új kérdésnek számít, a korábbi beszélgetés nem változik. A kérdésmezőnél rövid tipp: egyszerre egy témát érdemes kérdezni. Adatkezelési tájékoztató: a térképes kereséseknél a menhelyek és az állatbarát helyek is szerepelnek, és a kutyabarathelyek.hu is meg van nevezve. Tesztelői javaslat.
 
