@@ -2875,7 +2875,7 @@ function fixState(st){
   for(const p of pets){if(!idOk(p.id)){const n=newId();map[String(p.id)]=n;p.id=n}numFix(p,PET_NUM);
     if(p.birth!=null&&!dateOk(p.birth)){const c=String(p.createdAt||'').slice(0,10);p.birth=dateOk(c)?c:iso(today());p.est=true}
     for(const k of ['name','speciesName','breed','species','size','sex','neutered','photo','birth','createdAt'])if(p[k]!=null&&typeof p[k]!=='string'&&typeof p[k]!=='number')delete p[k];
-    {const ok=o=>isObj(o)&&+o.g>0&&+o.g<=100000&&+o.d>0&&+o.d<=5000&&dateOk(o.start)&&(o.name==null||typeof o.name==='string')&&(o.u==null||(o.u==='db'&&+o.g<=10000));   /* v107: u csak 'db' lehet */
+    {const ok=o=>isObj(o)&&+o.g>0&&+o.g<=100000&&+o.d>0&&+o.d<=5000&&dateOk(o.start)&&(o.name==null||typeof o.name==='string')&&(o.u==null||(o.u==='db'&&+o.g<=10000)||(o.u==='ml'&&+o.g<=50000));   /* v107, v115: u csak 'db' vagy 'ml' lehet */
      if(p.sitter!=null&&!(isObj(p.sitter)&&(p.sitter.note==null||typeof p.sitter.note==='string')&&(p.sitter.vet==null||typeof p.sitter.vet==='string')))delete p.sitter;
      if(p.marks!=null&&typeof p.marks!=='string')delete p.marks;
      /* v92: morph-kombináció csak a listából */ if(p.morphs!=null){const m=morphFix(p.species,p.breed,p.morphs);if(m.length)p.morphs=m;else delete p.morphs}
@@ -3628,7 +3628,7 @@ function vqSet(id,o){const a=vqAll(),live=new Set(S.pets.map(x=>x.id)),out={};Ob
   try{Object.keys(out).length?localStorage.setItem(VQ_LS,JSON.stringify(out)):localStorage.removeItem(VQ_LS)}catch(e){}}
 const vqDrop=id=>vqSet(id,null);
 const vqDropAll=()=>{try{localStorage.removeItem(VQ_LS)}catch(e){}};
-const vqFood=p=>{const s=p.stock;return s&&stockInfo(p)?`${clean(s.name||'',40)||stockWord(p)}, napi ${s.d} g (a készletfigyelőből)`:''};
+const vqFood=p=>{const s=p.stock;return s&&stockInfo(p)?`${clean(s.name||'',40)||stockWord(p)}, napi ${stQty(s,s.d)} (a készletfigyelőből)`:''};
 const vqSince=p=>dateOk(p.home)?p.home:'';
 function vqForm(p){const v=vqGet(p.id),on=Object.keys(v).length>0,since=v.since||vqSince(p),fd=vqFood(p);
   return`<details class="acc" id="vqBox"${on?' open':''}><summary>Állatorvosi kérdőív (nem kötelező)</summary>
@@ -3856,10 +3856,16 @@ const STOCK_W=[3,5,7,10];
 const stockWord=p=>grp(p)==='emlos'?'táp':'eleség';
 /* v107 (tesztelői javaslat, #59): rovareleséghez darab is. p.stock.u==='db' → g = darabszám, d = napi darab; hiányzó u = gramm (régi zsákok változatlanok) */
 const stDb=o=>!!o&&o.u==='db';
-const stQty=(o,v)=>stDb(o)?v+' db':v>=1000?fmtKg(v/1000)+' kg':v+' g';
+/* v115 (tesztelői javaslat, #66): haltáp literben. u==='ml' → g = összes ml, d = napi ml (tizeddel is). Grammra nem váltjuk át: a tápok sűrűsége eltérő. */
+const stMl=o=>!!o&&o.u==='ml';
+/* a napi adag mezője mértékegységenként: [felirat, minta] */
+const ST_D={g:['gramm','pl. 250'],db:['darab','pl. 5'],ml:['ml','pl. 1,5']},stKind=v=>v==='db'?'db':v==='ml'||v==='l'?'ml':'g';
+const ST_G={kg:'pl. 12',g:'pl. 400',db:'pl. 50',l:'pl. 1',ml:'pl. 250'};
+const stUnits=p=>grp(p)==='hal'?['ml','l','g','kg','db']:['kg','g','db','l','ml'];
+const stQty=(o,v)=>stDb(o)?v+' db':stMl(o)?(v>=1000?fmtKg(v/1000)+' l':fmtKg(v)+' ml'):v>=1000?fmtKg(v/1000)+' kg':v+' g';
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 function stockInfo(p,t=today()){const s=p.stock;if(!s||!(s.g>0)||!(s.d>0)||!DATE_OK.test(String(s.start)))return null;
-  const days=Math.floor(s.g/s.d),end=addDays(D(s.start),days),left=Math.round((end-t)/DAY),w=STOCK_W.includes(+s.w)?+s.w:7;
+  const days=Math.floor(s.g/s.d+1e-9),end=addDays(D(s.start),days),left=Math.round((end-t)/DAY),w=STOCK_W.includes(+s.w)?+s.w:7;
   return{days,end,left,w,warnDay:addDays(end,-w),pct:Math.max(0,Math.min(100,Math.round(left/days*100)))}}
 const stockSugg=p=>{const kc=kcalRange(p),k=+p.kcal100||0;return kc&&k?Math.round((kc[0]+kc[1])/2/k*100/5)*5:0};
 const stockDue=(p,t=today())=>{if(!premOK('food'))return null;const i=stockInfo(p,t);return i&&i.left<=i.w?i:null};
@@ -3868,11 +3874,11 @@ const stockMsg=(p,i)=>i.left<0?`Elfogyott a ${stockWord(p)} (becslés)`:i.left==
    costId-vel hivatkozik rá. Az ár forrása a kiadás (ha törölték, a zsákon tárolt ft). Napi költség = ár / a zsák napjainak száma. */
 const stockCost=(p,o)=>o&&o.costId?S.events.find(e=>e.id===o.costId&&e.kind==='cost'&&e.petId===p.id):null;
 const stockFt=(p,o)=>{const e=stockCost(p,o);return e?e.ft:o&&o.ft>0?o.ft:0};
-const stockNote=o=>clean(`${o.name||(stDb(o)?'Eleség':'Táp')} - ${stQty(o,o.g)}`,60);
+const stockNote=o=>clean(`${o.name||(stDb(o)||stMl(o)?'Eleség':'Táp')} - ${stQty(o,o.g)}`,60);
 function stockLinkCost(p,o,ft){/* ár megadva: kiadás létrehozása vagy frissítése; üres: a meglévő kapcsolat megmarad, ár nélkül */
   const e=stockCost(p,o);if(!(ft>0)){if(e)o.ft=e.ft;return}
   if(e)Object.assign(e,{ft,date:o.start,note:stockNote(o)});else{const id=newId();S.events.push({id,petId:p.id,kind:'cost',cat:'food',ft,date:o.start,note:stockNote(o)});o.costId=id}o.ft=ft}
-const stockClose=(p,edit)=>{if(edit||!p.stock)return;const old=p.stock,end=iso(today())>=old.start?iso(today()):old.start,ft=stockFt(p,old);p.stockHist=[{name:old.name,g:old.g,d:old.d,start:old.start,end,...(ft?{ft}:{}),...(stDb(old)?{u:'db'}:{})},...(Array.isArray(p.stockHist)?p.stockHist:[])].slice(0,5)};
+const stockClose=(p,edit)=>{if(edit||!p.stock)return;const old=p.stock,end=iso(today())>=old.start?iso(today()):old.start,ft=stockFt(p,old);p.stockHist=[{name:old.name,g:old.g,d:old.d,start:old.start,end,...(ft?{ft}:{}),...(stDb(old)||stMl(old)?{u:old.u}:{})},...(Array.isArray(p.stockHist)?p.stockHist:[])].slice(0,5)};
 /* v98 (Csaba ötlete, dec. 7.): a Tanácsadó lássa a készletet. Egy profilsor, csak az aktuális állat, csak premOK('food') mellett;
    ár nélkül (a standing utasítás szerint árat nem adunk), a név a clean(…,40)-nel szűrt mező; az aiPayload aiClean(…,200)-zal vágja. */
 const stockAi=p=>{if(!premOK('food'))return null;const s=p.stock,i=stockInfo(p);if(!i)return null;const w=stockWord(p),nm=clean(s.name||'',40);
@@ -3880,20 +3886,21 @@ const stockAi=p=>{if(!premOK('food'))return null;const s=p.stock,i=stockInfo(p);
 const ftDay=(ft,days)=>ft>0&&days>0?ftV(Math.round(ft/days)):'';
 function stockHtml(p){const s=p.stock,i=stockInfo(p),w=stockWord(p),H=Array.isArray(p.stockHist)?p.stockHist:[];
   if(!premOK('food')&&!s)return'';
-  return`<h2>${w[0].toUpperCase()+w.slice(1)}készlet</h2><div class="card" id="stockCard">${i?`<b>${esc(s.name||(stDb(s)?'Aktuális kiszerelés':'Aktuális zsák'))}</b><span class="when">${stQty(s,s.g)}, napi ${stQty(s,s.d)} · kibontva: ${fmtDate(D(s.start))}</span>
+  return`<h2>${w[0].toUpperCase()+w.slice(1)}készlet</h2><div class="card" id="stockCard">${i?`<b>${esc(s.name||(stDb(s)||stMl(s)?'Aktuális kiszerelés':'Aktuális zsák'))}</b><span class="when">${stQty(s,s.g)}, napi ${stQty(s,s.d)} · kibontva: ${fmtDate(D(s.start))}</span>
     <div class="num" style="margin-top:8px">${i.left>0?`kb. ${i.left} napra elég`:i.left===0?'ma fogy el':'elfogyott'}</div><span class="when">várhatóan ${fmtDate(i.end)}-ig tart (összesen kb. ${i.days} nap)</span>${stockFt(p,s)?`<p class="sub" style="margin:6px 0 0" id="stockFt">Ár: ${ftV(stockFt(p,s))} · kb. ${ftDay(stockFt(p,s),i.days)} naponta${stockCost(p,s)?' (a Költségekben is szerepel)':''}</p>`:''}
     <div style="height:8px;border-radius:4px;background:var(--soft);margin:10px 0 4px"><div style="height:8px;border-radius:4px;background:${i.left<=i.w?'var(--alert)':'var(--brand)'};width:${Math.max(2,i.pct)}%"></div></div>
     <p class="sub" style="margin:6px 0 10px">${i.w} nappal előtte szólunk. Ez becslés a beírt napi adagból: ha többet vagy kevesebbet adsz, módosítsd.</p>
     ${premOK('food')?`<button class="btn small" data-act="stockNew">Új zsák</button> <button class="btn text" data-act="stockEdit">Szerkesztés</button>`:''}`
     :`<p class="sub" style="margin:0 0 10px">Írd be, mekkora zsákot bontottál, és mennyit adsz belőle naponta. Kiszámoljuk, meddig tart, és szólunk, mielőtt elfogy.</p>${premOK('food')?`<button class="btn small" data-act="stockNew">Zsák rögzítése</button>`:''}`}
-  ${H.length?`<details class="acc" style="margin:10px 0 0"><summary>Előző zsákok (${H.length})</summary><ul class="list">${H.map(h=>{const real=Math.round((D(h.end)-D(h.start))/DAY),plan=Math.floor(h.g/h.d);return`<li><div style="flex:1;min-width:0">${esc(h.name||'Zsák')}<span class="when">${fmtDate(D(h.start))} – ${fmtDate(D(h.end))}: ${real} nap (a beírt adaggal ${plan} nap lett volna)${h.ft>0?`, ${ftV(h.ft)}${real>0?`, kb. ${ftDay(h.ft,real)} naponta`:''}`:''}</span></div></li>`}).join('')}</ul></details>`:''}</div>`}
-function stockSheet(edit){const p=pet();if(!p||!premOK('food'))return;const s=edit&&p.stock?p.stock:null,sg=stockSugg(p),big=s?s.g>=1000:true;
+  ${H.length?`<details class="acc" style="margin:10px 0 0"><summary>Előző zsákok (${H.length})</summary><ul class="list">${H.map(h=>{const real=Math.round((D(h.end)-D(h.start))/DAY),plan=Math.floor(h.g/h.d+1e-9);return`<li><div style="flex:1;min-width:0">${esc(h.name||'Zsák')}<span class="when">${fmtDate(D(h.start))} – ${fmtDate(D(h.end))}: ${real} nap (a beírt adaggal ${plan} nap lett volna)${h.ft>0?`, ${ftV(h.ft)}${real>0?`, kb. ${ftDay(h.ft,real)} naponta`:''}`:''}</span></div></li>`}).join('')}</ul></details>`:''}</div>`}
+function stockSheet(edit){const p=pet();if(!p||!premOK('food'))return;const s=edit&&p.stock?p.stock:null,sg=stockSugg(p),big=s?s.g>=1000:true,U=stUnits(p),un=!s?U[0]:stDb(s)?'db':stMl(s)?(big?'l':'ml'):big?'kg':'g',k=stKind(un);
   openSheet(`<h2>${s?'Zsák szerkesztése':'Új zsák'}</h2>${!s&&p.stock?`<p class="sub">Az előző zsák lezárul a mai nappal, és bekerül az előzmények közé.</p>`:''}
   <label class="f"><span>Megnevezés (nem kötelező)</span><input id="stName" maxlength="40" value="${esc(s?s.name:'')}" placeholder="pl. márka és fajta"></label>
-  <div class="f"><span>Kiszerelés</span><div class="row" style="gap:8px"><input id="stG" inputmode="decimal" maxlength="7" style="flex:1" value="${s?(stDb(s)?s.g:big?fmtKg(s.g/1000):s.g):''}" placeholder="${big?'pl. 12':'pl. 400'}"><select id="stU" style="width:96px">${[['kg','kg'],['g','g'],['db','db']].map(([v,n])=>`<option value="${v}"${(stDb(s)?'db':big?'kg':'g')===v?' selected':''}>${n}</option>`).join('')}</select></div></div>
-  <label class="f"><span id="stDL">Napi adag (${stDb(s)?'darab':'gramm'})</span><input id="stD" inputmode="numeric" maxlength="4" value="${s?s.d:sg||''}"${!s&&sg?` data-sg="${sg}"`:''} placeholder="${stDb(s)?'pl. 5':'pl. 250'}"></label>
+  <div class="f"><span>Kiszerelés</span><div class="row" style="gap:8px"><input id="stG" inputmode="decimal" maxlength="7" style="flex:1" value="${s?(un==='kg'||un==='l'?String(s.g/1000).replace('.',','):s.g):''}" placeholder="${ST_G[un]}"><select id="stU" aria-label="Mértékegység" style="width:96px">${U.map(v=>`<option value="${v}"${un===v?' selected':''}>${v}</option>`).join('')}</select></div></div>
+  <label class="f"><span id="stDL">Napi adag (${ST_D[k][0]})</span><input id="stD" inputmode="${k==='ml'?'decimal':'numeric'}" maxlength="6" value="${s?String(s.d).replace('.',','):k==='g'&&sg||''}"${!s&&sg?` data-sg="${sg}"`:''} placeholder="${ST_D[k][1]}"></label>
   <p class="sub" id="stDbHint" style="margin-top:-6px"${stDb(s)?'':' hidden'}>Rovareleségnél (pl. tücsök, sáska) add meg a dobozban lévő darabszámot és a napi darabot.</p>
-  ${sg&&!s?`<p class="sub" id="stSg" style="margin-top:-6px">A Táplálkozás lap becslése alapján kb. ${sg} g; ha mást adsz, írd át.</p>`:''}
+  <p class="sub" id="stMlHint" style="margin-top:-6px"${k==='ml'?'':' hidden'}>Literben árult eleségnél (pl. haltáp) a napi adagot is ml-ben írd be, tizedet is lehet, pl. 0,5. Mérőkanállal könnyen lemérheted. Grammra nem számoljuk át, mert a tápok sűrűsége eltérő.</p>
+  ${sg&&!s?`<p class="sub" id="stSg" style="margin-top:-6px"${k==='g'?'':' hidden'}>A Táplálkozás lap becslése alapján kb. ${sg} g; ha mást adsz, írd át.</p>`:''}
   <label class="f"><span>Ár (Ft, nem kötelező)</span><input id="stFt" inputmode="numeric" maxlength="9" value="${s&&stockFt(p,s)?stockFt(p,s):''}" placeholder="pl. 18990"></label><p class="sub" style="margin-top:-6px">Ha megadod, a Költségekbe is bekerül, és kiszámoljuk a napi költséget.</p>
   <label class="f"><span>Mikor bontottad ki?</span><input type="date" id="stStart" value="${s?s.start:iso(today())}" max="${iso(today())}"></label>
   <label class="f"><span>Mikor szóljunk?</span><select id="stW">${STOCK_W.map(n=>`<option value="${n}"${(s?+s.w:7)===n?' selected':''}>${n} nappal előtte</option>`).join('')}</select></label>
@@ -4648,7 +4655,7 @@ function costSheet(id){const p=pet(),e=id?S.events.find(x=>x.id===id&&x.kind==='
   <label class="f"><span>Megjegyzés (nem kötelező)</span><input id="coNote" maxlength="60" value="${esc(e?e.note:'')}" placeholder="pl. 12 kg felnőtt táp"></label>
   ${!e&&premOK('food')&&!noWeight(p)&&grp(p)!=='hal'?`<div id="coStockBox"${'food'===(e?e.cat:'food')?'':' hidden'}><label class="ck"><input type="checkbox" id="coStock" style="min-height:0"><span>Új zsákot bontottam: kövesse a készletet</span></label>
   <div id="coStockF" hidden><div class="f"><span>Kiszerelés</span><div class="row" style="gap:8px"><input id="coG" inputmode="decimal" maxlength="7" style="flex:1" placeholder="pl. 12"><select id="coU" style="width:96px"><option value="kg" selected>kg</option><option value="g">g</option></select></div></div>
-  <label class="f"><span>Napi adag (gramm)</span><input id="coD" inputmode="numeric" maxlength="4" value="${(p.stock&&p.stock.d)||stockSugg(p)||''}" placeholder="pl. 250"></label>${p.stock?'<p class="sub" style="margin-top:-6px">Az előző zsák lezárul, és bekerül az előzmények közé. A kibontás napja a kiadás dátuma.</p>':'<p class="sub" style="margin-top:-6px">A kibontás napja a kiadás dátuma.</p>'}</div></div>`:''}
+  <label class="f"><span>Napi adag (gramm)</span><input id="coD" inputmode="numeric" maxlength="4" value="${(p.stock&&!p.stock.u&&p.stock.d)||stockSugg(p)||''}" placeholder="pl. 250"></label>${p.stock?'<p class="sub" style="margin-top:-6px">Az előző zsák lezárul, és bekerül az előzmények közé. A kibontás napja a kiadás dátuma.</p>':'<p class="sub" style="margin-top:-6px">A kibontás napja a kiadás dátuma.</p>'}</div></div>`:''}
   <p class="err" id="coErr" role="alert" hidden></p>
   <button class="btn" data-act="costSave" data-id="${e?e.id:''}">Mentés</button>${e?`<button class="btn ghost" style="color:var(--alert)" data-act="costDel" data-id="${e.id}">Törlés</button>`:''}<button class="btn ghost" data-act="close">Mégse</button>`)}
 /* okt. 28. (Csaba kérésére): költség-kimutatás PDF-ben – ugyanúgy, mint az állatorvosi összesítő (#print + böngésző-nyomtatás) */
@@ -4700,7 +4707,7 @@ function sitterHtml(p,o){const st=stageOf(p),F=FOOD[gkey(p)],lw=recs(p,'w')[0],s
   const photo=okPhoto(p.photo)?`<img src="${esc(p.photo)}" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:12px;float:right;margin:0 0 8px 12px">`:'';
   return`<div class="ph"><img src="img/paw-144.webp" alt="" width="40" height="40"><div><h1>Átadó lap – ${esc(petName(p))}</h1><div class="pm">Petavira · ${fmtDate(o.from)} – ${fmtDate(o.to)} · készült: ${fmtDate(today())}</div></div></div>
   ${photo}<h2>Az állat</h2><table class="kv"><tbody>${kv.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table><div style="clear:both"></div>
-  <h2>Etetés</h2>${s&&s.d?`<p>${s.name?`<b>${esc(s.name)}</b>, `:''}napi kb. <b>${s.d} g</b>${meals?`, ${meals} étkezésre osztva (alkalmanként kb. ${Math.round(s.d/meals)} g)`:''}.</p>`:meals?`<p>Naponta ${meals} étkezés.</p>`:'<p class="pe">Az etetést a gazdi az egyéb tudnivalóknál írja le.</p>'}
+  <h2>Etetés</h2>${s&&s.d?`<p>${s.name?`<b>${esc(s.name)}</b>, `:''}napi kb. <b>${stQty(s,s.d)}</b>${meals?`, ${meals} étkezésre osztva${s.u?'':` (alkalmanként kb. ${Math.round(s.d/meals)} g)`}`:''}.</p>`:meals?`<p>Naponta ${meals} étkezés.</p>`:'<p class="pe">Az etetést a gazdi az egyéb tudnivalóknál írja le.</p>'}
   ${F&&F.bad&&F.bad.length?`<h3>Tilos vagy kerülendő</h3><ul>${F.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <h2>Teendők az időszak alatt</h2>${tasks.length?`<table><thead><tr><th>Nap</th><th>Teendő</th></tr></thead><tbody>${tasks.map(([d,l])=>`<tr><td>${fmtDate(d)}</td><td>${l.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table>`:'<p class="pe">Erre az időszakra nincs ütemezett teendő az appban.</p>'}
   ${T?`<h2>Terrárium: célértékek</h2><p>${terraFields(p).filter(f=>T[f]).map(f=>`${tLabel(p,f)}: ${tGoal(T[f])} ${TF[f][1]}`).join('; ')}.</p>`:''}
@@ -5629,12 +5636,12 @@ const ACT={
     const o={from,to,own:clean($('#siOwn').value,40),ownTel:telClean($('#siOwnTel').value),vet:clean($('#siVet').value,60),vetTel:telClean($('#siVetTel').value),note:qClean($('#siNote').value).slice(0,500)};
     p.sitter={note:o.note,vet:o.vet};save();closeSheet();vpPrint(sitterHtml(p,o),p,'atado-lap')},
   stockNew(){stockSheet(false)},stockEdit(){stockSheet(true)},
-  stockSave(el){const p=pet();if(!p||!premOK('food'))return;const edit=!!el.dataset.edit,db=$('#stU').value==='db',u=$('#stU').value==='g'?1:1000,gv=numHU($('#stG').value),g=db?gv:Math.round(gv*u),dRaw=$('#stD').value.trim(),d=+dRaw,start=$('#stStart').value,w=+$('#stW').value,name=clean($('#stName').value,40);
-    if(db?!(Number.isInteger(g)&&g>=1&&g<=10000):!(g>=10&&g<=100000))return showErr('#stErr',db?'A kiszerelés egész szám legyen, 1 és 10 000 db között.':'A kiszerelés 10 g és 100 kg között lehet.');if(!/^\d{1,4}$/.test(dRaw)||d<1||d>5000)return showErr('#stErr',db?'A napi adagot egész darabban add meg (1–5000).':'A napi adagot egész grammban add meg (1–5000).');
-    if(d>g)return showErr('#stErr',db?'A napi adag nem lehet több, mint a kiszerelés.':'A napi adag nem lehet több, mint a zsák.');if(!DATE_OK.test(start)||D(start)>today())return showErr('#stErr','A kibontás napja mai vagy korábbi legyen.');
+  stockSave(el){const p=pet();if(!p||!premOK('food'))return;const edit=!!el.dataset.edit,k=stKind($('#stU').value),db=k==='db',ml=k==='ml',u=$('#stU').value==='kg'||$('#stU').value==='l'?1000:1,gv=numHU($('#stG').value),g=db?gv:Math.round(gv*u),dRaw=$('#stD').value.trim(),d=ml?numHU(dRaw):+dRaw,start=$('#stStart').value,w=+$('#stW').value,name=clean($('#stName').value,40);
+    if(db?!(Number.isInteger(g)&&g>=1&&g<=10000):ml?!(g>=1&&g<=50000):!(g>=10&&g<=100000))return showErr('#stErr',db?'A kiszerelés egész szám legyen, 1 és 10 000 db között.':ml?'A kiszerelés 1 ml és 50 liter között lehet.':'A kiszerelés 10 g és 100 kg között lehet.');if(ml?!/^\d{1,4}([.,]\d)?$/.test(dRaw)||!(d>=.1&&d<=5000):!/^\d{1,4}$/.test(dRaw)||d<1||d>5000)return showErr('#stErr',ml?'A napi adagot ml-ben add meg, legfeljebb egy tizedessel (0,1–5000).':db?'A napi adagot egész darabban add meg (1–5000).':'A napi adagot egész grammban add meg (1–5000).');
+    if(d>g)return showErr('#stErr',db||ml?'A napi adag nem lehet több, mint a kiszerelés.':'A napi adag nem lehet több, mint a zsák.');if(!DATE_OK.test(start)||D(start)>today())return showErr('#stErr','A kibontás napja mai vagy korábbi legyen.');
     const ftRaw=($('#stFt')||{value:''}).value.replace(/[\s.]/g,''),ft=ftRaw?+ftRaw:0;if(ftRaw&&(!/^\d{1,7}$/.test(ftRaw)||ft<1||ft>COST_MAX))return showErr('#stErr','Az árat egész forintban add meg (1 és 5 000 000 között), vagy hagyd üresen.');
-    if(!db&&!(edit&&p.stock&&!stDb(p.stock)&&p.stock.d===d)&&askTwice('#sheet [data-act="stockSave"]','#stErr',doseCheck(p,d),String(d)))return;
-    const o={name,g,d,start,w:STOCK_W.includes(w)?w:7,...(db?{u:'db'}:{})};if(edit&&p.stock&&p.stock.costId)o.costId=p.stock.costId;
+    if(k==='g'&&!(edit&&p.stock&&!p.stock.u&&p.stock.d===d)&&askTwice('#sheet [data-act="stockSave"]','#stErr',doseCheck(p,d),String(d)))return;
+    const o={name,g,d,start,w:STOCK_W.includes(w)?w:7,...(k!=='g'?{u:k}:{})};if(edit&&p.stock&&p.stock.costId)o.costId=p.stock.costId;
     stockClose(p,edit);if(ft&&!premOK('cost')&&!stockCost(p,o))o.ft=ft;else stockLinkCost(p,o,ft);
     p.stock=o;save();closeSheet();render();const i=stockInfo(p);toast(i?`Mentve. Kb. ${Math.max(0,i.left)} napra elég.`:'Mentve')},
   stockDel(){/* v97: a kapcsolt kiadás megmarad (valódi kiadás volt) */const p=pet();if(!p)return;delete p.stock;save();closeSheet();render();toast('Készletfigyelés törölve')},
@@ -5721,7 +5728,9 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.name==='uvbM'){const p=pet();if(p){p.uvbM=+t.value;save();render()}}
   else if(t.id==='cityIn')save();
   else if(t.id==='plAll'){plAll=t.checked;plSync()}
-  else if(t.id==='stU'){/* v107: a napi adag mértékegysége a kiszereléshez igazodik */const db=t.value==='db',l=$('#stDL'),h=$('#stDbHint'),sg=$('#stSg'),d=$('#stD');if(l)l.textContent='Napi adag ('+(db?'darab':'gramm')+')';if(h)h.hidden=!db;if(sg)sg.hidden=db;if(d){d.placeholder=db?'pl. 5':'pl. 250';if(db&&d.dataset.sg&&d.value===d.dataset.sg)d.value=''}}
+  else if(t.id==='stU'){/* v107, v115: a napi adag mértékegysége a kiszereléshez igazodik */const k=stKind(t.value),l=$('#stDL'),sg=$('#stSg'),d=$('#stD'),g=$('#stG'),show=(id,on)=>{const e=$(id);if(e)e.hidden=!on};
+    if(l)l.textContent='Napi adag ('+ST_D[k][0]+')';show('#stDbHint',k==='db');show('#stMlHint',k==='ml');if(sg)sg.hidden=k!=='g';if(g)g.placeholder=ST_G[t.value]||'';
+    if(d){d.placeholder=ST_D[k][1];d.inputMode=k==='ml'?'decimal':'numeric';if(k!=='g'&&d.dataset.sg&&d.value===d.dataset.sg)d.value='';else if(k==='g'&&d.dataset.sg&&!d.value)d.value=d.dataset.sg}}
   else if(t.id==='coCat'){const b=$('#coStockBox');if(b){b.hidden=t.value!=='food';if(b.hidden){const c=$('#coStock');if(c)c.checked=false;$('#coStockF').hidden=true}}}
   else if(t.id==='coStock'){const f=$('#coStockF');if(f)f.hidden=!t.checked}
   else if(t.id==='npMegye'){npMegye=t.value;render();const s=$('#npMegye');s&&s.focus({preventScroll:true})}
