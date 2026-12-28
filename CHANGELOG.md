@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Eleségkészlet literben (2026. dec. 28.)
+- **12-28 – v115:** a készletnél liter és ml is választható (pl. haltáp), a napi adag ml-ben, tizeddel is; grammra nem számoljuk át. Halaknál ez az alapértelmezett. Javítva: a darabos készlet napi adagja az átadó lapon és az állatorvosi kérdőívben tévesen grammként jelent meg. Tesztelői javaslat.
+
 ### Napi értesítés ajánlása, költség a kezeléseknél (2026. dec. 27.)
 - **12-27 – v114:** a Főoldalon egy kártya felajánlja a napi (este 7 órai) értesítést; „Most nem” után 14 napig, a második után többé nem jelenik meg. Költség megadható a parazita elleni kezeléseknél és a kipipált mérföldköveknél is. Rejtett összegeknél az Életútban is van „Összegek mutatása” gomb.
 
