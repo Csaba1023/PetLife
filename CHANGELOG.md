@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Napi értesítés ajánlása, költség a kezeléseknél (2026. dec. 27.)
+- **12-27 – v114:** a Főoldalon egy kártya felajánlja a napi (este 7 órai) értesítést; „Most nem” után 14 napig, a második után többé nem jelenik meg. Költség megadható a parazita elleni kezeléseknél és a kipipált mérföldköveknél is. Rejtett összegeknél az Életútban is van „Összegek mutatása” gomb.
+
 ### Költség az Életút-eseménynél, elrejthető összegek (2026. dec. 27.)
 - **12-27 – v113:** az Életút eseményeinél (új és korábbi) költség is megadható; magától bekerül a Költségekbe, és a két helyen ugyanaz az összeg látszik. A Költségekben az összegek elrejthetők (csak ezen az eszközön). Érthetőbb üzenet sikertelen belépésnél. Adatkezelési tájékoztató: az appon belüli rövid változat kiegészült az Android-app ellenőrzésével és a nem kötelező azonosítókkal; a mentett adatok pontosabb felsorolása. Részben tesztelői javaslat.
 

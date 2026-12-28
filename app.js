@@ -3321,7 +3321,7 @@ function vHome(p){
   const sex={him:'hím',nosteny:'nőstény'}[p.sex];
   return`${annivHtml(p)}${p.lastStage&&st&&p.lastStage!==st?`<div class="banner"><div style="flex:1">${esc(petName(p))} ${STAGE_LETT[st]||'új életszakaszba lépett'}! Mostantól ehhez a korhoz igazítjuk a teendőket és a tippeket.</div><button class="btn small" data-act="stageAck">Rendben</button></div>`:''}
   <section class="hero mini"><div class="who">${ava(p)}<div style="min-width:0"><h1>${esc(petName(p))}</h1><div class="meta"><b>${fmtAge(p)}</b>${p.est?' (becsült)':''}${st?', '+stHU(p,st).toLowerCase():''}</div></div>
-   <button class="profbtn" data-act="profOpen" data-id="${p.id}">Profil ›</button></div></section>${flagHtml(FLAG[gkey(p)]?gkey(p):p.species)}${aqWarn(p,'homeAq')}
+   <button class="profbtn" data-act="profOpen" data-id="${p.id}">Profil ›</button></div></section>${flagHtml(FLAG[gkey(p)]?gkey(p):p.species)}${aqWarn(p,'homeAq')}${pushAskHtml()}
   <h2>Teendők és emlékeztetők</h2>
   ${due.length||soon.length||par.length||wc||rem.length||sk?`<ul class="tasks">${due.map(i=>`<li class="${statusOf(i)}"><div><b>${esc(i.m.t)}</b><span class="when">${whenText(i)}</span>${tags(i.m)}</div><button class="btn small" data-act="tick" data-key="${i.m.key}">Megvolt</button></li>`).join('')}${wc?`<li class="${wc<t?'late':''}" id="wcDue"><div><b>Itt az ideje egy kis vízcserének</b><span class="when">${fmtDate(wc)}${wc<t?', már lejárt':''}</span></div><button class="btn small" data-act="wcNew">Rögzítés</button></li>`:''}
    ${par.map(x=>`<li class="${x.date<t?'late':''}"><div><b>${PAR_SHORT[x.t]} esedékes</b><span class="when">${fmtDate(x.date)}${x.date<t?', már lejárt':''}</span></div><button class="btn small" data-act="parNew" data-t="${x.t}">Rögzítés</button></li>`).join('')}
@@ -3344,14 +3344,15 @@ function vPath(p){
     if(x.birth)return`<li class="stage">${hatch(p)?(p.est?'Becsült kelés':'Kelés'):p.est?'Becsült születés':'Születés'}<small>${fmtDate(x.date)}</small></li>`;
     if(x.stage)return`<li class="stage">${STAGE_START[x.stage]}<small>${x.date>today()?'várhatóan ':''}${fmtDate(x.date)}</small></li>`;
     if(x.now)return`<li class="today" id="tlToday">${BALL}Ma</li>`;
-    if(x.own){const e=x.own,c=EVCAT[e.cat]||EVCAT.other;return`<li class="it own"><div class="card"><b>${c[0]} ${esc(e.title)}</b><span class="when">${fmtDate(x.date)}, ${c[1].toLowerCase()}</span>${e.note?`<p>${esc(e.note)}</p>`:''}${evCost(e)?`<span class="when evft">Költség: ${ftV(evCost(e).ft)}</span>`:''}<div class="acts"><button class="btn text" data-act="evEdit" data-id="${e.id}">Szerkesztés</button></div></div></li>`}
+    if(x.own){const e=x.own,c=EVCAT[e.cat]||EVCAT.other;return`<li class="it own"><div class="card"><b>${c[0]} ${esc(e.title)}</b><span class="when">${fmtDate(x.date)}, ${c[1].toLowerCase()}</span>${e.note?`<p>${esc(e.note)}</p>`:''}${evFtHtml(e)}<div class="acts"><button class="btn text" data-act="evEdit" data-id="${e.id}">Szerkesztés</button></div></div></li>`}
     if(x.wc)return`<li class="it done wc"><span>Részleges vízcsere${x.wc.pct?`, ${esc(x.wc.pct)}%`:''}</span><small>${fmtDate(x.date)}</small></li>`;
     if(x.wcn){const late=x.date<today(),soon=x.date-today()<=DAY;return`<li class="it ${late?'late':soon?'now':'later'}" id="tlWc"><div class="card"><b>Itt az ideje egy kis vízcserének</b><span class="when">${fmtDate(x.date)}${late?', már lejárt':''}</span><div class="acts"><button class="btn small${soon?'':' ghost'}" data-act="wcNew">Rögzítés</button></div></div></li>`}
     const s=statusOf(x),m=x.m;
-    if(x.done)return`<li class="it done"><div class="card"><b>${esc(m.t)}</b><span class="when">${fmtDate(x.date)}</span>${x.done.note?`<p>${esc(x.done.note)}</p>`:''}${tags(m)}<div class="acts"><span class="ok">✓ Megvolt</span><button class="btn text" data-act="untick" data-id="${x.done.id}">Visszavonás</button></div></div></li>`;
+    if(x.done)return`<li class="it done"><div class="card"><b>${esc(m.t)}</b><span class="when">${fmtDate(x.date)}</span>${x.done.note?`<p>${esc(x.done.note)}</p>`:''}${evFtHtml(x.done)}${tags(m)}<div class="acts"><span class="ok">✓ Megvolt</span><button class="btn text" data-act="untick" data-id="${x.done.id}">Visszavonás</button></div></div></li>`;
     return`<li class="it ${s}"><div class="card"><b>${esc(m.t)}</b><span class="when">${s==='missed'?'Ha megvolt, jelöld be.':whenText(x)}</span><p>${esc(m.d)}</p>${tags(m)}<div class="acts"><button class="btn small${s==='later'||s==='missed'?' ghost':''}" data-act="tick" data-key="${m.key}">Megvolt</button></div></div></li>`};
   return`<h1>Életút</h1>
   <p class="sub" style="margin-top:6px">${esc(petName(p))} életének fontos pillanatai és a saját bejegyzéseid, időrendben.${p.est?' A születési dátum becsült, ezért az időpontok hozzávetőlegesek.':''}</p>
+  ${costHide&&S.events.some(e=>e.petId===p.id&&evCost(e))?'<p style="margin:10px 0 0"><button class="btn ghost small" data-act="costHide">Összegek mutatása</button></p>':''}
   <ul class="tl">${arr.map(row).join('')}</ul>
   <p class="note">A mérföldkövek tájékoztató jellegűek, a magyarországi előírások és az általános ajánlások alapján.</p>${infoNote('path',p,1)}`}
 let hTab='vacc';
@@ -3459,7 +3460,7 @@ function uvbHtml(p){
   return`<h2>UVB-fényforrás cseréje</h2><div class="card" id="uvbCard">${last?`<p style="margin:0"><b>Utolsó csere:</b> ${fmtDate(last.date)}${last.done.note?', '+esc(last.done.note):''}</p>${next?`<p class="${late?'err':'sub'}" id="uvbNext">Következő: ${fmtDate(next.date)}${late?', már lejárt':''}</p>`:''}`:'<p class="sub" style="margin:0">Még nincs rögzített csere. Rögzítsd az utolsót, és az app emlékeztet a következőre.</p>'}
   <div class="f"><span>Emlékeztető a csere után</span>${radio('uvbM',[['6','6 hónap'],['9','9 hónap'],['12','12 hónap']],String(p.uvbM||12))}</div>
   <button class="btn small" data-act="tick" data-key="uvb">Csere rögzítése</button>
-  ${done.length?`<ul class="list" style="margin-top:8px">${done.slice(0,6).map(i=>`<li><div style="flex:1;min-width:0">${fmtDate(i.date)}${i.done.note?`<span class="when">${esc(i.done.note)}</span>`:''}</div><button class="btn text" data-act="untick" data-id="${i.done.id}">Törlés</button></li>`).join('')}</ul>`:''}</div>
+  ${done.length?`<ul class="list" style="margin-top:8px">${done.slice(0,6).map(i=>`<li><div style="flex:1;min-width:0">${fmtDate(i.date)}${i.done.note?`<span class="when">${esc(i.done.note)}</span>`:''}${evFtHtml(i.done)}</div><button class="btn text" data-act="untick" data-id="${i.done.id}">Törlés</button></li>`).join('')}</ul>`:''}</div>
   <p class="sub" style="margin-top:10px">Az UVB-kibocsátás akkor is csökken, ha a lámpa még világít. Az időközt a gyártó ajánlása szerint állítsd be.${def?'':' <button class="btn text" style="padding:0;min-height:0" data-act="uvbOff">Követés kikapcsolása</button>'}</p>`}
 function terraHtml(p){
   const T=TERRA[gkey(p)],F=terraFields(p),tod=e=>e.tod||'d',l=recs(p,'terra').sort((a,c)=>a.date<c.date?1:a.date>c.date?-1:tod(a)===tod(c)?0:tod(a)==='n'?-1:1),day=[...l].filter(e=>tod(e)==='d').reverse();
@@ -3482,10 +3483,10 @@ function vHealth(p){
   const t=today(),tabs=htFor(p);let b='';if(!tabs.includes(hTab))hTab=tabs[0];
   if(hTab==='vacc'){
     const it=buildItems(p).filter(i=>VACC.has(i.m.key)).sort((a,c)=>a.date-c.date),pend=it.filter(i=>i.pending);
-    const got=[...it.filter(i=>i.done).map(i=>({d:i.done.date,t:i.m.t,n:i.done.note,ms:i.done.id})),...recs(p,'own').filter(e=>e.cat==='vacc').map(e=>({d:e.date,t:e.title,n:e.note,ev:e.id}))].sort((a,c)=>a.d<c.d?1:-1);
+    const got=[...it.filter(i=>i.done).map(i=>({d:i.done.date,t:i.m.t,n:i.done.note,ms:i.done.id,e:i.done})),...recs(p,'own').filter(e=>e.cat==='vacc').map(e=>({d:e.date,t:e.title,n:e.note,ev:e.id,e}))].sort((a,c)=>a.d<c.d?1:-1);
     const none={eger:'Egérnél nincs rutinszerű védőoltás.',patkany:'Patkánynál nincs rutinszerű védőoltás.',futoeger:'Futóegérnél nincs rutinszerű védőoltás.',degu:'Degunál nincs rutinszerű védőoltás.',torpesun:'Törpesünnél nincs rutinszerű védőoltás.',cukormokus:'Cukormókusnál nincs rutinszerű védőoltás.',tuskeseger:'Tüskésegérnél nincs rutinszerű védőoltás.',csikosfueger:'Csíkos fűegérnél nincs rutinszerű védőoltás.',torpeeger:'Törpeegérnél nincs rutinszerű védőoltás.',torpepele:'Törpepelénél nincs rutinszerű védőoltás.',csincsilla:'Csincsillánál nincs rutinszerű védőoltás.',tengerimalac:'Tengerimalacnál nincs rutinszerű védőoltás.',horcsog:'Hörcsögnél nincs rutinszerű védőoltás.',egyeb:'Az oltási igényt a fajhoz értő állatorvos határozza meg.'}[p.species]||'Most nincs várható oltás a tervben.';
     b=`<h2>Esedékes és várható</h2>${pend.length?`<ul class="tasks">${pend.map(i=>`<li class="${statusOf(i)}"><div><b>${esc(i.m.t)}</b><span class="when">${statusOf(i)==='missed'?'Ha megvolt, jelöld be.':whenText(i)}</span>${tags(i.m)}</div><button class="btn small" data-act="tick" data-key="${i.m.key}">Megvolt</button></li>`).join('')}</ul>`:`<p class="sub">${none}</p>`}
-    <h2>Beadott oltások</h2>${got.length?`<ul class="tasks">${got.map(g=>`<li><div><b>${esc(g.t)}</b><span class="when">${fmtDate(D(g.d))}${g.n?', '+esc(g.n):''}</span></div>${g.ms?`<button class="btn text" data-act="untick" data-id="${g.ms}">Visszavonás</button>`:`<button class="btn text" data-act="evEdit" data-id="${g.ev}">Szerkesztés</button>`}</li>`).join('')}</ul>`:'<p class="sub">Még nincs rögzített oltás.</p>'}
+    <h2>Beadott oltások</h2>${got.length?`<ul class="tasks">${got.map(g=>`<li><div><b>${esc(g.t)}</b><span class="when">${fmtDate(D(g.d))}${g.n?', '+esc(g.n):''}</span>${evFtHtml(g.e)}</div>${g.ms?`<button class="btn text" data-act="untick" data-id="${g.ms}">Visszavonás</button>`:`<button class="btn text" data-act="evEdit" data-id="${g.ev}">Szerkesztés</button>`}</li>`).join('')}</ul>`:'<p class="sub">Még nincs rögzített oltás.</p>'}
     <p style="margin-top:12px"><button class="btn ghost" data-act="evNew" data-cat="vacc">Egyéb oltás rögzítése</button></p>`}
   if(hTab==='par'){
     const all=recs(p,'par'),gen='A készítményt és az ismétlés gyakoriságát az állatorvos, illetve a készítmény tájékoztatója adja meg. ';
@@ -3493,7 +3494,7 @@ function vHealth(p){
     b=Object.entries(PAR).map(([k,n])=>{const l=all.filter(e=>e.ptype===k),last=l[0],late=last&&last.next&&D(last.next)<t;
       return`<h2>${n}</h2><div class="card">${last?`<p><b>Utolsó kezelés:</b> ${fmtDate(D(last.date))}${last.product?', '+esc(last.product):''}</p><p class="${late?'err':'sub'}">${last.next?`Következő: ${fmtDate(D(last.next))}${late?', már lejárt':''}`:'Nincs beállított emlékeztető.'}</p>`:'<p class="sub">Még nincs rögzített kezelés.</p>'}
       <button class="btn small" data-act="parNew" data-t="${k}">Kezelés rögzítése</button>
-      ${l.length?`<ul class="list" style="margin-top:8px">${l.slice(0,6).map(e=>`<li><div style="flex:1;min-width:0">${fmtDate(D(e.date))}<span class="when">${esc(e.product||'készítmény nincs megadva')}</span></div>${delBtn(e.id)}</li>`).join('')}</ul>`:''}</div>`}).join('')+`<p class="sub" style="margin-top:14px">${info}</p>`}
+      ${l.length?`<ul class="list" style="margin-top:8px">${l.slice(0,6).map(e=>`<li><div style="flex:1;min-width:0">${fmtDate(D(e.date))}<span class="when">${esc(e.product||'készítmény nincs megadva')}</span>${evFtHtml(e)}</div>${delBtn(e.id)}</li>`).join('')}</ul>`:''}</div>`}).join('')+`<p class="sub" style="margin-top:14px">${info}</p>`}
   if(hTab==='w'){
     const l=recs(p,'w'),last=l[0],prev=l[1],d=last&&prev?Math.round((last.kg-prev.kg)*1e4)/1e4:null;
     const diff=d===null?'':d?`, ${d>0?'+':'−'}${wTxt(p,Math.abs(d))} az előző méréshez képest`:', változatlan';
@@ -3519,7 +3520,7 @@ function vHealth(p){
   if(hTab==='vet'){
     const l=recs(p,'own').filter(e=>e.cat==='vet');
     b=`<p style="margin-top:14px"><button class="btn" data-act="evNew" data-cat="vet">Látogatás rögzítése</button></p>
-    ${l.length?`<ul class="tasks" style="margin-top:14px">${l.map(e=>`<li><div><b>${esc(e.title)}</b><span class="when">${fmtDate(D(e.date))}${D(e.date)>t?', tervezett':''}</span>${e.note?`<span class="when">${esc(e.note)}</span>`:''}${evCost(e)?`<span class="when evft">Költség: ${ftV(evCost(e).ft)}</span>`:''}</div><button class="btn text" data-act="evEdit" data-id="${e.id}">Szerkesztés</button></li>`).join('')}</ul>`:'<p class="sub" style="margin-top:14px">Még nincs rögzített látogatás. A jövőbeli időpont emlékeztetőként megjelenik a Főoldalon.</p>'}
+    ${l.length?`<ul class="tasks" style="margin-top:14px">${l.map(e=>`<li><div><b>${esc(e.title)}</b><span class="when">${fmtDate(D(e.date))}${D(e.date)>t?', tervezett':''}</span>${e.note?`<span class="when">${esc(e.note)}</span>`:''}${evFtHtml(e)}</div><button class="btn text" data-act="evEdit" data-id="${e.id}">Szerkesztés</button></li>`).join('')}</ul>`:'<p class="sub" style="margin-top:14px">Még nincs rögzített látogatás. A jövőbeli időpont emlékeztetőként megjelenik a Főoldalon.</p>'}
     <p style="margin-top:12px"><button class="btn ghost" data-act="tab" data-tab="vets">Állatorvos keresése</button></p>`}
   return`<h1>Egészség</h1>${vpBtn(p)}<div class="seg2" role="group" aria-label="Az Egészség részei">${tabs.map(k=>[k,htName(p,k)]).map(([k,n])=>`<button data-act="hTab" data-k="${k}" aria-pressed="${hTab===k}">${n}</button>`).join('')}</div>${b}${infoNote(hTab==='terra'||hTab==='water'?'health:'+hTab:'health',p,1)}`}
 /* ---------- Állatorvosi összesítő (okt. 28.; 1. prémium funkció) ----------
@@ -4593,8 +4594,16 @@ let costAll=false;
    hivatkozás és második összeg nincs: a két helyen ugyanaz az egy adat látszik, és két eszköz összefésülésekor sem duplázódik. */
 const EV_COST={vet:'vet',vacc:'vet',care:'groom',shed:'other',memo:'other',other:'other'};
 const evCostId=id=>String(id).slice(0,61)+'-ft';   /* ID_OK: legfeljebb 64 karakter */
-const evCost=e=>e&&e.kind==='own'?S.events.find(x=>x.kind==='cost'&&x.id===evCostId(e.id)&&x.petId===e.petId)||null:null;
-const costEv=c=>c&&String(c.id).endsWith('-ft')?S.events.find(x=>x.kind==='own'&&evCostId(x.id)===c.id&&x.petId===c.petId)||null:null;
+/* v114: a parazita elleni kezelés ('par') és a kipipált mérföldkő ('ms') ugyanígy; aminek nincs ára (fogváltás, vedlés, szétválasztás), annál nincs mező */
+const COST_KIND=new Set(['own','ms','par']),MS_FREE=new Set(['teeth','molt1','sep']),msCostCat=k=>k==='uvb'||k==='cycle'?'gear':'vet';
+const evCost=e=>e&&COST_KIND.has(e.kind)?S.events.find(x=>x.kind==='cost'&&x.id===evCostId(e.id)&&x.petId===e.petId)||null:null;
+const costEv=c=>c&&String(c.id).endsWith('-ft')?S.events.find(x=>COST_KIND.has(x.kind)&&evCostId(x.id)===c.id&&x.petId===c.petId)||null:null;
+const evName=e=>{if(e.kind==='own')return String(e.title||'');if(e.kind==='par')return PAR_SHORT[e.ptype]||'Kezelés';const p=S.pets.find(x=>x.id===e.petId),m=p&&msFor(p).find(x=>x.key===e.key);return m?m.t:'Mérföldkő'};
+const evFtHtml=e=>{const c=evCost(e);return c?`<span class="when evft">Költség: ${ftV(c.ft)}</span>`:''};
+const ftField=v=>`<label class="f"><span>Költség (Ft, nem kötelező)</span><input id="evFt" inputmode="numeric" maxlength="9" value="${v||''}" placeholder="pl. 3500"></label><p class="sub" style="margin-top:-6px">Bekerül a Költségekbe is. Ha ott már rögzítetted, ide ne írd be újra.`;
+/* a mező értéke: 0 = üres vagy nincs mező, null = hibás (az üzenetet kiírja) */
+function ftRead(errSel){const f=$('#evFt'),raw=f?f.value.replace(/[\s.]/g,''):'';if(!raw)return 0;const ft=+raw;if(!/^\d{1,7}$/.test(raw)||ft<1||ft>COST_MAX){showErr(errSel,'A költséget egész forintban add meg (1 és 5 000 000 között), vagy hagyd üresen.');return null}return ft}
+const costAdd=(ev,ft,cat)=>S.events.push({id:evCostId(ev.id),petId:ev.petId,kind:'cost',ft,cat,date:ev.date,note:clean(evName(ev),60)});
 /* v113 (tesztelői javaslat): összegek elrejtése a képernyőn. Csak ezen az eszközön jegyezzük meg; az adat, a PDF és a CSV nem változik. */
 const COST_HIDE_LS='petavira.costHide';
 let costHide=false;try{costHide=localStorage.getItem(COST_HIDE_LS)==='1'}catch(e){}
@@ -4632,7 +4641,7 @@ function costHtml(p){const t=today(),l=costsOf(p),mk=mKey(t),yr=String(t.getFull
   ${l.length?`<h2>Kiadások</h2><ul class="list" id="costList">${l.slice(0,30).map(e=>`<li><div style="flex:1;min-width:0"><b>${ftV(e.ft)}</b><span class="when">${fmtDate(D(e.date))} · ${COST_CAT[e.cat]||COST_CAT.other}${costAll&&multi?' · '+esc(pn(e.petId)):''}${e.note?' · '+esc(e.note):''}</span></div><button class="btn text" data-act="costEdit" data-id="${e.id}">Szerkesztés</button></li>`).join('')}</ul>${l.length>30?`<p class="sub">A legutóbbi 30 kiadás látszik (összesen ${l.length}); a táblázatban mind benne van.</p>`:''}
   <p style="margin-top:12px"><button class="btn ghost" data-act="costPdfOpen">Kimutatás (PDF)</button></p><p style="margin-top:8px"><button class="btn ghost" data-act="costCsv">Letöltés táblázatként (CSV)</button></p>`:'<p class="sub" style="margin-top:14px">Még nincs rögzített kiadás.</p>'}`}
 function costSheet(id){const p=pet(),e=id?S.events.find(x=>x.id===id&&x.kind==='cost'):null;if(!p||(!e&&!premOK('cost')))return;
-  openSheet(`<h2>${e?'Kiadás szerkesztése':'Kiadás rögzítése'}</h2>${costEv(e)?`<p class="sub" id="coEv">Az Életút „${esc(costEv(e).title)}” eseményéhez tartozik. Ha itt módosítod az összeget, ott is frissül.</p>`:''}
+  openSheet(`<h2>${e?'Kiadás szerkesztése':'Kiadás rögzítése'}</h2>${costEv(e)?`<p class="sub" id="coEv">Ehhez a bejegyzéshez tartozik: „${esc(evName(costEv(e)))}”. Ha itt módosítod az összeget, ott is frissül.</p>`:''}
   <label class="f"><span>Összeg (Ft)</span><input id="coFt" inputmode="numeric" maxlength="9" placeholder="pl. 12500" value="${e?e.ft:''}"></label>
   <label class="f"><span>Kategória</span><select id="coCat">${Object.entries(COST_CAT).map(([k,n])=>`<option value="${k}"${(e?e.cat:'food')===k?' selected':''}>${n}</option>`).join('')}</select></label>
   <label class="f"><span>Dátum</span><input type="date" id="coDate" value="${e?e.date:iso(today())}" max="${iso(today())}"></label>
@@ -4857,7 +4866,7 @@ function privHtml(){return`<div class="priv">
 <h3>Az Android-app ellenőrzése</h3>
 <p>A Google Playről telepített app indításakor a Google Play Integrity ellenőrzi, hogy az app és az eszköz eredeti-e. Ehhez egyszer használható ellenőrző jel készül, a szerver pedig a Google válaszából 12 óráig érvényes, aláírt igazolást ad. Napi összesítő darabszámot fiók és jel nélkül, 90 napig őrzünk. Jogalap: jogos érdek (a Tanácsadó és a költségek védelme a visszaélésektől). A böngészőben használt Petavirát ez nem érinti.</p>
 <h3>Sütik és helyi tárolás</h3>
-<p>Sütit nem használunk (a robotszűrő sem tesz le). A böngésződben csak a működéshez szükséges adatokat tároljuk: az app adatait (amíg nem törlöd), a belépést (kilépésig), a Tanácsadó napi keretét és az értesítések tervét, a 18 éves kor megerősítését, a költségek elrejtésének beállítását, az Android-appban az ellenőrzés igazolását, valamint az app fájljait az offline használathoz (a következő frissítésig).</p>
+<p>Sütit nem használunk (a robotszűrő sem tesz le). A böngésződben csak a működéshez szükséges adatokat tároljuk: az app adatait (amíg nem törlöd), a belépést (kilépésig), a Tanácsadó napi keretét és az értesítések tervét, a 18 éves kor megerősítését, a költségek elrejtésének beállítását, az értesítés-ajánlatnál adott „Most nem” választ, az Android-appban az ellenőrzés igazolását, valamint az app fájljait az offline használathoz (a következő frissítésig).</p>
 <p>Az állatorvos-, ügyelet-, panzió-, menhely- és állatbarát hely-keresésnél (pl. kutyabarát kávézó, macskakávézó) a beírt település neve a keresőszóval együtt a Google Térképhez kerül; az állatbarát helyeknél település nélkül az egész országban keresünk.</p>
 <p>Ha az appból külső oldalt nyitsz meg (térkép, kutyabarathelyek.hu, webshop, forrás), ott annak az oldalnak a szabályai érvényesek.</p>
 <h3>Szolgáltatók, akik az adatokat nekünk kezelik</h3>
@@ -4940,6 +4949,13 @@ const pushLocal=()=>{try{return JSON.parse(localStorage.getItem(PUSH_LS)||'{}')|
 const pushLocalSet=o=>{try{if(o)localStorage.setItem(PUSH_LS,JSON.stringify(o));else localStorage.removeItem(PUSH_LS)}catch(e){}};
 const pushT=k=>((S.settings.pushT||{})[k])!==false;
 let pushBusy=false;
+/* v114: a napi értesítés ajánlása a Főoldalon. „Most nem”: 14 napig nem jelenik meg, a második után (vagy ha valaki már kikapcsolta) soha.
+   Az engedélyt a rendszer csak a „Bekapcsolom” gomb után kéri. Csak ezen az eszközön jegyezzük meg: {n: hányszor, d: mikor}. */
+const PUSH_ASK_LS='petavira.pushAsk',PUSH_ASK_DAYS=14;
+const pushAsk=()=>{try{const o=JSON.parse(localStorage.getItem(PUSH_ASK_LS)||'null');return isObj(o)&&Number.isInteger(o.n)&&DATE_OK.test(String(o.d))?o:{n:0,d:''}}catch(e){return{n:2,d:''}}};
+const pushAskSet=n=>{try{if(n)localStorage.setItem(PUSH_ASK_LS,JSON.stringify({n,d:iso(today())}));else localStorage.removeItem(PUSH_ASK_LS)}catch(e){}};
+const pushAskOn=()=>{if(!pushOK()||!cloud.uid||!S.pets.length||pushLocal().on||Notification.permission==='denied')return false;const o=pushAsk();return o.n===0||o.n===1&&today()-D(o.d)>=PUSH_ASK_DAYS*DAY-DAY/2};
+const pushAskHtml=()=>pushAskOn()?`<div class="card" id="pushAsk" style="margin-top:14px"><b>Szóljunk este 7-kor?</b><p class="sub" style="margin:6px 0 0">Naponta legfeljebb egyszer: ha teendő vár, máskor egy napi tippel. A Beállításokban bármikor kikapcsolhatod.</p><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn small" data-act="pushOn"${pushBusy?' disabled':''}>${pushBusy?'Egy pillanat…':'Bekapcsolom'}</button><button class="btn ghost small" data-act="pushNo">Most nem</button></div></div>`:'';
 /* a következő napok értesítései: {"2026-10-13":{t:"cím",b:"szöveg"}} */
 function pushPlan(from=today()){
   const out={},sameDay=(a,b)=>a&&iso(a)===iso(b),multi=S.pets.length>1;
@@ -5220,14 +5236,14 @@ function pickPhoto(input){
 /* ---------- lapok: mérföldkő, esemény, megerősítés ---------- */
 function tickSheet(key){const p=pet(),m=msFor(p).find(x=>x.key===key);if(!m)return;const t=iso(today());
   openSheet(`<h2>${esc(m.t)}</h2><p class="sub">${esc(m.d)}</p><label class="f"><span>Mikor volt?</span><input type="date" id="tkDate" value="${t}" max="${t}"></label>
-  <label class="f"><span>Megjegyzés (nem kötelező)</span><input id="tkNote" maxlength="120" placeholder="pl. állatorvos, oltóanyag neve"></label><p class="err" id="tkErr" role="alert" hidden></p>
+  <label class="f"><span>Megjegyzés (nem kötelező)</span><input id="tkNote" maxlength="120" placeholder="pl. állatorvos, oltóanyag neve"></label>${premOK('cost')&&!MS_FREE.has(key)?ftField()+'</p>':''}<p class="err" id="tkErr" role="alert" hidden></p>
   <button class="btn" data-act="tickSave" data-key="${key}">Megvolt, mentés</button><button class="btn ghost" data-act="close">Mégse</button>`)}
 function eventSheet(id,cat='other'){const e=id?S.events.find(x=>x.id===id):null,c=evCost(e);
   openSheet(`<h2>${e?'Esemény szerkesztése':'Új esemény'}</h2><label class="f"><span>Mi történt vagy mi várható?</span><input id="evTitle" maxlength="60" value="${esc(e?e.title:'')}" placeholder="${{vet:'pl. éves ellenőrzés',vacc:'pl. emlékeztető oltás'}[e?e.cat:cat]||'pl. kutyaiskola első alkalom'}"></label>
   <label class="f"><span>Dátum</span><input type="date" id="evDate" value="${e?e.date:iso(today())}"></label>
   <div class="f"><span>Típus</span>${radio('evCat',Object.entries(EVCAT).map(([k,v])=>[k,v[0]+' '+v[1]]),e?e.cat||'other':cat)}</div>
   <label class="f"><span>Megjegyzés (nem kötelező)</span><textarea id="evNote" rows="2" maxlength="300">${esc(e?e.note:'')}</textarea></label>
-  ${c||premOK('cost')?`<label class="f"><span>Költség (Ft, nem kötelező)</span><input id="evFt" inputmode="numeric" maxlength="9" value="${c?c.ft:''}" placeholder="pl. 3500"></label><p class="sub" style="margin-top:-6px">Bekerül a Költségekbe is. Ha ott már rögzítetted, ide ne írd be újra.${c?' Az esemény törlésével ez a kiadás is törlődik.':''}</p>`:''}
+  ${c||premOK('cost')?`${ftField(c&&c.ft)}${c?' Az esemény törlésével ez a kiadás is törlődik.':''}</p>`:''}
   <p class="sub">A jövőbeli esemény emlékeztetőként megjelenik a Főoldalon a dátum előtti 30 napban.</p><p class="err" id="evErr" role="alert" hidden></p>
   <button class="btn" data-act="evSave" data-id="${e?e.id:''}">Esemény mentése</button>${e?`<button class="btn ghost" style="color:var(--alert)" data-act="evDel" data-id="${e.id}">Esemény törlése</button>`:''}<button class="btn ghost" data-act="close">Mégse</button>`)}
 const dateF=(id,label)=>{const t=iso(today());return`<label class="f"><span>${label}</span><input type="date" id="${id}" value="${t}" max="${t}"></label>`};
@@ -5240,7 +5256,7 @@ function symSheet(){openSheet(`<h2>Tünet rögzítése</h2><label class="f"><spa
 function terraSheet(){const p=pet();openSheet(`<h2>Mérés rögzítése</h2><p class="sub">Elég azt beírni, amit mértél.</p>${terraFields(p).map(f=>`<label class="f"><span>${tLabel(p,f)} (${TF[f][1]})</span><input id="tr_${f}" inputmode="decimal" maxlength="5" placeholder="${f==='hum'?'pl. 55':'pl. 31,5'}"></label>`).join('')}${dateF('hDate','Mérés dátuma')}<div class="f"><span>Napszak</span>${radio('trTod',[['d','Nappal'],['n','Éjjel']],'d')}</div>${sheetEnd('terraSave','Mérés mentése')}`)}
 function parSheet(k){openSheet(`<h2>${PAR_SHORT[k]}</h2>${dateF('hDate','Kezelés dátuma')}<label class="f"><span>Készítmény neve (nem kötelező)</span><input id="paProd" maxlength="60"></label>
   <label class="f"><span>Emlékeztető a következő kezelésre</span><select id="paNext">${[[0,'Nem kérek emlékeztetőt'],[28,'4 hét múlva'],[56,'8 hét múlva'],[84,'12 hét múlva'],[91,'3 hónap múlva'],[182,'6 hónap múlva'],[365,'1 év múlva']].map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>
-  <p class="sub">Az ismétlés idejét a készítmény tájékoztatójából vagy az állatorvostól tudod meg.</p>${sheetEnd('parSave','Kezelés mentése',` data-t="${k}"`)}`)}
+  <p class="sub">Az ismétlés idejét a készítmény tájékoztatójából vagy az állatorvostól tudod meg.</p>${premOK('cost')?ftField()+'</p>':''}${sheetEnd('parSave','Kezelés mentése',` data-t="${k}"`)}`)}
 function confirmSheet(title,text,yes,act,id=''){openSheet(`<h2>${title}</h2><p>${text}</p><button class="btn danger" data-act="${act}" data-id="${id}">${yes}</button><button class="btn ghost" data-act="close">Mégse</button>`)}
 const showErr=(sel,t)=>{const el=$(sel);el.textContent=t;el.hidden=false};
 
@@ -5577,20 +5593,20 @@ const ACT={
   stageAck(){const p=pet();p.lastStage=stageOf(p);save();render()},
   tick(el){tickSheet(el.dataset.key)},
   tickSave(el){const d=$('#tkDate').value;if(!d||D(d)>today())return showErr('#tkErr','Adj meg egy mai vagy korábbi dátumot.');
-    S.events.push({id:newId(),petId:pet().id,kind:'ms',key:el.dataset.key,date:d,note:$('#tkNote').value.trim()});save();closeSheet();render();toast('Megjelölve: megvolt')},
-  untick(el){S.events=S.events.filter(e=>e.id!==el.dataset.id);save();render();toast('Jelölés visszavonva')},
+    const ft=ftRead('#tkErr');if(ft===null)return;const ev={id:newId(),petId:pet().id,kind:'ms',key:el.dataset.key,date:d,note:$('#tkNote').value.trim()};S.events.push(ev);if(ft&&premOK('cost'))costAdd(ev,ft,msCostCat(ev.key));
+    save();closeSheet();render();toast(ft?'Megvolt, a költség is mentve':'Megjelölve: megvolt')},
+  untick(el){const c=evCost(S.events.find(e=>e.id===el.dataset.id));S.events=S.events.filter(e=>e.id!==el.dataset.id&&e!==c);save();render();toast(c?'Jelölés és a hozzá tartozó kiadás törölve':'Jelölés visszavonva')},
   evNew(el){eventSheet(null,el.dataset.cat||'other')},evEdit(el){eventSheet(el.dataset.id)},
   evSave(el){const title=$('#evTitle').value.trim(),date=$('#evDate').value;if(!title)return showErr('#evErr','Írd be, mi az esemény.');if(!date)return showErr('#evErr','Adj meg egy dátumot.');
     const cat=($('input[name=evCat]:checked')||{}).value||'other',note=$('#evNote').value.trim(),old=S.events.find(e=>e.id===el.dataset.id);
     /* v113: költség – ugyanaz az ellenőrzés, mint a Költségeknél (costSave) */
-    const f=$('#evFt'),raw=f?f.value.replace(/[\s.]/g,''):'',ft=+raw,c=evCost(old);
-    if(raw&&(!/^\d{1,7}$/.test(raw)||ft<1||ft>COST_MAX))return showErr('#evErr','A költséget egész forintban add meg (1 és 5 000 000 között), vagy hagyd üresen.');
-    if(raw&&(!DATE_OK.test(date)||D(date)>today()))return showErr('#evErr','Jövőbeli eseményhez még nem adhatsz meg költséget. Írd be akkor, amikor megtörtént.');
+    const f=$('#evFt'),ft=ftRead('#evErr'),c=evCost(old);if(ft===null)return;
+    if(ft&&(!DATE_OK.test(date)||D(date)>today()))return showErr('#evErr','Jövőbeli eseményhez még nem adhatsz meg költséget. Írd be akkor, amikor megtörtént.');
     const was=old?{title:old.title,date:old.date,cat:old.cat}:null,ev=old||{id:newId(),petId:pet().id,kind:'own'};Object.assign(ev,{title,date,cat,note});if(!old)S.events.push(ev);
     let msg='Esemény mentve';
-    if(f&&c&&!raw){S.events=S.events.filter(x=>x!==c);msg='Esemény mentve, a kiadás törölve'}
-    else if(c&&raw){c.ft=ft;if(was.date!==date)c.date=date;if(was.cat!==cat)c.cat=EV_COST[cat]||'other';if(was.title!==title)c.note=clean(title,60)}
-    else if(raw&&premOK('cost')){S.events.push({id:evCostId(ev.id),petId:ev.petId,kind:'cost',ft,cat:EV_COST[cat]||'other',date,note:clean(title,60)});msg='Mentve, a Költségekbe is bekerült'}
+    if(f&&c&&!ft){S.events=S.events.filter(x=>x!==c);msg='Esemény mentve, a kiadás törölve'}
+    else if(c&&ft){c.ft=ft;if(was.date!==date)c.date=date;if(was.cat!==cat)c.cat=EV_COST[cat]||'other';if(was.title!==title)c.note=clean(title,60)}
+    else if(ft&&premOK('cost')){costAdd(ev,ft,EV_COST[cat]||'other');msg='Mentve, a Költségekbe is bekerült'}
     save();closeSheet();render();toast(msg)},
   evDel(el){const c=evCost(S.events.find(e=>e.id===el.dataset.id));S.events=S.events.filter(e=>e.id!==el.dataset.id&&e!==c);save();closeSheet();render();toast(c?'Esemény és a hozzá tartozó kiadás törölve':'Esemény törölve')},
   hTab(el){hTab=el.dataset.k;render()},
@@ -5683,14 +5699,15 @@ const ACT={
   ask(){chatTopic=tab;chatSheet=true;chatNote='';drawChatSheet()},
   askQ(el){chatTopic=tab;chatSheet=true;chatNote='';drawChatSheet();sendChat(el.dataset.q)},
   parSave(el){const d=$('#hDate').value,n=+$('#paNext').value;if(!d||D(d)>today())return showErr('#hErr','Adj meg egy mai vagy korábbi dátumot.');const nx=D(d);nx.setDate(nx.getDate()+n);
-    S.events.push({id:newId(),petId:pet().id,kind:'par',ptype:el.dataset.t,date:d,product:$('#paProd').value.trim(),next:n?iso(nx):''});save();closeSheet();render();toast('Kezelés mentve')},
-  recDel(el){const e=S.events.find(x=>x.id===el.dataset.id);S.events=S.events.filter(x=>x!==e);if(e&&e.kind==='w')syncWeight(pet());save();render();toast('Bejegyzés törölve')},
+    const ft=ftRead('#hErr');if(ft===null)return;const ev={id:newId(),petId:pet().id,kind:'par',ptype:el.dataset.t,date:d,product:$('#paProd').value.trim(),next:n?iso(nx):''};S.events.push(ev);if(ft&&premOK('cost'))costAdd(ev,ft,'med');
+    save();closeSheet();render();toast(ft?'Kezelés és költség mentve':'Kezelés mentve')},
+  recDel(el){const e=S.events.find(x=>x.id===el.dataset.id),c=evCost(e);S.events=S.events.filter(x=>x!==e&&x!==c);if(e&&e.kind==='w')syncWeight(pet());save();render();toast(c?'Bejegyzés és a hozzá tartozó kiadás törölve':'Bejegyzés törölve')},
   repOpen(el){repState={ref:el.dataset.ref,err:''};repRedraw(el.dataset.ref,true)},repClose(el){const r=repState.ref;repState={ref:'',err:''};repRedraw(r,true)},repSend(el){repSend(el.dataset.r)},
   chatSend(){if($('#chatIn'))sendChat($('#chatIn').value)},chatSug(el){sendChat(el.textContent)},chatEdit(el){chatEdit(el.dataset.ts)},chatStop(){chatCtl&&chatCtl.abort()},
   chatClear(){confirmSheet('Törlöd a beszélgetést?','Az eddigi kérdések és válaszok törlődnek ennél az állatnál.','Igen, törlöm','chatClearDo')},
   chatClearDo(){delete S.chat[pet().id];chatNote='';save('chat');closeSheet();render()},
   wipeAsk(){confirmSheet('Minden adatot törölsz?',`Minden állat, esemény és beszélgetés törlődik ${cloud.ok?'erről az eszközről és a fiókodhoz mentett másolatból is':'erről az eszközről'}. Ezt nem lehet visszavonni.`,'Igen, mindent törlök','wipe')},
-  wipe(){costHideSet(false);planClear();vqDropAll();const ids=S.pets.map(p=>'photo_'+p.id),theme=S.settings.theme,owner=S.owner,sync=S.sync;S=blank();S.settings.theme=theme;S.owner=owner;S.sync=sync;save('chat',...ids);closeSheet();tab='home';render({top:true});toast('Minden adat törölve')}
+  wipe(){costHideSet(false);pushAskSet(0);planClear();vqDropAll();const ids=S.pets.map(p=>'photo_'+p.id),theme=S.settings.theme,owner=S.owner,sync=S.sync;S=blank();S.settings.theme=theme;S.owner=owner;S.sync=sync;save('chat',...ids);closeSheet();tab='home';render({top:true});toast('Minden adat törölve')}
 };
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet'&&!W)return closeSheet();
@@ -5763,7 +5780,7 @@ Object.assign(ACT,{
     if(r&&r.error){cloud.leaving=false;closeSheet();toast('A kilépés most nem sikerült. Ellenőrizd az internetkapcsolatot.')}}
 });
 /* értesítések */
-Object.assign(ACT,{pushOn,pushOffBtn(){pushOff()},pushTest,
+Object.assign(ACT,{pushOn,pushOffBtn(){pushAskSet(2);pushOff()},pushNo(){pushAskSet(Math.min(pushAsk().n+1,2));render()},pushTest,
   pushType(el){S.settings.pushT={...(S.settings.pushT||{}),[el.dataset.k]:el.checked};save();pushSync(true)}});
 /* utazás: útra kész lista */
 Object.assign(ACT,{
