@@ -6,6 +6,9 @@ A funkcióbővítéseket a nyilvános indulásig csak összefoglalóan soroljuk 
 
 ## 2026. december
 
+### Kihagyható ajánlások (2026. dec. 29.)
+- **12-29 – v116:** a nem kötelező ajánlásoknál „Nem kell” gomb (Főoldal, Életút, Oltások): az ajánlás kikerül a teendők közül, az Életútban „Kihagyva” jelöléssel megmarad, és visszaállítható. Évente ismétlődőnél csak az adott alkalom marad ki. A jogszabályban előírt teendők nem hagyhatók ki. Az állatorvosi összesítőben a kihagyott oltás is látszik. Az emlékeztető űrlapja kiírja, hogy az értesítés este 7-kor jön. Tesztelői javaslat.
+
 ### Eleségkészlet literben (2026. dec. 28.)
 - **12-28 – v115:** a készletnél liter és ml is választható (pl. haltáp), a napi adag ml-ben, tizeddel is; grammra nem számoljuk át. Halaknál ez az alapértelmezett. Javítva: a darabos készlet napi adagja az átadó lapon és az állatorvosi kérdőívben tévesen grammként jelent meg. Tesztelői javaslat.
 
